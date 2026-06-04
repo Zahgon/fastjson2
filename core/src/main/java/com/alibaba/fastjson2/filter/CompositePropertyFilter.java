@@ -3,8 +3,8 @@ package com.alibaba.fastjson2.filter;
 import java.util.ArrayList;
 import java.util.List;
 
-final class CompositePropertyFilter
-        implements PropertyFilter {
+final class CompositePropertyFilter implements PropertyFilter {
+
     private final List<PropertyFilter> filters = new ArrayList<>();
 
     public CompositePropertyFilter(PropertyFilter... filters) {
@@ -16,18 +16,11 @@ final class CompositePropertyFilter
     }
 
     public void add(PropertyFilter filter) {
-        if (filter != null) {
-            this.filters.add(filter);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean apply(Object object, String name, Object value) {
-        for (PropertyFilter filter : filters) {
-            if (!filter.apply(object, name, value)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

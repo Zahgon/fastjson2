@@ -1,15 +1,17 @@
 package com.alibaba.fastjson2.filter;
 
 import com.alibaba.fastjson2.JSONWriter;
-
 import java.util.HashSet;
 import java.util.Set;
 
-public class SimplePropertyPreFilter
-        implements PropertyPreFilter {
+public class SimplePropertyPreFilter implements PropertyPreFilter {
+
     private final Class<?> clazz;
+
     private final Set<String> includes = new HashSet<>();
+
     private final Set<String> excludes = new HashSet<>();
+
     private int maxLevel;
 
     public SimplePropertyPreFilter(String... properties) {
@@ -30,47 +32,30 @@ public class SimplePropertyPreFilter
      * @since 1.2.9
      */
     public int getMaxLevel() {
-        return maxLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @since 1.2.9
      */
     public void setMaxLevel(int maxLevel) {
-        this.maxLevel = maxLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getClazz() {
-        return clazz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getIncludes() {
-        return includes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getExcludes() {
-        return excludes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean process(JSONWriter writer, Object source, String name) {
-        if (source == null) {
-            return true;
-        }
-
-        if (clazz != null && !clazz.isInstance(source)) {
-            return true;
-        }
-
-        if (this.excludes.contains(name)) {
-            return false;
-        }
-
-        if (maxLevel > 0 && writer.level() > maxLevel) {
-            return false;
-        }
-
-        return includes.size() == 0
-                || includes.contains(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

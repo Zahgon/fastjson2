@@ -11,34 +11,28 @@ import org.springframework.data.mongodb.core.geo.GeoJsonLineString;
 import org.springframework.data.mongodb.core.geo.GeoJsonMultiPoint;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.data.mongodb.core.geo.GeoJsonPolygon;
-
 import java.util.List;
 
-public class GeoJsonReaderModule
-        implements ObjectReaderModule {
+public class GeoJsonReaderModule implements ObjectReaderModule {
+
     public static final GeoJsonReaderModule INSTANCE = new GeoJsonReaderModule();
 
     @Override
     public void init(ObjectReaderProvider provider) {
-        provider.mixIn(Point.class, PointMixin.class);
-        provider.mixIn(GeoJsonLineString.class, GeoJsonLineStringMixin.class);
-        provider.mixIn(GeoJsonMultiPoint.class, GeoJsonMultiPointMixin.class);
-        provider.register(GeoJsonPoint.class, GeoJsonPointReader.INSTANCE);
-        provider.register(GeoJsonPolygon.class, GeoJsonPolygonReader.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @JSONType(deserializeFeatures = JSONReader.Feature.SupportArrayToBean)
     static class PointMixin {
-        @JSONCreator(parameterNames = {"x", "y"})
+
+        @JSONCreator(parameterNames = { "x", "y" })
         public PointMixin(double x, double y) {
         }
     }
 
-    @JSONType(
-            typeKey = "type",
-            typeName = "MultiPoint",
-            deserializeFeatures = JSONReader.Feature.SupportArrayToBean)
+    @JSONType(typeKey = "type", typeName = "MultiPoint", deserializeFeatures = JSONReader.Feature.SupportArrayToBean)
     abstract static class GeoJsonMultiPointMixin {
+
         @JSONCreator(parameterNames = "coordinates")
         public GeoJsonMultiPointMixin(List<Point> points) {
         }
@@ -47,12 +41,9 @@ public class GeoJsonReaderModule
         public abstract List<Point> getCoordinates();
     }
 
-    @JSONType(
-            typeKey = "type",
-            typeName = "LineString",
-            deserializeFeatures = JSONReader.Feature.SupportArrayToBean
-    )
+    @JSONType(typeKey = "type", typeName = "LineString", deserializeFeatures = JSONReader.Feature.SupportArrayToBean)
     abstract static class GeoJsonLineStringMixin {
+
         @JSONCreator(parameterNames = "coordinates")
         public GeoJsonLineStringMixin(List<Point> points) {
         }

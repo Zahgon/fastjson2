@@ -9,15 +9,17 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class Twitter {
+
     static final String file = "data/simd-json/twitter.json";
+
     static byte[] bytes;
+
     static {
         try (InputStream is = Twitter.class.getClassLoader().getResourceAsStream(file)) {
             String str = IOUtils.toString(is, "UTF-8");
@@ -29,11 +31,11 @@ public class Twitter {
 
     @Benchmark
     public void fastjson2_parse(Blackhole bh) {
-        bh.consume(JSON.parseObject(bytes, SimdJsonTwitter.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void wast_parse(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(bytes, SimdJsonTwitter.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public record SimdJsonUser(boolean default_profile, String screen_name) {
@@ -46,13 +48,6 @@ public class Twitter {
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(Twitter.class.getName())
-                .mode(Mode.Throughput)
-                .warmupIterations(3)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

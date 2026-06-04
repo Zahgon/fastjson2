@@ -6,13 +6,11 @@ import com.alibaba.fastjson.parser.Feature;
 import com.alibaba.fastjson.serializer.*;
 import com.alibaba.fastjson.support.config.FastJsonConfig;
 import com.alibaba.fastjson2.JSONWriter;
-
 import javax.ws.rs.Consumes;
 import javax.ws.rs.Produces;
 import javax.ws.rs.WebApplicationException;
 import javax.ws.rs.core.*;
 import javax.ws.rs.ext.*;
-
 import java.io.*;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Type;
@@ -31,29 +29,22 @@ import java.util.List;
  * @see MessageBodyWriter
  * @since 1.2.9
  */
-
 @Provider
 @Consumes(MediaType.WILDCARD)
 @Produces(MediaType.WILDCARD)
-public class FastJsonProvider
-        implements MessageBodyReader<Object>, MessageBodyWriter<Object> {
+public class FastJsonProvider implements MessageBodyReader<Object>, MessageBodyWriter<Object> {
+
     /**
      * These are classes that we never use for reading
      * (never try to deserialize instances of these types).
      */
-    public static final Class<?>[] DEFAULT_UNREADABLES = new Class<?>[]{
-            InputStream.class, Reader.class
-    };
+    public static final Class<?>[] DEFAULT_UNREADABLES = new Class<?>[] { InputStream.class, Reader.class };
 
     /**
      * These are classes that we never use for writing
      * (never try to serialize instances of these types).
      */
-    public static final Class<?>[] DEFAULT_UNWRITABLES = new Class<?>[]{
-            InputStream.class,
-            OutputStream.class, Writer.class,
-            StreamingOutput.class, Response.class
-    };
+    public static final Class<?>[] DEFAULT_UNWRITABLES = new Class<?>[] { InputStream.class, OutputStream.class, Writer.class, StreamingOutput.class, Response.class };
 
     @Deprecated
     protected Charset charset = StandardCharsets.UTF_8;
@@ -95,7 +86,7 @@ public class FastJsonProvider
      * @since 1.2.11
      */
     public FastJsonConfig getFastJsonConfig() {
-        return fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -103,7 +94,7 @@ public class FastJsonProvider
      * @since 1.2.11
      */
     public void setFastJsonConfig(FastJsonConfig fastJsonConfig) {
-        this.fastJsonConfig = fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -123,8 +114,7 @@ public class FastJsonProvider
      * Set pretty format
      */
     public FastJsonProvider setPretty(boolean p) {
-        this.pretty = p;
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -243,18 +233,7 @@ public class FastJsonProvider
      * @return the boolean
      */
     protected boolean isAssignableFrom(Class<?> type, Class<?>[] classes) {
-        if (type == null) {
-            return false;
-        }
-
-        //  there are some other abstract/interface types to exclude too:
-        for (Class<?> cls : classes) {
-            if (cls.isAssignableFrom(type)) {
-                return false;
-            }
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -265,22 +244,7 @@ public class FastJsonProvider
      * @return true if valid
      */
     protected boolean isValidType(Class<?> type, Annotation[] classAnnotations) {
-        if (type == null) {
-            return false;
-        }
-
-        if (clazzes != null) {
-            for (Class<?> cls : clazzes) { // must strictly equal. Don't check
-                // inheritance
-                if (cls == type) {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -290,18 +254,7 @@ public class FastJsonProvider
      * @return true if the media type is valid
      */
     protected boolean hasMatchingMediaType(MediaType mediaType) {
-        if (mediaType != null) {
-            String subtype = mediaType.getSubtype();
-
-            return (("json".equalsIgnoreCase(subtype)) //
-                    || (subtype.endsWith("+json")) //
-                    || ("javascript".equals(subtype)) //
-                    || ("x-javascript".equals(subtype)) //
-                    || ("x-json".equals(subtype)) //
-                    || ("x-www-form-urlencoded".equalsIgnoreCase(subtype)) //
-                    || (subtype.endsWith("x-www-form-urlencoded")));
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -309,20 +262,8 @@ public class FastJsonProvider
      * (of specified type) can be serialized by this provider.
      */
     @Override
-    public boolean isWriteable(
-            Class<?> type,
-            Type genericType,
-            Annotation[] annotations,
-            MediaType mediaType) {
-        if (!hasMatchingMediaType(mediaType)) {
-            return false;
-        }
-
-        if (!isAssignableFrom(type, DEFAULT_UNWRITABLES)) {
-            return false;
-        }
-
-        return isValidType(type, annotations);
+    public boolean isWriteable(Class<?> type, Type genericType, Annotation[] annotations, MediaType mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,86 +271,20 @@ public class FastJsonProvider
      * of given value. always return -1 to denote "not known".
      */
     @Override
-    public long getSize(
-            Object t,
-            Class<?> type,
-            Type genericType,
-            Annotation[] annotations,
-            MediaType mediaType) {
-        return -1;
+    public long getSize(Object t, Class<?> type, Type genericType, Annotation[] annotations, MediaType mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Method that JAX-RS container calls to serialize given value.
      */
     @Override
-    public void writeTo(
-            Object obj,
-            Class<?> type,
-            Type genericType,
-            Annotation[] annotations,
-            MediaType mediaType,
-            MultivaluedMap<String, Object> httpHeaders,
-            OutputStream entityStream
-    ) throws IOException, WebApplicationException {
-        FastJsonConfig fastJsonConfig = locateConfigProvider(type, mediaType);
-        SerializerFeature[] serializerFeatures = fastJsonConfig.getSerializerFeatures();
-
-        if (pretty) {
-            if (serializerFeatures == null) {
-                serializerFeatures = new SerializerFeature[]{SerializerFeature.PrettyFormat};
-            } else {
-                List<SerializerFeature> featureList = new ArrayList<>(Arrays.asList(serializerFeatures));
-                featureList.add(SerializerFeature.PrettyFormat);
-                serializerFeatures = featureList.toArray(serializerFeatures);
-            }
-            fastJsonConfig.setSerializerFeatures(serializerFeatures);
-        }
-
-        try {
-            writeJSONStringWithFastJsonConfig(
-                    entityStream,
-                    fastJsonConfig.getCharset(),
-                    obj,
-                    fastJsonConfig.getSerializeConfig(),
-                    fastJsonConfig.getSerializeFilters(),
-                    fastJsonConfig.getDateFormat(),
-                    JSON.DEFAULT_GENERATE_FEATURE,
-                    fastJsonConfig.getSerializerFeatures()
-            );
-
-            entityStream.flush();
-        } catch (JSONException ex) {
-            throw new WebApplicationException(ex);
-        }
+    public void writeTo(Object obj, Class<?> type, Type genericType, Annotation[] annotations, MediaType mediaType, MultivaluedMap<String, Object> httpHeaders, OutputStream entityStream) throws IOException, WebApplicationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final int writeJSONStringWithFastJsonConfig(
-            OutputStream os,
-            Charset charset,
-            Object object,
-            SerializeConfig config,
-            SerializeFilter[] filters,
-            String dateFormat,
-            int defaultFeatures,
-            SerializerFeature... features) throws IOException {
-        for (SerializerFeature feature : features) {
-            defaultFeatures |= feature.mask;
-        }
-
-        JSONWriter.Context context = JSON.createWriteContext(config, defaultFeatures, features);
-        context.setDateFormat(dateFormat);
-        try (JSONWriter writer = JSONWriter.ofUTF8(context)) {
-            if (filters != null) {
-                for (SerializeFilter filter : filters) {
-                    JSON.configFilter(context, filter);
-                }
-            }
-
-            writer.writeAny(object);
-
-            return writer.flushTo(os, charset);
-        }
+    static final int writeJSONStringWithFastJsonConfig(OutputStream os, Charset charset, Object object, SerializeConfig config, SerializeFilter[] filters, String dateFormat, int defaultFeatures, SerializerFeature... features) throws IOException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -417,65 +292,22 @@ public class FastJsonProvider
      * given type (and media type) can be deserialized by this provider.
      */
     @Override
-    public boolean isReadable(
-            Class<?> type,
-            Type genericType,
-            Annotation[] annotations,
-            MediaType mediaType) {
-        if (!hasMatchingMediaType(mediaType)) {
-            return false;
-        }
-
-        if (!isAssignableFrom(type, DEFAULT_UNREADABLES)) {
-            return false;
-        }
-
-        return isValidType(type, annotations);
+    public boolean isReadable(Class<?> type, Type genericType, Annotation[] annotations, MediaType mediaType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Method that JAX-RS container calls to deserialize given value.
      */
     @Override
-    public Object readFrom(
-            Class<Object> type,
-            Type genericType,
-            Annotation[] annotations,
-            MediaType mediaType,
-            MultivaluedMap<String, String> httpHeaders,
-            InputStream entityStream
-    ) throws IOException, WebApplicationException {
-        try {
-            FastJsonConfig fastJsonConfig = locateConfigProvider(type, mediaType);
-
-            return JSON.parseObject(entityStream,
-                    fastJsonConfig.getCharset(),
-                    genericType,
-                    fastJsonConfig.getParserConfig(),
-                    fastJsonConfig.getParseProcess(),
-                    JSON.DEFAULT_PARSER_FEATURE,
-                    fastJsonConfig.getFeatures());
-        } catch (JSONException ex) {
-            throw new WebApplicationException(ex);
-        }
+    public Object readFrom(Class<Object> type, Type genericType, Annotation[] annotations, MediaType mediaType, MultivaluedMap<String, String> httpHeaders, InputStream entityStream) throws IOException, WebApplicationException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Helper method that is called if no config has been explicitly configured.
      */
     protected FastJsonConfig locateConfigProvider(Class<?> type, MediaType mediaType) {
-        if (providers != null) {
-            ContextResolver<FastJsonConfig> resolver = providers.getContextResolver(FastJsonConfig.class, mediaType);
-
-            if (resolver == null) {
-                resolver = providers.getContextResolver(FastJsonConfig.class, null);
-            }
-
-            if (resolver != null) {
-                return resolver.getContext(type);
-            }
-        }
-
-        return fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

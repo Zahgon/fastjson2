@@ -2,13 +2,12 @@ package com.alibaba.fastjson2.reader;
 
 import com.alibaba.fastjson2.JSONException;
 import com.alibaba.fastjson2.JSONReader;
-
 import java.lang.reflect.Type;
 import java.time.DateTimeException;
 import java.time.YearMonth;
 
-final class ObjectReaderImplYearMonth
-        extends ObjectReaderPrimitive<YearMonth> {
+final class ObjectReaderImplYearMonth extends ObjectReaderPrimitive<YearMonth> {
+
     static final ObjectReaderImplYearMonth INSTANCE = new ObjectReaderImplYearMonth();
 
     ObjectReaderImplYearMonth() {
@@ -17,32 +16,12 @@ final class ObjectReaderImplYearMonth
 
     @Override
     public YearMonth readJSONBObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.isInt()) {
-            return readYearMonthFromNumber(jsonReader);
-        }
-
-        String str = jsonReader.readString();
-        if (str == null || str.isEmpty()) {
-            return null;
-        }
-        return parseYearMonthString(jsonReader, str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public YearMonth readObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.readIfNull()) {
-            return null;
-        }
-
-        if (jsonReader.isInt()) {
-            return readYearMonthFromNumber(jsonReader);
-        }
-
-        String str = jsonReader.readString();
-        if (str == null) {
-            return null;
-        }
-        return parseYearMonthString(jsonReader, str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static YearMonth readYearMonthFromNumber(JSONReader jsonReader) {
@@ -52,15 +31,12 @@ final class ObjectReaderImplYearMonth
             sign = -1;
             value = -value;
         }
-
         if (value < 100000 || value > 999999) {
             throw new JSONException(jsonReader.info("read YearMonth error"));
         }
-
         int year = (int) (value / 100);
         int month = (int) (value % 100);
         year *= sign;
-
         try {
             return YearMonth.of(year, month);
         } catch (DateTimeException ex) {
@@ -73,7 +49,6 @@ final class ObjectReaderImplYearMonth
         if (len == 0) {
             throw new JSONException(jsonReader.info("read YearMonth error"));
         }
-
         int sign = 1;
         int offset = 0;
         char first = str.charAt(0);
@@ -81,7 +56,6 @@ final class ObjectReaderImplYearMonth
             sign = first == '-' ? -1 : 1;
             offset = 1;
         }
-
         int year;
         int month;
         int remain = len - offset;
@@ -94,12 +68,10 @@ final class ObjectReaderImplYearMonth
         } else {
             throw new JSONException(jsonReader.info("read YearMonth error"));
         }
-
         if (year < 0 || month < 0) {
             throw new JSONException(jsonReader.info("read YearMonth error"));
         }
         year *= sign;
-
         try {
             return YearMonth.of(year, month);
         } catch (DateTimeException ex) {

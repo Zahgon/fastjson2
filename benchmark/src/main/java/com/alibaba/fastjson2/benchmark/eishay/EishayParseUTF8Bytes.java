@@ -16,19 +16,25 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
 public class EishayParseUTF8Bytes {
+
     static byte[] utf8Bytes;
+
     static final ObjectMapper mapper = new ObjectMapper();
+
     static final Gson gson = new Gson();
+
     static final DslJson<Object> dslJson = new DslJson<>(Settings.withRuntime().includeServiceLoader());
+
     static final ObjectReaderProvider featuresProvider;
+
     static final JSONReader.Context featuresContext;
+
     static {
         ObjectReaderProvider provider = new ObjectReaderProvider();
         provider.setDisableReferenceDetect(true);
@@ -47,52 +53,39 @@ public class EishayParseUTF8Bytes {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parseObject(utf8Bytes, MediaContent.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(JSON.parseObject(utf8Bytes, MediaContent.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Benchmark
+    //    @Benchmark
     public void fastjson2_charset(Blackhole bh) {
-        bh.consume(JSON.parseObject(utf8Bytes, 0, utf8Bytes.length, StandardCharsets.ISO_8859_1, MediaContent.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void fastjson2_features(Blackhole bh) {
-        bh.consume(JSON.parseObject(utf8Bytes, MediaContent.class, featuresContext));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Benchmark
     public void dsljson(Blackhole bh) throws IOException {
-        bh.consume(dslJson.deserialize(MediaContent.class, utf8Bytes, utf8Bytes.length));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(utf8Bytes, MediaContent.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void gson(Blackhole bh) throws Exception {
-        bh.consume(gson
-                .fromJson(
-                        new String(utf8Bytes, 0, utf8Bytes.length, StandardCharsets.UTF_8),
-                        MediaContent.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(EishayParseUTF8Bytes.class.getName())
-                .exclude(EishayParseUTF8BytesPretty.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

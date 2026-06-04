@@ -11,13 +11,15 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class TwitterParseString {
+
     static String str;
+
     static final ObjectMapper mapper = new ObjectMapper();
+
     static final Gson gson = new Gson();
 
     static {
@@ -32,23 +34,15 @@ public class TwitterParseString {
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(JSON.parseObject(str, Twitter.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(str, Twitter.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(TwitterParseString.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

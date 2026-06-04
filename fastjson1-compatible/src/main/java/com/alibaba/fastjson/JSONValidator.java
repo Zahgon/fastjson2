@@ -4,13 +4,18 @@ import com.alibaba.fastjson2.JSONException;
 import com.alibaba.fastjson2.JSONReader;
 
 public class JSONValidator {
+
     public enum Type {
+
         Object, Array, Value
     }
 
     private JSONReader jsonReader;
+
     private Boolean validateResult;
+
     private Type type;
+
     private char firstChar;
 
     private JSONValidator(JSONReader jsonReader) {
@@ -18,44 +23,18 @@ public class JSONValidator {
     }
 
     public static JSONValidator fromUtf8(byte[] jsonBytes) {
-        return new JSONValidator(JSONReader.of(jsonBytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JSONValidator from(String jsonStr) {
-        return new JSONValidator(JSONReader.of(jsonStr));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean validate() {
-        if (validateResult != null) {
-            return validateResult;
-        }
-
-        try {
-            firstChar = jsonReader.current();
-
-            jsonReader.skipValue();
-        } catch (JSONException | ArrayIndexOutOfBoundsException error) {
-            return validateResult = false;
-        } finally {
-            jsonReader.close();
-        }
-
-        if (firstChar == '{') {
-            type = Type.Object;
-        } else if (firstChar == '[') {
-            type = Type.Array;
-        } else {
-            type = Type.Value;
-        }
-
-        return validateResult = jsonReader.isEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType() {
-        if (type == null) {
-            validate();
-        }
-
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

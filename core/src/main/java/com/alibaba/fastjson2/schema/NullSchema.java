@@ -2,23 +2,19 @@ package com.alibaba.fastjson2.schema;
 
 import com.alibaba.fastjson2.JSONObject;
 
-final class NullSchema
-        extends JSONSchema {
+final class NullSchema extends JSONSchema {
+
     NullSchema(JSONObject input) {
         super(input);
     }
 
     @Override
     public Type getType() {
-        return Type.Null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ValidateResult validateInternal(Object value) {
-        if (value == null) {
-            return SUCCESS;
-        }
-
-        return new ValidateResult(false, "expect type %s, but %s", Type.Null, value.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

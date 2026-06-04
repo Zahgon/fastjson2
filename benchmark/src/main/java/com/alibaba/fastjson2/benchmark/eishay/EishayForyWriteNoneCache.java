@@ -14,39 +14,27 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class EishayForyWriteNoneCache {
+
     static final Class[] classes = new Class[10_000];
+
     static final Object[] objects = new Object[classes.length];
+
     static int index;
 
-    static org.apache.fory.ThreadSafeFory fory = org.apache.fory.Fory.builder()
-            .withLanguage(org.apache.fory.config.Language.JAVA)
-            .withRefTracking(true)
-            .buildThreadSafeFory();
+    static org.apache.fory.ThreadSafeFory fory = org.apache.fory.Fory.builder().withLanguage(org.apache.fory.config.Language.JAVA).withRefTracking(true).buildThreadSafeFory();
 
-    static JSONWriter.Feature[] features = {
-            JSONWriter.Feature.WriteClassName,
-            JSONWriter.Feature.IgnoreNoneSerializable,
-            JSONWriter.Feature.FieldBased,
-            JSONWriter.Feature.ReferenceDetection,
-            JSONWriter.Feature.WriteNulls,
-            JSONWriter.Feature.NotWriteDefaultValue,
-            JSONWriter.Feature.NotWriteHashMapArrayListClassName,
-            JSONWriter.Feature.BeanToArray
-    };
-    static JSONWriter.Context context = new JSONWriter.Context(
-            JSONFactory.getDefaultObjectWriterProvider(), features
-    );
+    static JSONWriter.Feature[] features = { JSONWriter.Feature.WriteClassName, JSONWriter.Feature.IgnoreNoneSerializable, JSONWriter.Feature.FieldBased, JSONWriter.Feature.ReferenceDetection, JSONWriter.Feature.WriteNulls, JSONWriter.Feature.NotWriteDefaultValue, JSONWriter.Feature.NotWriteHashMapArrayListClassName, JSONWriter.Feature.BeanToArray };
+
+    static JSONWriter.Context context = new JSONWriter.Context(JSONFactory.getDefaultObjectWriterProvider(), features);
 
     static {
         try {
             InputStream is = EishayForyWriteNoneCache.class.getClassLoader().getResourceAsStream("data/eishay.json");
             String str = IOUtils.toString(is, "UTF-8");
-
             DynamicClassLoader classLoader = DynamicClassLoader.getInstance();
             EishayClassGen gen = new EishayClassGen();
             for (int i = 0; i < classes.length; i++) {
@@ -61,28 +49,15 @@ public class EishayForyWriteNoneCache {
 
     @Benchmark
     public void fastjson2JSONB(Blackhole bh) {
-        Object object = objects[(index++) % objects.length];
-        bh.consume(
-                JSONB.toBytes(object, context)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fory(Blackhole bh) {
-        Object object = objects[(index++) % objects.length];
-        byte[] bytes = fory.serialize(object);
-        bh.consume(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(EishayForyWriteNoneCache.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSONWriter;
 import org.openjdk.jmh.infra.Blackhole;
 
 public class ByteBench {
+
     private static final byte[] VALUES;
 
     static {
@@ -15,23 +16,14 @@ public class ByteBench {
     }
 
     public void utf8(Blackhole BH) {
-        JSONWriter jsonWriter = JSONWriter.ofUTF8();
-        jsonWriter.writeAny(VALUES);
-        BH.consume(jsonWriter.getBytes());
-        jsonWriter.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void utf16(Blackhole BH) {
-        JSONWriter jsonWriter = JSONWriter.ofUTF16();
-        jsonWriter.writeAny(VALUES);
-        BH.consume(jsonWriter.toString());
-        jsonWriter.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void jsonb(Blackhole BH) {
-        JSONWriter jsonWriter = JSONWriter.ofJSONB();
-        jsonWriter.writeAny(VALUES);
-        BH.consume(jsonWriter.getBytes());
-        jsonWriter.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

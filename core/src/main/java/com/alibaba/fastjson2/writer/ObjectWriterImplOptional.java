@@ -1,27 +1,24 @@
 package com.alibaba.fastjson2.writer;
 
 import com.alibaba.fastjson2.JSONWriter;
-
 import java.lang.reflect.Type;
 import java.util.Locale;
 import java.util.Optional;
 
-final class ObjectWriterImplOptional
-        extends ObjectWriterPrimitiveImpl {
+final class ObjectWriterImplOptional extends ObjectWriterPrimitiveImpl {
+
     static final ObjectWriterImplOptional INSTANCE = new ObjectWriterImplOptional(null, null);
 
     Type valueType;
+
     long features;
 
     final String format;
+
     final Locale locale;
 
     public static ObjectWriterImplOptional of(String format, Locale locale) {
-        if (format == null) {
-            return INSTANCE;
-        }
-
-        return new ObjectWriterImplOptional(format, locale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectWriterImplOptional(String format, Locale locale) {
@@ -37,45 +34,11 @@ final class ObjectWriterImplOptional
 
     @Override
     public void writeJSONB(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
-        if (object == null) {
-            jsonWriter.writeNull();
-            return;
-        }
-
-        Optional optional = (Optional) object;
-        if (!optional.isPresent()) {
-            jsonWriter.writeNull();
-            return;
-        }
-
-        Object value = optional.get();
-        ObjectWriter objectWriter = jsonWriter.getObjectWriter(value.getClass());
-        objectWriter.writeJSONB(jsonWriter, value, fieldName, null, features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
-        if (object == null) {
-            jsonWriter.writeNull();
-            return;
-        }
-
-        Optional optional = (Optional) object;
-        if (!optional.isPresent()) {
-            jsonWriter.writeNull();
-            return;
-        }
-
-        Object value = optional.get();
-        Class<?> valueClass = value.getClass();
-        ObjectWriter valueWriter = null;
-        if (format != null) {
-            valueWriter = FieldWriter.getObjectWriter(null, null, format, locale, valueClass);
-        }
-
-        if (valueWriter == null) {
-            valueWriter = jsonWriter.getObjectWriter(valueClass);
-        }
-        valueWriter.write(jsonWriter, value, fieldName, valueType, this.features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

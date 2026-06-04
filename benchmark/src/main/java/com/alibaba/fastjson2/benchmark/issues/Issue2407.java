@@ -5,12 +5,13 @@ import com.alibaba.fastjson2.annotation.JSONField;
 import org.apache.commons.io.IOUtils;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.infra.Blackhole;
-
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 public class Issue2407 {
+
     static String str;
+
     static byte[] utf8;
 
     static {
@@ -25,44 +26,57 @@ public class Issue2407 {
 
     @Benchmark
     public void parseArray(Blackhole bh) {
-        bh.consume(
-                JSON.parseArray(str)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void parseArray1(Blackhole bh) {
-        bh.consume(
-                JSON.parseArray(str, Bean.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Benchmark
+    //    @Benchmark
     public void parseArray1_utf8(Blackhole bh) {
-        bh.consume(
-                JSON.parseArray(utf8, Bean.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public class Bean {
+
         public String content;
+
         public String hostName;
+
         public String uniqueKey;
+
         public String originalAppName;
+
         public String odinLeaf;
+
         public long logTime;
+
         public long logId;
+
         public String appName;
+
         public String queryFrom;
+
         public String logName;
+
         public int isService;
+
         public long pathId;
+
         public String timestamp;
+
         public long collectTime;
+
         public String fileKey;
+
         public String parentPath;
+
         public long offset;
+
         public long preOffset;
+
         @JSONField(name = "ENV_ODIN_SU")
         public String envOdinSu;
     }

@@ -4,7 +4,6 @@ import com.alibaba.fastjson2.JSONB;
 import com.alibaba.fastjson2.JSONWriter;
 import com.alibaba.fastjson2.benchmark.vo.CartItemDO2;
 import org.openjdk.jmh.annotations.*;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -15,13 +14,14 @@ import java.util.concurrent.TimeUnit;
 @Measurement(iterations = 1000, time = 5)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 public class CartItemDO2Benchmark {
-    private static volatile List<CartItemDO2> list; // 使用 volatile 修饰确保可见性
+
+    // 使用 volatile 修饰确保可见性
+    private static volatile List<CartItemDO2> list;
 
     private static List<CartItemDO2> newCartsItem() {
         if (list != null) {
             return list;
         }
-
         synchronized (CartItemDO2Benchmark.class) {
             if (list == null) {
                 list = new ArrayList<>();
@@ -47,10 +47,6 @@ public class CartItemDO2Benchmark {
 
     @Benchmark
     public byte[] testCartItem() throws Exception {
-        return JSONB.toBytes(
-                newCartsItem(),
-                JSONB.symbolTable("myId"),
-                JSONWriter.Feature.BeanToArray
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

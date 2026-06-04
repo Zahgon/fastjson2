@@ -12,13 +12,15 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class GeoIPWriteString {
+
     static GeoIP object;
+
     static final ObjectMapper mapper = new ObjectMapper();
+
     static final Gson gson = new Gson();
 
     static {
@@ -33,43 +35,30 @@ public class GeoIPWriteString {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.toJSONString(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(JSON.toJSONString(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.writeValueAsString(object));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void wastjson(Blackhole bh) throws Exception {
-        bh.consume(
-                io.github.wycst.wast.json.JSON.toJsonString(object)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void gson(Blackhole bh) throws Exception {
-        bh.consume(
-                gson.toJson(object)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(GeoIPWriteString.class.getName())
-                .mode(Mode.Throughput)
-                .warmupIterations(3)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

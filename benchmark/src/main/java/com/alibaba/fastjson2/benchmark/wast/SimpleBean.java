@@ -5,96 +5,102 @@ import java.util.List;
 import java.util.Map;
 
 public class SimpleBean {
+
     private int id;
+
     private long version;
+
     private double percent;
+
     private String name;
 
     @com.alibaba.fastjson.annotation.JSONField(format = "yyyy-MM-dd HH:mm:ss")
     @com.alibaba.fastjson2.annotation.JSONField(format = "yyyy-MM-dd HH:mm:ss")
     @com.fasterxml.jackson.annotation.JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "GMT+8")
     private Date date;
+
     private SimpleEnum simpleEnum;
+
     private Map<String, Object> mapInstance;
+
     private List<Object> list;
 
     private List<Object> versions;
 
     public enum SimpleEnum {
-        EnumOne,
-        EnumTwo,
-        EnumThree
+
+        EnumOne, EnumTwo, EnumThree
     }
 
     public int getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setId(int id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(long version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public double getPercent() {
-        return percent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPercent(double percent) {
-        this.percent = percent;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDate() {
-        return date;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDate(Date date) {
-        this.date = date;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SimpleEnum getSimpleEnum() {
-        return simpleEnum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSimpleEnum(SimpleEnum simpleEnum) {
-        this.simpleEnum = simpleEnum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, Object> getMapInstance() {
-        return mapInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMapInstance(Map<String, Object> mapInstance) {
-        this.mapInstance = mapInstance;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Object> getList() {
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setList(List<Object> list) {
-        this.list = list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Object> getVersions() {
-        return versions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersions(List<Object> versions) {
-        this.versions = versions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

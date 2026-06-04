@@ -1,12 +1,11 @@
 package com.alibaba.fastjson2.reader;
 
 import com.alibaba.fastjson2.JSONReader;
-
 import java.lang.reflect.Type;
 import java.math.BigInteger;
 
-final class ObjectReaderImplBigInteger
-        extends ObjectReaderPrimitive<BigInteger> {
+final class ObjectReaderImplBigInteger extends ObjectReaderPrimitive<BigInteger> {
+
     static final ObjectReaderImplBigInteger INSTANCE = new ObjectReaderImplBigInteger();
 
     public ObjectReaderImplBigInteger() {
@@ -15,11 +14,11 @@ final class ObjectReaderImplBigInteger
 
     @Override
     public BigInteger readJSONBObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        return jsonReader.readBigInteger();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public BigInteger readObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        return jsonReader.readBigInteger();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

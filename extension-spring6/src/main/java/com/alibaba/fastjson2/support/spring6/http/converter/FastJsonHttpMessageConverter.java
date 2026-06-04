@@ -13,7 +13,6 @@ import org.springframework.http.converter.AbstractHttpMessageConverter;
 import org.springframework.http.converter.GenericHttpMessageConverter;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.converter.HttpMessageNotWritableException;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -30,9 +29,8 @@ import java.nio.charset.StandardCharsets;
  * @see GenericHttpMessageConverter
  * @since 2.0.22
  */
-public class FastJsonHttpMessageConverter
-        extends AbstractHttpMessageConverter<Object>
-        implements GenericHttpMessageConverter<Object> {
+public class FastJsonHttpMessageConverter extends AbstractHttpMessageConverter<Object> implements GenericHttpMessageConverter<Object> {
+
     public static final MediaType APPLICATION_JAVASCRIPT = new MediaType("application", "javascript");
 
     /**
@@ -52,64 +50,60 @@ public class FastJsonHttpMessageConverter
      * @return the fastJsonConfig.
      */
     public FastJsonConfig getFastJsonConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param fastJsonConfig the fastJsonConfig to set.
      */
     public void setFastJsonConfig(FastJsonConfig fastJsonConfig) {
-        this.config = fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean supports(Class<?> clazz) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canRead(Type type, Class<?> contextClass, MediaType mediaType) {
-        return super.canRead(contextClass, mediaType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canWrite(Type type, Class<?> clazz, MediaType mediaType) {
-        return super.canWrite(clazz, mediaType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object read(Type type, Class<?> contextClass, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
-        return readType(getType(type, contextClass), inputMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void write(Object o, Type type, MediaType contentType, HttpOutputMessage outputMessage) throws IOException, HttpMessageNotWritableException {
-        // support StreamingHttpOutputMessage in spring4.0+
-        super.write(o, contentType, outputMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object readInternal(Class<?> clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
-        return readType(getType(clazz, null), inputMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object readType(Type type, HttpInputMessage inputMessage) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
             InputStream in = inputMessage.getBody();
-
             byte[] buf = new byte[1024 * 64];
             for (; ; ) {
                 int len = in.read(buf);
                 if (len == -1) {
                     break;
                 }
-
                 if (len > 0) {
                     baos.write(buf, 0, len);
                 }
             }
             byte[] bytes = baos.toByteArray();
-
             return JSON.parseObject(bytes, type, config.getDateFormat(), config.getReaderFilters(), config.getReaderFeatures());
         } catch (JSONException ex) {
             throw new HttpMessageNotReadableException("JSON parse error: " + ex.getMessage(), ex, inputMessage);
@@ -120,51 +114,15 @@ public class FastJsonHttpMessageConverter
 
     @Override
     protected void writeInternal(Object object, HttpOutputMessage outputMessage) throws IOException, HttpMessageNotWritableException {
-        HttpHeaders headers = outputMessage.getHeaders();
-
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-            int contentLength;
-            if (object instanceof String && JSON.isValidObject((String) object)) {
-                byte[] strBytes = ((String) object).getBytes(config.getCharset());
-                contentLength = strBytes.length;
-                baos.write(strBytes, 0, strBytes.length);
-            } else if (object instanceof byte[] && JSON.isValid((byte[]) object)) {
-                byte[] strBytes = (byte[]) object;
-                contentLength = strBytes.length;
-                baos.write(strBytes, 0, strBytes.length);
-            } else {
-                if (object instanceof JSONPObject) {
-                    headers.setContentType(APPLICATION_JAVASCRIPT);
-                }
-
-                contentLength = JSON.writeTo(
-                        baos, object,
-                        config.getDateFormat(),
-                        config.getWriterFilters(),
-                        config.getWriterFeatures()
-                );
-            }
-
-            if (headers.getContentLength() < 0 && config.isWriteContentLength()) {
-                headers.setContentLength(contentLength);
-            }
-
-            baos.writeTo(outputMessage.getBody());
-        } catch (JSONException ex) {
-            throw new HttpMessageNotWritableException("Could not write JSON: " + ex.getMessage(), ex);
-        } catch (IOException ex) {
-            throw new HttpMessageNotWritableException("I/O error while writing output message", ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Type getType(Type type, Class<?> contextClass) {
-        if (Spring4TypeResolvableHelper.isSupport()) {
-            return Spring4TypeResolvableHelper.getType(type, contextClass);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class Spring4TypeResolvableHelper {
+
         private static boolean hasClazzResolvableType;
 
         static {
@@ -192,7 +150,6 @@ public class FastJsonHttpMessageConverter
                     ParameterizedType parameterizedType = (ParameterizedType) type;
                     Class<?>[] generics = new Class[parameterizedType.getActualTypeArguments().length];
                     Type[] typeArguments = parameterizedType.getActualTypeArguments();
-
                     for (int i = 0; i < typeArguments.length; ++i) {
                         Type typeArgument = typeArguments[i];
                         if (typeArgument instanceof TypeVariable) {
@@ -206,11 +163,9 @@ public class FastJsonHttpMessageConverter
                             generics[i] = ResolvableType.forType(typeArgument).resolve();
                         }
                     }
-
                     return ResolvableType.forClassWithGenerics(resolvedType.getRawClass(), generics).getType();
                 }
             }
-
             return type;
         }
 
@@ -222,7 +177,6 @@ public class FastJsonHttpMessageConverter
                     return resolvedType;
                 }
             }
-
             ResolvableType superType = contextType.getSuperType();
             if (superType != ResolvableType.NONE) {
                 resolvedType = resolveVariable(typeVariable, superType);

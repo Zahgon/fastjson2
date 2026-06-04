@@ -19,19 +19,16 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.concurrent.TimeUnit;
 
 public class EishayWriteBinaryArrayMapping {
-    static final Fory fory = Fory.builder().withLanguage(Language.JAVA)
-            .withRefTracking(false)
-            .requireClassRegistration(false)
-            .withNumberCompressed(true)
-            .build();
+
+    static final Fory fory = Fory.builder().withLanguage(Language.JAVA).withRefTracking(false).requireClassRegistration(false).withNumberCompressed(true).build();
 
     static MediaContent mediaContent;
+
     private static final ThreadLocal<Kryo> kryos = ThreadLocal.withInitial(() -> {
         Kryo kryo = new Kryo();
         kryo.register(MediaContent.class);
@@ -49,9 +46,7 @@ public class EishayWriteBinaryArrayMapping {
         try {
             InputStream is = EishayWriteBinaryArrayMapping.class.getClassLoader().getResourceAsStream("data/eishay.json");
             String str = IOUtils.toString(is, "UTF-8");
-            mediaContent = JSONReader.of(str)
-                    .read(MediaContent.class);
-
+            mediaContent = JSONReader.of(str).read(MediaContent.class);
             Kryo kryo = new Kryo();
             kryo.register(MediaContent.class);
             kryo.register(ArrayList.class);
@@ -65,61 +60,42 @@ public class EishayWriteBinaryArrayMapping {
     }
 
     public int forySize() {
-        return fory.serialize(mediaContent).length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Benchmark
+    //    @Benchmark
     public void fory(Blackhole bh) {
-        bh.consume(
-                fory.serialize(mediaContent)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int jsonbSize() {
-        return JSONB.toBytes(mediaContent, JSONWriter.Feature.BeanToArray).length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jsonb(Blackhole bh) {
-        bh.consume(
-                JSONB.toBytes(mediaContent, JSONWriter.Feature.BeanToArray)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int kryoSize() {
-        Output output = outputs.get();
-        output.reset();
-        kryos.get().writeObject(output, mediaContent);
-        return output.toBytes().length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void kryo(Blackhole bh) throws Exception {
-        Output output = outputs.get();
-        output.reset();
-        kryos.get().writeObject(output, mediaContent);
-        bh.consume(output.toBytes());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int protobufSize() {
-        return MediaContentTransform.forward(mediaContent).toByteArray().length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void protobuf(Blackhole bh) throws Exception {
-        byte[] bytes = MediaContentTransform.forward(mediaContent).toByteArray();
-        bh.consume(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(EishayWriteBinaryArrayMapping.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

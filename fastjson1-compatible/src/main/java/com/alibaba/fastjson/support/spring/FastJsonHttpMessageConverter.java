@@ -15,14 +15,12 @@ import org.springframework.http.converter.AbstractHttpMessageConverter;
 import org.springframework.http.converter.GenericHttpMessageConverter;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.http.converter.HttpMessageNotWritableException;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
 import java.lang.reflect.TypeVariable;
-
 import static com.alibaba.fastjson.JSON.DEFAULT_PARSER_FEATURE;
 
 /**
@@ -35,10 +33,8 @@ import static com.alibaba.fastjson.JSON.DEFAULT_PARSER_FEATURE;
  * @see GenericHttpMessageConverter
  * @since 2.0.2
  */
+public class FastJsonHttpMessageConverter extends AbstractHttpMessageConverter<Object> implements GenericHttpMessageConverter<Object> {
 
-public class FastJsonHttpMessageConverter
-        extends AbstractHttpMessageConverter<Object>
-        implements GenericHttpMessageConverter<Object> {
     public static final MediaType APPLICATION_JAVASCRIPT = new MediaType("application", "javascript");
 
     /**
@@ -58,87 +54,65 @@ public class FastJsonHttpMessageConverter
      * @return the fastJsonConfig.
      */
     public FastJsonConfig getFastJsonConfig() {
-        return fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param fastJsonConfig the fastJsonConfig to set.
      */
     public void setFastJsonConfig(FastJsonConfig fastJsonConfig) {
-        this.fastJsonConfig = fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean supports(Class<?> clazz) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canRead(Type type, Class<?> contextClass, MediaType mediaType) {
-        return super.canRead(contextClass, mediaType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean canWrite(Type type, Class<?> clazz, MediaType mediaType) {
-        return super.canWrite(clazz, mediaType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public Object read(
-            Type type,
-            Class<?> contextClass,
-            HttpInputMessage inputMessage
-    ) throws IOException, HttpMessageNotReadableException {
-        return readType(getType(type, contextClass), inputMessage);
+    public Object read(Type type, Class<?> contextClass, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public void write(
-            Object o,
-            Type type,
-            MediaType contentType,
-            HttpOutputMessage outputMessage
-    ) throws IOException, HttpMessageNotWritableException {
-        // support StreamingHttpOutputMessage in spring4.0+
-        super.write(o, contentType, outputMessage);
+    public void write(Object o, Type type, MediaType contentType, HttpOutputMessage outputMessage) throws IOException, HttpMessageNotWritableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected Object readInternal(
-            Class<?> clazz,
-            HttpInputMessage inputMessage
-    ) throws IOException, HttpMessageNotReadableException {
-        return readType(getType(clazz, null), inputMessage);
+    protected Object readInternal(Class<?> clazz, HttpInputMessage inputMessage) throws IOException, HttpMessageNotReadableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object readType(Type type, HttpInputMessage inputMessage) {
         try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
             InputStream in = inputMessage.getBody();
-
             byte[] buf = new byte[1024 * 64];
             for (; ; ) {
                 int len = in.read(buf);
                 if (len == -1) {
                     break;
                 }
-
                 if (len > 0) {
                     baos.write(buf, 0, len);
                 }
             }
             byte[] bytes = baos.toByteArray();
-
-            JSONReader.Context context = JSON.createReadContext(
-                    JSONFactory.getDefaultObjectReaderProvider(),
-                    DEFAULT_PARSER_FEATURE,
-                    fastJsonConfig.getFeatures()
-            );
-
+            JSONReader.Context context = JSON.createReadContext(JSONFactory.getDefaultObjectReaderProvider(), DEFAULT_PARSER_FEATURE, fastJsonConfig.getFeatures());
             String dateFormat = fastJsonConfig.getDateFormat();
             if (dateFormat != null) {
                 context.setDateFormat(dateFormat);
             }
-
             return JSON.parseObject(bytes, type, context);
         } catch (JSONException ex) {
             throw new HttpMessageNotReadableException("JSON parse error: " + ex.getMessage(), ex);
@@ -148,55 +122,16 @@ public class FastJsonHttpMessageConverter
     }
 
     @Override
-    protected void writeInternal(
-            Object object,
-            HttpOutputMessage outputMessage
-    ) throws IOException, HttpMessageNotWritableException {
-        try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
-            HttpHeaders headers = outputMessage.getHeaders();
-
-            int contentLength;
-            if (object instanceof String && com.alibaba.fastjson2.JSON.isValidObject((String) object)) {
-                byte[] strBytes = ((String) object).getBytes(fastJsonConfig.getCharset());
-                contentLength = strBytes.length;
-                outputMessage.getBody().write(strBytes, 0, strBytes.length);
-            } else if (object instanceof byte[] && com.alibaba.fastjson2.JSON.isValid((byte[]) object)) {
-                byte[] strBytes = (byte[]) object;
-                contentLength = strBytes.length;
-                outputMessage.getBody().write(strBytes, 0, strBytes.length);
-            } else {
-                if (object instanceof JSONPObject) {
-                    headers.setContentType(APPLICATION_JAVASCRIPT);
-                }
-
-                contentLength = JSON.writeJSONString(
-                        baos, object,
-                        fastJsonConfig.getDateFormat(),
-                        fastJsonConfig.getSerializeFilters(),
-                        fastJsonConfig.getSerializerFeatures()
-                );
-            }
-
-            if (headers.getContentLength() < 0 && fastJsonConfig.isWriteContentLength()) {
-                headers.setContentLength(contentLength);
-            }
-
-            baos.writeTo(outputMessage.getBody());
-        } catch (JSONException ex) {
-            throw new HttpMessageNotWritableException("Could not write JSON: " + ex.getMessage(), ex);
-        } catch (IOException ex) {
-            throw new HttpMessageNotWritableException("I/O error while writing output message", ex);
-        }
+    protected void writeInternal(Object object, HttpOutputMessage outputMessage) throws IOException, HttpMessageNotWritableException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Type getType(Type type, Class<?> contextClass) {
-        if (Spring4TypeResolvableHelper.isSupport()) {
-            return Spring4TypeResolvableHelper.getType(type, contextClass);
-        }
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static class Spring4TypeResolvableHelper {
+
         private static boolean hasClazzResolvableType;
 
         static {
@@ -216,10 +151,7 @@ public class FastJsonHttpMessageConverter
             if (contextClass != null) {
                 ResolvableType resolvedType = ResolvableType.forType(type);
                 if (type instanceof TypeVariable) {
-                    ResolvableType resolvedTypeVariable = resolveVariable(
-                            (TypeVariable) type,
-                            ResolvableType.forClass(contextClass)
-                    );
+                    ResolvableType resolvedTypeVariable = resolveVariable((TypeVariable) type, ResolvableType.forClass(contextClass));
                     if (resolvedTypeVariable != ResolvableType.NONE) {
                         return resolvedTypeVariable.resolve();
                     }
@@ -227,14 +159,10 @@ public class FastJsonHttpMessageConverter
                     ParameterizedType parameterizedType = (ParameterizedType) type;
                     Class<?>[] generics = new Class[parameterizedType.getActualTypeArguments().length];
                     Type[] typeArguments = parameterizedType.getActualTypeArguments();
-
                     for (int i = 0; i < typeArguments.length; ++i) {
                         Type typeArgument = typeArguments[i];
                         if (typeArgument instanceof TypeVariable) {
-                            ResolvableType resolvedTypeArgument = resolveVariable(
-                                    (TypeVariable) typeArgument,
-                                    ResolvableType.forClass(contextClass)
-                            );
+                            ResolvableType resolvedTypeArgument = resolveVariable((TypeVariable) typeArgument, ResolvableType.forClass(contextClass));
                             if (resolvedTypeArgument != ResolvableType.NONE) {
                                 generics[i] = resolvedTypeArgument.resolve();
                             } else {
@@ -244,11 +172,9 @@ public class FastJsonHttpMessageConverter
                             generics[i] = ResolvableType.forType(typeArgument).resolve();
                         }
                     }
-
                     return ResolvableType.forClassWithGenerics(resolvedType.getRawClass(), generics).getType();
                 }
             }
-
             return type;
         }
 
@@ -260,7 +186,6 @@ public class FastJsonHttpMessageConverter
                     return resolvedType;
                 }
             }
-
             ResolvableType superType = contextType.getSuperType();
             if (superType != ResolvableType.NONE) {
                 resolvedType = resolveVariable(typeVariable, superType);

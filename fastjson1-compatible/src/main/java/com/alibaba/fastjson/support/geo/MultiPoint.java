@@ -5,9 +5,9 @@ import com.alibaba.fastjson.annotation.JSONType;
 /**
  * @since 1.2.68
  */
-@JSONType(typeName = "MultiPoint", orders = {"type", "bbox", "coordinates"})
-public class MultiPoint
-        extends Geometry {
+@JSONType(typeName = "MultiPoint", orders = { "type", "bbox", "coordinates" })
+public class MultiPoint extends Geometry {
+
     private double[][] coordinates;
 
     public MultiPoint() {
@@ -15,10 +15,10 @@ public class MultiPoint
     }
 
     public double[][] getCoordinates() {
-        return coordinates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCoordinates(double[][] coordinates) {
-        this.coordinates = coordinates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

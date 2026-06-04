@@ -34,6 +34,7 @@ import com.alibaba.fastjson2.JSONException;
  * @author Eugene Kuleshov
  */
 public final class MethodWriter {
+
     MethodWriter mv;
 
     /**
@@ -64,7 +65,6 @@ public final class MethodWriter {
     private final String descriptor;
 
     // Code attribute fields and sub attributes:
-
     /**
      * The max_stack field of the Code attribute.
      */
@@ -89,6 +89,7 @@ public final class MethodWriter {
      * The 'entries' array of the StackMapTable code attribute.
      */
     private ByteVector stackMapTableEntries;
+
     /**
      * The first basic block of the method. The next ones (in bytecode offset order) can be accessed
      * with the {@link Label#nextBasicBlock} field.
@@ -108,6 +109,7 @@ public final class MethodWriter {
      * format as {@link #currentFrame}.
      */
     private int[] previousFrame;
+
     private int[] currentFrame;
 
     boolean hasAsmInstructions;
@@ -123,7 +125,6 @@ public final class MethodWriter {
     // -----------------------------------------------------------------------------------------------
     // Constructor and accessors
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Constructs a new {@link MethodWriter}.
      *
@@ -132,13 +133,7 @@ public final class MethodWriter {
      * @param name        the method's name.
      * @param descriptor  the method's descriptor (see {@link Type}).
      */
-    MethodWriter(
-            SymbolTable symbolTable,
-            int access,
-            String name,
-            String descriptor,
-            int codeInitCapacity
-    ) {
+    MethodWriter(SymbolTable symbolTable, int access, String name, String descriptor, int codeInitCapacity) {
         this.symbolTable = symbolTable;
         this.accessFlags = "<init>".equals(name) ? access | Constants.ACC_CONSTRUCTOR : access;
         this.nameIndex = symbolTable.addConstantUtf8(name);
@@ -146,7 +141,6 @@ public final class MethodWriter {
         this.descriptorIndex = symbolTable.addConstantUtf8(descriptor);
         this.descriptor = descriptor;
         this.code = new ByteVector(codeInitCapacity);
-
         // Update maxLocals and currentLocals.
         int argumentsSize = Type.getArgumentsAndReturnSizes(descriptor) >> 2;
         if ((access & Opcodes.ACC_STATIC) != 0) {
@@ -161,181 +155,140 @@ public final class MethodWriter {
     // -----------------------------------------------------------------------------------------------
     // Implementation of the MethodVisitor abstract class
     // -----------------------------------------------------------------------------------------------
-
     public void return_() {
-        visitInsn(Opcodes.RETURN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ireturn() {
-        visitInsn(Opcodes.IRETURN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void areturn() {
-        visitInsn(Opcodes.ARETURN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_0() {
-        visitInsn(Opcodes.ICONST_0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_1() {
-        visitInsn(Opcodes.ICONST_1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_2() {
-        visitInsn(Opcodes.ICONST_2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_3() {
-        visitInsn(Opcodes.ICONST_3);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_4() {
-        visitInsn(Opcodes.ICONST_4);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_5() {
-        visitInsn(Opcodes.ICONST_5);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_n(int n) {
-        switch (n) {
-            case 0:
-                iconst_0();
-                break;
-            case 1:
-                iconst_1();
-                break;
-            case 2:
-                iconst_2();
-                break;
-            case 3:
-                iconst_3();
-                break;
-            case 4:
-                iconst_4();
-                break;
-            case 5:
-                iconst_5();
-                break;
-            case -1:
-                iconst_m1();
-                break;
-            default:
-                if (n >= -128 && n < 127) {
-                    bipush(n);
-                } else if (n >= -32768 && n < 32767) {
-                    sipush(n);
-                } else {
-                    visitLdcInsn(n);
-                }
-                break;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iconst_m1() {
-        visitInsn(Opcodes.ICONST_M1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void lconst_0() {
-        visitInsn(Opcodes.LCONST_0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void lcmp() {
-        visitInsn(Opcodes.LCMP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void land() {
-        visitInsn(Opcodes.LAND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iadd() {
-        visitInsn(Opcodes.IADD);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void isub() {
-        visitInsn(Opcodes.ISUB);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void imul() {
-        visitInsn(Opcodes.IMUL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void bastore() {
-        visitInsn(Opcodes.BASTORE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void castore() {
-        visitInsn(Opcodes.CASTORE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void aconst_null() {
-        visitInsn(Opcodes.ACONST_NULL);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ixor() {
-        visitInsn(Opcodes.IXOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ineg() {
-        visitInsn(Opcodes.INEG);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void lor() {
-        visitInsn(Opcodes.LOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void swap() {
-        visitInsn(Opcodes.SWAP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void arraylength() {
-        visitInsn(Opcodes.ARRAYLENGTH);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void l2i() {
-        visitInsn(Opcodes.L2I);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void i2l() {
-        visitInsn(Opcodes.I2L);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void i2f() {
-        visitInsn(Opcodes.I2F);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void i2d() {
-        visitInsn(Opcodes.I2D);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void cmpWithZero(Class<?> fieldClass) {
-        if (fieldClass == long.class) {
-            visitInsn(Opcodes.LCONST_0);
-            visitInsn(Opcodes.LCMP);
-        } else if (fieldClass == double.class) {
-            visitInsn(Opcodes.DCONST_0);
-            visitInsn(Opcodes.DCMPL);
-        } else if (fieldClass == float.class) {
-            visitInsn(Opcodes.FCONST_0);
-            visitInsn(Opcodes.FCMPL);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void lxor() {
-        visitInsn(Opcodes.LXOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void lushr() {
-        visitInsn(Opcodes.LUSHR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void aaload() {
-        visitInsn(Opcodes.AALOAD);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void aastore() {
-        visitInsn(Opcodes.AASTORE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitInsn(final int opcode) {
@@ -352,11 +305,11 @@ public final class MethodWriter {
     }
 
     public void sipush(final int operand) {
-        visitIntInsn(Opcodes.SIPUSH, operand);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void bipush(final int operand) {
-        visitIntInsn(Opcodes.BIPUSH, operand);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitIntInsn(final int opcode, final int operand) {
@@ -364,7 +317,8 @@ public final class MethodWriter {
         // Add the instruction to the bytecode of the method.
         if (opcode == Opcodes.SIPUSH) {
             code.put12(opcode, operand);
-        } else { // BIPUSH or NEWARRAY
+        } else {
+            // BIPUSH or NEWARRAY
             code.put11(opcode, operand);
         }
         // If needed, update the maximum stack size and number of locals, and stack map frames.
@@ -374,140 +328,86 @@ public final class MethodWriter {
     }
 
     public void loadLocal(Class<?> cls, int var) {
-        if (cls == byte.class || cls == short.class || cls == int.class || cls == char.class || cls == boolean.class) {
-            visitVarInsn(Opcodes.ILOAD, var);
-        } else if (cls == long.class) {
-            visitVarInsn(Opcodes.LLOAD, var);
-        } else if (cls == float.class) {
-            visitVarInsn(Opcodes.FLOAD, var);
-        } else if (cls == double.class) {
-            visitVarInsn(Opcodes.DLOAD, var);
-        } else {
-            visitVarInsn(Opcodes.ALOAD, var);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void storeLocal(Class<?> cls, int var) {
-        if (cls == byte.class || cls == short.class || cls == int.class || cls == char.class || cls == boolean.class) {
-            visitVarInsn(Opcodes.ISTORE, var);
-        } else if (cls == long.class) {
-            visitVarInsn(Opcodes.LSTORE, var);
-        } else if (cls == float.class) {
-            visitVarInsn(Opcodes.FSTORE, var);
-        } else if (cls == double.class) {
-            visitVarInsn(Opcodes.DSTORE, var);
-        } else {
-            visitVarInsn(Opcodes.ASTORE, var);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void aload(final int var) {
-        visitVarInsn(Opcodes.ALOAD, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void astore(final int var) {
-        visitVarInsn(Opcodes.ASTORE, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void iload(final int var) {
-        visitVarInsn(Opcodes.ILOAD, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void istore(final int var) {
-        visitVarInsn(Opcodes.ISTORE, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void lload(final int var) {
-        visitVarInsn(Opcodes.LLOAD, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void lstore(final int var) {
-        visitVarInsn(Opcodes.LSTORE, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void fstore(final int var) {
-        visitVarInsn(Opcodes.FSTORE, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void dstore(final int var) {
-        visitVarInsn(Opcodes.DSTORE, var);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void dup() {
-        visitInsn(Opcodes.DUP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void dup(Class<?> fieldClass) {
-        if (fieldClass == long.class || fieldClass == double.class) {
-            visitInsn(Opcodes.DUP2);
-        } else {
-            visitInsn(Opcodes.DUP);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void dup2() {
-        visitInsn(Opcodes.DUP2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void pop() {
-        visitInsn(Opcodes.POP);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visitVarInsn(final int opcode, final int var) {
-        lastBytecodeOffset = code.length;
-        // Add the instruction to the bytecode of the method.
-        if (var < 4 && opcode != Opcodes.RET) {
-            int optimizedOpcode;
-            if (opcode < Opcodes.ISTORE) {
-                optimizedOpcode = Constants.ILOAD_0 + ((opcode - Opcodes.ILOAD) << 2) + var;
-            } else {
-                optimizedOpcode = Constants.ISTORE_0 + ((opcode - Opcodes.ISTORE) << 2) + var;
-            }
-            code.putByte(optimizedOpcode);
-        } else if (var >= 256) {
-            code.putByte(Constants.WIDE).put12(opcode, var);
-        } else {
-            code.put11(opcode, var);
-        }
-        // If needed, update the maximum stack size and number of locals, and stack map frames.
-        if (currentBasicBlock != null) {
-            currentBasicBlock.frame.execute(opcode, var, null, null);
-        }
-
-        int currentMaxLocals;
-        if (opcode == Opcodes.LLOAD
-                || opcode == Opcodes.DLOAD
-                || opcode == Opcodes.LSTORE
-                || opcode == Opcodes.DSTORE) {
-            currentMaxLocals = var + 2;
-        } else {
-            currentMaxLocals = var + 1;
-        }
-        if (currentMaxLocals > maxLocals) {
-            maxLocals = currentMaxLocals;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void checkcast(final String type) {
-        visitTypeInsn(Opcodes.CHECKCAST, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void new_(final String type) {
-        visitTypeInsn(Opcodes.NEW, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void anewArray(final String type) {
-        visitTypeInsn(Opcodes.ANEWARRAY, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void instanceOf(final String type) {
-        visitTypeInsn(Opcodes.INSTANCEOF, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitTypeInsn(final int opcode, final String type) {
         lastBytecodeOffset = code.length;
         // Add the instruction to the bytecode of the method.
-        Symbol typeSymbol = symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, type);
+        Symbol typeSymbol = symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/
+        7, type);
         code.put12(opcode, typeSymbol.index);
         // If needed, update the maximum stack size and number of locals, and stack map frames.
         if (currentBasicBlock != null) {
@@ -516,22 +416,22 @@ public final class MethodWriter {
     }
 
     public void getfield(final String owner, final String name, final String descriptor) {
-        visitFieldInsn(Opcodes.GETFIELD, owner, name, descriptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putfield(final String owner, final String name, final String descriptor) {
-        visitFieldInsn(Opcodes.PUTFIELD, owner, name, descriptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void getstatic(final String owner, final String name, final String descriptor) {
-        visitFieldInsn(Opcodes.GETSTATIC, owner, name, descriptor);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void visitFieldInsn(
-            final int opcode, final String owner, final String name, final String descriptor) {
+    private void visitFieldInsn(final int opcode, final String owner, final String name, final String descriptor) {
         lastBytecodeOffset = code.length;
         // Add the instruction to the bytecode of the method.
-        Symbol fieldrefSymbol = symbolTable.addConstantMemberReference(/*CONSTANT_FIELDREF_TAG*/ 9, owner, name, descriptor);
+        Symbol fieldrefSymbol = symbolTable.addConstantMemberReference(/*CONSTANT_FIELDREF_TAG*/
+        9, owner, name, descriptor);
         code.put12(opcode, fieldrefSymbol.index);
         // If needed, update the maximum stack size and number of locals, and stack map frames.
         if (currentBasicBlock != null) {
@@ -540,42 +440,33 @@ public final class MethodWriter {
     }
 
     public void invokestatic(final String owner, final String name, final String descriptor) {
-        visitMethodInsn(Opcodes.INVOKESTATIC, owner, name, descriptor, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void invokestatic(final String owner, final String name, final String descriptor, final boolean isInterface) {
-        visitMethodInsn(Opcodes.INVOKESTATIC, owner, name, descriptor, isInterface);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void invokevirtual(final String owner, final String name, final String descriptor) {
-        visitMethodInsn(Opcodes.INVOKEVIRTUAL, owner, name, descriptor, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void invokeinterface(final String owner, final String name, final String descriptor) {
-        visitMethodInsn(Opcodes.INVOKEINTERFACE, owner, name, descriptor, true);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void invokespecial(final String owner, final String name, final String descriptor) {
-        visitMethodInsn(Opcodes.INVOKESPECIAL, owner, name, descriptor, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void visitMethodInsn(
-            final int opcode,
-            final String owner,
-            final String name,
-            final String descriptor,
-            final boolean isInterface) {
+    private void visitMethodInsn(final int opcode, final String owner, final String name, final String descriptor, final boolean isInterface) {
         lastBytecodeOffset = code.length;
         // Add the instruction to the bytecode of the method.
-        Symbol methodrefSymbol = symbolTable.addConstantMemberReference(
-                isInterface ? /*CONSTANT_INTERFACE_METHODREF_TAG*/ 11 : /*CONSTANT_METHODREF_TAG*/ 10,
-                owner,
-                name,
-                descriptor
-        );
+        Symbol methodrefSymbol = symbolTable.addConstantMemberReference(isInterface ? /*CONSTANT_INTERFACE_METHODREF_TAG*/
+        11 : /*CONSTANT_METHODREF_TAG*/
+        10, owner, name, descriptor);
         if (opcode == Opcodes.INVOKEINTERFACE) {
-            code.put12(Opcodes.INVOKEINTERFACE, methodrefSymbol.index)
-                    .put11(methodrefSymbol.getArgumentsAndReturnSizes() >> 2, 0);
+            code.put12(Opcodes.INVOKEINTERFACE, methodrefSymbol.index).put11(methodrefSymbol.getArgumentsAndReturnSizes() >> 2, 0);
         } else {
             code.put12(opcode, methodrefSymbol.index);
         }
@@ -586,62 +477,60 @@ public final class MethodWriter {
     }
 
     public void ifeq(final Label label) {
-        visitJumpInsn(Opcodes.IFEQ, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ifne(final Label label) {
-        visitJumpInsn(Opcodes.IFNE, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ifge(final Label label) {
-        visitJumpInsn(Opcodes.IFGE, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ifnull(final Label label) {
-        visitJumpInsn(Opcodes.IFNULL, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void if_icmpeq(final Label label) {
-        visitJumpInsn(Opcodes.IF_ICMPEQ, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void if_acmpeq(final Label label) {
-        visitJumpInsn(Opcodes.IF_ACMPEQ, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void if_acmpne(final Label label) {
-        visitJumpInsn(Opcodes.IF_ACMPNE, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void goto_(final Label label) {
-        visitJumpInsn(Opcodes.GOTO, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void ifnonnull(final Label label) {
-        visitJumpInsn(Opcodes.IFNONNULL, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void if_icmpge(final Label label) {
-        visitJumpInsn(Opcodes.IF_ICMPGE, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void if_icmple(final Label label) {
-        visitJumpInsn(Opcodes.IF_ICMPLE, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void if_icmpne(final Label label) {
-        visitJumpInsn(Opcodes.IF_ICMPNE, label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitJumpInsn(final int opcode, final Label label) {
         lastBytecodeOffset = code.length;
         // Add the instruction to the bytecode of the method.
         // Compute the 'base' opcode, i.e. GOTO or JSR if opcode is GOTO_W or JSR_W, otherwise opcode.
-        int baseOpcode =
-                opcode >= Constants.GOTO_W ? opcode - Constants.WIDE_JUMP_OPCODE_DELTA : opcode;
+        int baseOpcode = opcode >= Constants.GOTO_W ? opcode - Constants.WIDE_JUMP_OPCODE_DELTA : opcode;
         boolean nextInsnIsJumpTarget = false;
-        if ((label.flags & Label.FLAG_RESOLVED) != 0
-                && label.bytecodeOffset - code.length < Short.MIN_VALUE) {
+        if ((label.flags & Label.FLAG_RESOLVED) != 0 && label.bytecodeOffset - code.length < Short.MIN_VALUE) {
             // Case of a backward jump with an offset < -32768. In this case we automatically replace GOTO
             // with GOTO_W, JSR with JSR_W and IFxxx <l> with IFNOTxxx <L> GOTO_W <l> L:..., where
             // IFNOTxxx is the "opposite" opcode of IFxxx (e.g. IFNE for IFEQ) and where <L> designates
@@ -680,7 +569,6 @@ public final class MethodWriter {
             code.putByte(baseOpcode);
             label.put(code, code.length - 1, false);
         }
-
         // If needed, update the maximum stack size and number of locals, and stack map frames.
         if (currentBasicBlock != null) {
             Label nextBasicBlock = null;
@@ -695,7 +583,6 @@ public final class MethodWriter {
                 // should not compute stack frame types for its instructions).
                 nextBasicBlock = new Label();
             }
-
             // If the next instruction starts a new basic block, call visitLabel to add the label of this
             // instruction as a successor of the current block, and to start a new basic block.
             if (nextBasicBlock != null) {
@@ -711,185 +598,60 @@ public final class MethodWriter {
     }
 
     public void visitLabel(final Label label) {
-        // Resolve the forward references to this label, if any.
-        hasAsmInstructions |= label.resolve(code.data, code.length);
-        // visitLabel starts a new basic block (except for debug only labels), so we need to update the
-        // previous and current block references and list of successors.
-        if ((label.flags & Label.FLAG_DEBUG_ONLY) != 0) {
-            return;
-        }
-
-        if (currentBasicBlock != null) {
-            if (label.bytecodeOffset == currentBasicBlock.bytecodeOffset) {
-                // We use {@link Label#getCanonicalInstance} to store the state of a basic block in only
-                // one place, but this does not work for labels which have not been visited yet.
-                // Therefore, when we detect here two labels having the same bytecode offset, we need to
-                // - consolidate the state scattered in these two instances into the canonical instance:
-                currentBasicBlock.flags |= (label.flags & Label.FLAG_JUMP_TARGET);
-                // - make sure the two instances share the same Frame instance (the implementation of
-                // {@link Label#getCanonicalInstance} relies on this property; here label.frame should be
-                // null):
-                label.frame = currentBasicBlock.frame;
-                // - and make sure to NOT assign 'label' into 'currentBasicBlock' or 'lastBasicBlock', so
-                // that they still refer to the canonical instance for this bytecode offset.
-                return;
-            }
-            // End the current basic block (with one new successor).
-            addSuccessorToCurrentBasicBlock(label);
-        }
-        // Append 'label' at the end of the basic block list.
-        if (lastBasicBlock != null) {
-            if (label.bytecodeOffset == lastBasicBlock.bytecodeOffset) {
-                // Same comment as above.
-                lastBasicBlock.flags |= (label.flags & Label.FLAG_JUMP_TARGET);
-                // Here label.frame should be null.
-                label.frame = lastBasicBlock.frame;
-                currentBasicBlock = lastBasicBlock;
-                return;
-            }
-            lastBasicBlock.nextBasicBlock = label;
-        }
-        lastBasicBlock = label;
-        // Make it the new current basic block.
-        currentBasicBlock = label;
-        // Here label.frame should be null.
-        label.frame = new Frame(label);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-//
-//  public void visitLdcInsn(final Object value) {
-//    lastBytecodeOffset = code.length;
-//    // Add the instruction to the bytecode of the method.
-//    Symbol constantSymbol = symbolTable.addConstant(value);
-//    int constantIndex = constantSymbol.index;
-//    char firstDescriptorChar;
-//    boolean isLongOrDouble =
-//            constantSymbol.tag == Symbol.CONSTANT_LONG_TAG
-//                    || constantSymbol.tag == Symbol.CONSTANT_DOUBLE_TAG
-//                    || (constantSymbol.tag == Symbol.CONSTANT_DYNAMIC_TAG
-//                    && ((firstDescriptorChar = constantSymbol.value.charAt(0)) == 'J'
-//                    || firstDescriptorChar == 'D'));
-//    if (isLongOrDouble) {
-//      code.put12(Constants.LDC2_W, constantIndex);
-//    } else if (constantIndex >= 256) {
-//      code.put12(Constants.LDC_W, constantIndex);
-//    } else {
-//      code.put11(Opcodes.LDC, constantIndex);
-//    }
-//    // If needed, update the maximum stack size and number of locals, and stack map frames.
-//    if (currentBasicBlock != null) {
-//      currentBasicBlock.frame.execute(Opcodes.LDC, 0, constantSymbol, symbolTable);
-//    }
-//  }
 
+    //
+    //  public void visitLdcInsn(final Object value) {
+    //    lastBytecodeOffset = code.length;
+    //    // Add the instruction to the bytecode of the method.
+    //    Symbol constantSymbol = symbolTable.addConstant(value);
+    //    int constantIndex = constantSymbol.index;
+    //    char firstDescriptorChar;
+    //    boolean isLongOrDouble =
+    //            constantSymbol.tag == Symbol.CONSTANT_LONG_TAG
+    //                    || constantSymbol.tag == Symbol.CONSTANT_DOUBLE_TAG
+    //                    || (constantSymbol.tag == Symbol.CONSTANT_DYNAMIC_TAG
+    //                    && ((firstDescriptorChar = constantSymbol.value.charAt(0)) == 'J'
+    //                    || firstDescriptorChar == 'D'));
+    //    if (isLongOrDouble) {
+    //      code.put12(Constants.LDC2_W, constantIndex);
+    //    } else if (constantIndex >= 256) {
+    //      code.put12(Constants.LDC_W, constantIndex);
+    //    } else {
+    //      code.put11(Opcodes.LDC, constantIndex);
+    //    }
+    //    // If needed, update the maximum stack size and number of locals, and stack map frames.
+    //    if (currentBasicBlock != null) {
+    //      currentBasicBlock.frame.execute(Opcodes.LDC, 0, constantSymbol, symbolTable);
+    //    }
+    //  }
     public void visitLdcInsn(final String value) {
-        final int CONSTANT_STRING_TAG = 8;
-
-        lastBytecodeOffset = code.length;
-        // Add the instruction to the bytecode of the method.
-        Symbol constantSymbol = symbolTable.addConstantUtf8Reference(CONSTANT_STRING_TAG, value);
-        int constantIndex = constantSymbol.index;
-        if (constantIndex >= 256) {
-            code.put12(Constants.LDC_W, constantIndex);
-        } else {
-            code.put11(Opcodes.LDC, constantIndex);
-        }
-        // If needed, update the maximum stack size and number of locals, and stack map frames.
-        if (currentBasicBlock != null) {
-            currentBasicBlock.frame.execute(Opcodes.LDC, 0, constantSymbol, symbolTable);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visitLdcInsn(Class value) {
-        // getTypeInternal(typeDescriptor, 0, typeDescriptor.length())
-        String desc = ASMUtils.desc(value);
-        Type type = Type.getTypeInternal(desc, 0, desc.length());
-        lastBytecodeOffset = code.length;
-        // Add the instruction to the bytecode of the method.
-        Symbol constantSymbol;
-//        int typeSort = type.getSort();
-        int typeSort = type.sort == Type.INTERNAL ? Type.OBJECT : type.sort;
-        if (typeSort == Type.OBJECT) {
-            // type.valueBuffer.substring(type.valueBegin, type.valueEnd)
-            constantSymbol = symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, type.valueBuffer.substring(type.valueBegin, type.valueEnd));
-        } else { // type is a primitive or array type.
-            constantSymbol = symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, type.getDescriptor());
-        }
-        int constantIndex = constantSymbol.index;
-        if (constantIndex >= 256) {
-            code.put12(Constants.LDC_W, constantIndex);
-        } else {
-            code.put11(Opcodes.LDC, constantIndex);
-        }
-        // If needed, update the maximum stack size and number of locals, and stack map frames.
-        if (currentBasicBlock != null) {
-            currentBasicBlock.frame.execute(Opcodes.LDC, 0, constantSymbol, symbolTable);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visitLdcInsn(final Number value) {
-        if (value instanceof Integer) {
-            visitLdcInsn(value.intValue());
-        } else if (value instanceof Long) {
-            visitLdcInsn(value.longValue());
-        } else {
-            throw new UnsupportedOperationException(value.getClass().getName());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visitLdcInsn(final int value) {
-        lastBytecodeOffset = code.length;
-        // Add the instruction to the bytecode of the method.
-        Symbol constantSymbol = symbolTable.addConstantIntegerOrFloat(value);
-        int constantIndex = constantSymbol.index;
-        if (constantIndex >= 256) {
-            code.put12(Constants.LDC_W, constantIndex);
-        } else {
-            code.put11(Opcodes.LDC, constantIndex);
-        }
-        // If needed, update the maximum stack size and number of locals, and stack map frames.
-        if (currentBasicBlock != null) {
-            currentBasicBlock.frame.execute(Opcodes.LDC, 0, constantSymbol, symbolTable);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visitLdcInsn(final long value) {
-        lastBytecodeOffset = code.length;
-        // Add the instruction to the bytecode of the method.
-        Symbol constantSymbol = symbolTable.addConstantLongOrDouble(value);
-        int constantIndex = constantSymbol.index;
-        code.put12(Constants.LDC2_W, constantIndex);
-        // If needed, update the maximum stack size and number of locals, and stack map frames.
-        if (currentBasicBlock != null) {
-            currentBasicBlock.frame.execute(Opcodes.LDC, 0, constantSymbol, symbolTable);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visitIincInsn(final int var, final int increment) {
-        lastBytecodeOffset = code.length;
-        // Add the instruction to the bytecode of the method.
-        if ((var > 255) || (increment > 127) || (increment < -128)) {
-            code.putByte(Constants.WIDE).put12(Opcodes.IINC, var).putShort(increment);
-        } else {
-            code.putByte(Opcodes.IINC).put11(var, increment);
-        }
-        // If needed, update the maximum stack size and number of locals, and stack map frames.
-        if (currentBasicBlock != null) {
-            currentBasicBlock.frame.execute(Opcodes.IINC, var, null, null);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void visitLookupSwitchInsn(final Label dflt, final int[] keys, final Label[] labels) {
-        lastBytecodeOffset = code.length;
-        // Add the instruction to the bytecode of the method.
-        code.putByte(Opcodes.LOOKUPSWITCH).putByteArray(null, 0, (4 - code.length % 4) % 4);
-        dflt.put(code, lastBytecodeOffset, true);
-        code.putInt(labels.length);
-        for (int i = 0; i < labels.length; ++i) {
-            code.putInt(keys[i]);
-            labels[i].put(code, lastBytecodeOffset, true);
-        }
-        // If needed, update the maximum stack size and number of locals, and stack map frames.
-        visitSwitchInsn(dflt, labels);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void visitSwitchInsn(final Label dflt, final Label[] labels) {
@@ -909,91 +671,12 @@ public final class MethodWriter {
     }
 
     public void visitMaxs(final int maxStack, final int maxLocals) {
-        /**
-         * Computes all the stack map frames of the method, from scratch.
-         */
-        // computeAllFrames();
-        // Create and visit the first (implicit) frame.
-        Frame firstFrame = firstBasicBlock.frame;
-        firstFrame.setInputFrameFromDescriptor(symbolTable, accessFlags, descriptor, this.maxLocals);
-        firstFrame.accept(this);
-
-        // Fix point algorithm: add the first basic block to a list of blocks to process (i.e. blocks
-        // whose stack map frame has changed) and, while there are blocks to process, remove one from
-        // the list and update the stack map frames of its successor blocks in the control flow graph
-        // (which might change them, in which case these blocks must be processed too, and are thus
-        // added to the list of blocks to process). Also compute the maximum stack size of the method,
-        // as a by-product.
-        Label listOfBlocksToProcess = firstBasicBlock;
-        listOfBlocksToProcess.nextListElement = Label.EMPTY_LIST;
-        int maxStackSize = 0;
-        while (listOfBlocksToProcess != Label.EMPTY_LIST) {
-            // Remove a basic block from the list of blocks to process.
-            Label basicBlock = listOfBlocksToProcess;
-            listOfBlocksToProcess = listOfBlocksToProcess.nextListElement;
-            basicBlock.nextListElement = null;
-            // By definition, basicBlock is reachable.
-            basicBlock.flags |= Label.FLAG_REACHABLE;
-            // Update the (absolute) maximum stack size.
-            int maxBlockStackSize = basicBlock.frame.inputStack.length + basicBlock.outputStackMax;
-            if (maxBlockStackSize > maxStackSize) {
-                maxStackSize = maxBlockStackSize;
-            }
-            // Update the successor blocks of basicBlock in the control flow graph.
-            Edge outgoingEdge = basicBlock.outgoingEdges;
-            while (outgoingEdge != null) {
-                Label successorBlock = outgoingEdge.successor.getCanonicalInstance();
-                boolean successorBlockChanged =
-                        basicBlock.frame.merge(symbolTable, successorBlock.frame);
-                if (successorBlockChanged && successorBlock.nextListElement == null) {
-                    // If successorBlock has changed it must be processed. Thus, if it is not already in the
-                    // list of blocks to process, add it to this list.
-                    successorBlock.nextListElement = listOfBlocksToProcess;
-                    listOfBlocksToProcess = successorBlock;
-                }
-                outgoingEdge = outgoingEdge.nextEdge;
-            }
-        }
-
-        // Loop over all the basic blocks and visit the stack map frames that must be stored in the
-        // StackMapTable attribute. Also replace unreachable code with NOP* ATHROW, and remove it from
-        // exception handler ranges.
-        Label basicBlock = firstBasicBlock;
-        while (basicBlock != null) {
-            if ((basicBlock.flags & (Label.FLAG_JUMP_TARGET | Label.FLAG_REACHABLE))
-                    == (Label.FLAG_JUMP_TARGET | Label.FLAG_REACHABLE)) {
-                basicBlock.frame.accept(this);
-            }
-            if ((basicBlock.flags & Label.FLAG_REACHABLE) == 0) {
-                // Find the start and end bytecode offsets of this unreachable block.
-                Label nextBasicBlock = basicBlock.nextBasicBlock;
-                int startOffset = basicBlock.bytecodeOffset;
-                int endOffset = (nextBasicBlock == null ? code.length : nextBasicBlock.bytecodeOffset) - 1;
-                if (endOffset >= startOffset) {
-                    // Replace its instructions with NOP ... NOP ATHROW.
-                    for (int i = startOffset; i < endOffset; ++i) {
-                        code.data[i] = Opcodes.NOP;
-                    }
-                    code.data[endOffset] = (byte) Opcodes.ATHROW;
-                    // Emit a frame for this unreachable block, with no local and a Throwable on the stack
-                    // (so that the ATHROW could consume this Throwable if it were reachable).
-                    int frameIndex = visitFrameStart(startOffset, /* numLocal = */ 0, /* numStack = */ 1);
-                    currentFrame[frameIndex] = Frame.REFERENCE_KIND | symbolTable.addType("java/lang/Throwable");
-                    visitFrameEnd();
-                    // The maximum stack size is now at least one, because of the Throwable declared above.
-                    maxStackSize = Math.max(maxStackSize, 1);
-                }
-            }
-            basicBlock = basicBlock.nextBasicBlock;
-        }
-
-        this.maxStack = maxStackSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -----------------------------------------------------------------------------------------------
     // Utility methods: control flow analysis algorithm
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Adds a successor to {@link #currentBasicBlock} in the control flow graph.
      *
@@ -1023,7 +706,6 @@ public final class MethodWriter {
     // -----------------------------------------------------------------------------------------------
     // Utility methods: stack map frames
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Starts the visit of a new stack map frame, stored in {@link #currentFrame}.
      *
@@ -1033,14 +715,7 @@ public final class MethodWriter {
      * @return the index of the next element to be written in this frame.
      */
     int visitFrameStart(final int offset, final int numLocal, final int numStack) {
-        int frameLength = 3 + numLocal + numStack;
-        if (currentFrame == null || currentFrame.length < frameLength) {
-            currentFrame = new int[frameLength];
-        }
-        currentFrame[0] = offset;
-        currentFrame[1] = numLocal;
-        currentFrame[2] = numStack;
-        return 3;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1050,7 +725,7 @@ public final class MethodWriter {
      * @param abstractType an abstract type.
      */
     void visitAbstractType(final int frameIndex, final int abstractType) {
-        currentFrame[frameIndex] = abstractType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1059,15 +734,7 @@ public final class MethodWriter {
      * which is implicit in StackMapTable). Then resets {@link #currentFrame} to {@literal null}.
      */
     void visitFrameEnd() {
-        if (previousFrame != null) {
-            if (stackMapTableEntries == null) {
-                stackMapTableEntries = new ByteVector(2048);
-            }
-            putFrame();
-            ++stackMapTableNumberOfEntries;
-        }
-        previousFrame = currentFrame;
-        currentFrame = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1076,15 +743,12 @@ public final class MethodWriter {
     private void putFrame() {
         final int numLocal = currentFrame[1];
         final int numStack = currentFrame[2];
-        final int offsetDelta =
-                stackMapTableNumberOfEntries == 0
-                        ? currentFrame[0]
-                        : currentFrame[0] - previousFrame[0] - 1;
+        final int offsetDelta = stackMapTableNumberOfEntries == 0 ? currentFrame[0] : currentFrame[0] - previousFrame[0] - 1;
         final int previousNumlocal = previousFrame[1];
         final int numLocalDelta = numLocal - previousNumlocal;
         int type = Frame.FULL_FRAME;
         if (numStack == 0) {
-            switch (numLocalDelta) {
+            switch(numLocalDelta) {
                 case -3:
                 case -2:
                 case -1:
@@ -1103,10 +767,7 @@ public final class MethodWriter {
                     break;
             }
         } else if (numLocalDelta == 0 && numStack == 1) {
-            type =
-                    offsetDelta < 63
-                            ? Frame.SAME_LOCALS_1_STACK_ITEM_FRAME
-                            : Frame.SAME_LOCALS_1_STACK_ITEM_FRAME_EXTENDED;
+            type = offsetDelta < 63 ? Frame.SAME_LOCALS_1_STACK_ITEM_FRAME : Frame.SAME_LOCALS_1_STACK_ITEM_FRAME_EXTENDED;
         }
         if (type != Frame.FULL_FRAME) {
             // Verify if locals are the same as in the previous frame.
@@ -1119,7 +780,7 @@ public final class MethodWriter {
                 frameIndex++;
             }
         }
-        switch (type) {
+        switch(type) {
             case Frame.SAME_FRAME:
                 stackMapTableEntries.putByte(offsetDelta);
                 break;
@@ -1128,23 +789,17 @@ public final class MethodWriter {
                 putAbstractTypes(3 + numLocal, 4 + numLocal);
                 break;
             case Frame.SAME_LOCALS_1_STACK_ITEM_FRAME_EXTENDED:
-                stackMapTableEntries
-                        .putByte(Frame.SAME_LOCALS_1_STACK_ITEM_FRAME_EXTENDED)
-                        .putShort(offsetDelta);
+                stackMapTableEntries.putByte(Frame.SAME_LOCALS_1_STACK_ITEM_FRAME_EXTENDED).putShort(offsetDelta);
                 putAbstractTypes(3 + numLocal, 4 + numLocal);
                 break;
             case Frame.SAME_FRAME_EXTENDED:
                 stackMapTableEntries.putByte(Frame.SAME_FRAME_EXTENDED).putShort(offsetDelta);
                 break;
             case Frame.CHOP_FRAME:
-                stackMapTableEntries
-                        .putByte(Frame.SAME_FRAME_EXTENDED + numLocalDelta)
-                        .putShort(offsetDelta);
+                stackMapTableEntries.putByte(Frame.SAME_FRAME_EXTENDED + numLocalDelta).putShort(offsetDelta);
                 break;
             case Frame.APPEND_FRAME:
-                stackMapTableEntries
-                        .putByte(Frame.SAME_FRAME_EXTENDED + numLocalDelta)
-                        .putShort(offsetDelta);
+                stackMapTableEntries.putByte(Frame.SAME_FRAME_EXTENDED + numLocalDelta).putShort(offsetDelta);
                 putAbstractTypes(3 + previousNumlocal, 3 + numLocal);
                 break;
             case Frame.FULL_FRAME:
@@ -1168,18 +823,16 @@ public final class MethodWriter {
         for (int i = start; i < end; ++i) {
             final int abstractType = currentFrame[i];
             final ByteVector output = stackMapTableEntries;
-
             int arrayDimensions = (abstractType & Frame.DIM_MASK) >> Frame.DIM_SHIFT;
             if (arrayDimensions == 0) {
                 int typeValue = abstractType & Frame.VALUE_MASK;
-                switch (abstractType & Frame.KIND_MASK) {
+                switch(abstractType & Frame.KIND_MASK) {
                     case Frame.CONSTANT_KIND:
                         output.putByte(typeValue);
                         break;
                     case Frame.REFERENCE_KIND:
-                        output
-                                .putByte(Frame.ITEM_OBJECT)
-                                .putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, symbolTable.typeTable[typeValue].value).index);
+                        output.putByte(Frame.ITEM_OBJECT).putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/
+                        7, symbolTable.typeTable[typeValue].value).index);
                         break;
                     case Frame.UNINITIALIZED_KIND:
                         output.putByte(Frame.ITEM_UNINITIALIZED).putShort((int) symbolTable.typeTable[typeValue].data);
@@ -1194,12 +847,9 @@ public final class MethodWriter {
                     typeDescriptor.append('[');
                 }
                 if ((abstractType & Frame.KIND_MASK) == Frame.REFERENCE_KIND) {
-                    typeDescriptor
-                            .append('L')
-                            .append(symbolTable.typeTable[abstractType & Frame.VALUE_MASK].value)
-                            .append(';');
+                    typeDescriptor.append('L').append(symbolTable.typeTable[abstractType & Frame.VALUE_MASK].value).append(';');
                 } else {
-                    switch (abstractType & Frame.VALUE_MASK) {
+                    switch(abstractType & Frame.VALUE_MASK) {
                         case Frame.ITEM_ASM_BOOLEAN:
                             typeDescriptor.append('Z');
                             break;
@@ -1228,9 +878,8 @@ public final class MethodWriter {
                             throw new AssertionError();
                     }
                 }
-                output
-                        .putByte(Frame.ITEM_OBJECT)
-                        .putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, typeDescriptor.toString()).index);
+                output.putByte(Frame.ITEM_OBJECT).putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/
+                7, typeDescriptor.toString()).index);
             }
         }
     }
@@ -1238,7 +887,6 @@ public final class MethodWriter {
     // -----------------------------------------------------------------------------------------------
     // Utility methods
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Returns the size of the method_info JVMS structure generated by this MethodWriter. Also add the
      * names of the attributes of this method in the constant pool.
@@ -1246,24 +894,7 @@ public final class MethodWriter {
      * @return the size in bytes of the method_info JVMS structure.
      */
     int computeMethodInfoSize() {
-        // 2 bytes each for access_flags, name_index, descriptor_index and attributes_count.
-        int size = 8;
-        // For ease of reference, we use here the same attribute order as in Section 4.7 of the JVMS.
-        if (code.length > 0) {
-            if (code.length > 65535) {
-                throw new JSONException("Method too large: " + symbolTable.className + "." + name + " " + descriptor + ", length " + code.length);
-            }
-            symbolTable.addConstantUtf8(Constants.CODE);
-            // The Code attribute has 6 header bytes, plus 2, 2, 4 and 2 bytes respectively for max_stack,
-            // max_locals, code_length and attributes_count, plus the bytecode and the exception table.
-            size += 16 + code.length + 2;
-            if (stackMapTableEntries != null) {
-                symbolTable.addConstantUtf8(Constants.STACK_MAP_TABLE);
-                // 6 header bytes and 2 bytes for number_of_entries.
-                size += 8 + stackMapTableEntries.length;
-            }
-        }
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1273,44 +904,6 @@ public final class MethodWriter {
      * @param output where the method_info structure must be put.
      */
     void putMethodInfo(final ByteVector output) {
-        int mask = 0;
-        output.putShort(accessFlags & ~mask).putShort(nameIndex).putShort(descriptorIndex);
-        // For ease of reference, we use here the same attribute order as in Section 4.7 of the JVMS.
-        int attributeCount = 0;
-        if (code.length > 0) {
-            ++attributeCount;
-        }
-        // For ease of reference, we use here the same attribute order as in Section 4.7 of the JVMS.
-        output.putShort(attributeCount);
-        if (code.length > 0) {
-            // 2, 2, 4 and 2 bytes respectively for max_stack, max_locals, code_length and
-            // attributes_count, plus the bytecode and the exception table.
-            int size = 10 + code.length + 2;
-            int codeAttributeCount = 0;
-            if (stackMapTableEntries != null) {
-                // 6 header bytes and 2 bytes for number_of_entries.
-                size += 8 + stackMapTableEntries.length;
-                ++codeAttributeCount;
-            }
-            output
-                    .putShort(symbolTable.addConstantUtf8(Constants.CODE))
-                    .putInt(size)
-                    .putShort(maxStack)
-                    .putShort(maxLocals)
-                    .putInt(code.length)
-                    .putByteArray(code.data, 0, code.length);
-            output.putShort(0); // putExceptionTable
-            output.putShort(codeAttributeCount);
-            if (stackMapTableEntries != null) {
-                boolean useStackMapTable = true;
-                output
-                        .putShort(
-                                symbolTable.addConstantUtf8(
-                                        Constants.STACK_MAP_TABLE))
-                        .putInt(2 + stackMapTableEntries.length)
-                        .putShort(stackMapTableNumberOfEntries)
-                        .putByteArray(stackMapTableEntries.data, 0, stackMapTableEntries.length);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

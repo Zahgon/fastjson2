@@ -14,14 +14,15 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class BigInteger20 {
+
     static BigInteger20Field bean;
 
     static ObjectMapper mapper = new ObjectMapper();
+
     static Gson gson = new Gson();
 
     public BigInteger20() {
@@ -29,8 +30,7 @@ public class BigInteger20 {
             InputStream is = BigInteger20.class.getClassLoader().getResourceAsStream("data/bigint20.json");
             String str = IOUtils.toString(is, "UTF-8");
             bean = JSON.parseObject(str, BigInteger20Field.class);
-
-//            foryCompatibleBytes = foryCompatible.serialize(bean);
+            //            foryCompatibleBytes = foryCompatible.serialize(bean);
         } catch (Exception ex) {
             ex.printStackTrace();
         }
@@ -38,61 +38,39 @@ public class BigInteger20 {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(
-                com.alibaba.fastjson.JSON.toJSONString(bean)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(
-                JSON.toJSONString(bean)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void fastjson2_array_bytes(Blackhole bh) {
-        bh.consume(
-                JSON.toJSONBytes(bean, JSONWriter.Feature.BeanToArray)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jsonb(Blackhole bh) {
-        bh.consume(
-                JSONB.toBytes(bean)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(
-                mapper.writeValueAsString(bean)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void gson(Blackhole bh) throws Exception {
-        bh.consume(
-                gson.toJson(bean)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void wastjson(Blackhole bh) throws Exception {
-        bh.consume(
-                io.github.wycst.wast.json.JSON.toJsonString(bean)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(BigInteger20.class.getName())
-                .exclude(BigDecimal20Tree.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

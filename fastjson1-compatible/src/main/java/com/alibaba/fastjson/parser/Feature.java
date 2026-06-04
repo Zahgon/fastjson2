@@ -19,135 +19,108 @@ package com.alibaba.fastjson.parser;
  * @author wenshao[szujobs@hotmail.com]
  */
 public enum Feature {
+
     /**
-     *
      */
     AutoCloseSource,
     /**
-     *
      */
     AllowComment,
     /**
-     *
      */
     AllowUnQuotedFieldNames,
     /**
-     *
      */
     AllowSingleQuotes,
     /**
-     *
      */
     InternFieldNames,
     /**
-     *
      */
     AllowISO8601DateFormat,
-
     /**
      * {"a":1,,,"b":2}
      */
     AllowArbitraryCommas,
-
     /**
-     *
      */
     UseBigDecimal,
-
     /**
      * @since 1.1.2
      */
     IgnoreNotMatch,
-
     /**
      * @since 1.1.3
      */
     SortFeidFastMatch,
-
     /**
      * @since 1.1.3
      */
     DisableASM,
-
     /**
      * @since 1.1.7
      */
     DisableCircularReferenceDetect,
-
     /**
      * @since 1.1.10
      */
     InitStringFieldAsEmpty,
-
     /**
      * @since 1.1.35
      */
     SupportArrayToBean,
-
     /**
      * @since 1.2.3
      */
     OrderedField,
-
     /**
      * @since 1.2.5
      */
     DisableSpecialKeyDetect,
-
     /**
      * @since 1.2.9
      */
     UseObjectArray,
-
     /**
      * @since 1.2.22, 1.1.54.android
      */
     SupportNonPublicField,
-
     /**
      * @since 1.2.29
      * <p>
      * disable autotype key '@type'
      */
     IgnoreAutoType,
-
     /**
      * @since 1.2.30
      * <p>
      * disable field smart match, improve performance in some scenarios.
      */
     DisableFieldSmartMatch,
-
     /**
      * @since 1.2.41, backport to 1.1.66.android
      */
     SupportAutoType,
-
     /**
      * @since 1.2.42
      */
     NonStringKeyAsString,
-
     /**
      * @since 1.2.45
      */
     CustomMapDeserializer,
-
     /**
      * @since 1.2.55
      */
     ErrorOnEnumNotMatch,
-
     /**
      * @since 2.0.4
      */
     TrimStringFieldValue,
-
     /**
      * @since 2.0.4
      */
     SupportClassForName,
-
     /**
      * @since 2.0.6
      */
@@ -161,34 +134,18 @@ public enum Feature {
     }
 
     public static boolean isEnabled(int features, Feature feature) {
-        return (features & feature.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int config(int features, Feature feature, boolean state) {
-        if (state) {
-            features |= feature.mask;
-        } else {
-            features &= ~feature.mask;
-        }
-
-        return features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int of(Feature[] features) {
-        if (features == null) {
-            return 0;
-        }
-
-        int value = 0;
-
-        for (Feature feature : features) {
-            value |= feature.mask;
-        }
-
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,21 +11,19 @@ import org.springframework.util.Assert;
  * @since 2.0.5
  */
 @Deprecated
-public class MappingFastJsonJSONBMessageConverter
-        extends MappingFastJsonMessageConverter {
+public class MappingFastJsonJSONBMessageConverter extends MappingFastJsonMessageConverter {
+
     public MappingFastJsonJSONBMessageConverter() {
         super.getFastJsonConfig().setJSONB(true);
     }
 
     @Override
     public void setFastJsonConfig(FastJsonConfig fastJsonConfig) {
-        fastJsonConfig.setJSONB(true);
-        super.setFastJsonConfig(fastJsonConfig);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setSerializedPayloadClass(Class<?> payloadClass) {
-        Assert.isTrue(byte[].class == payloadClass,
-                () -> "Payload class must be byte[] : " + payloadClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

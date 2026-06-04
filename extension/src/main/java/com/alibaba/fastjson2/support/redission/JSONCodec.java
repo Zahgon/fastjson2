@@ -10,15 +10,15 @@ import org.redisson.client.codec.BaseCodec;
 import org.redisson.client.handler.State;
 import org.redisson.client.protocol.Decoder;
 import org.redisson.client.protocol.Encoder;
-
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
-public class JSONCodec
-        extends BaseCodec {
+public class JSONCodec extends BaseCodec {
+
     final JSONEncoder encoder;
+
     final JSONDecoder decoder;
 
     public JSONCodec(Type type) {
@@ -48,17 +48,18 @@ public class JSONCodec
 
     @Override
     public Decoder<Object> getValueDecoder() {
-        return decoder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Encoder getValueEncoder() {
-        return encoder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class JSONEncoder
-            implements Encoder {
+    static final class JSONEncoder implements Encoder {
+
         final JSONWriter.Context context;
+
         final Charset charset;
 
         public JSONEncoder() {
@@ -76,39 +77,16 @@ public class JSONCodec
 
         @Override
         public ByteBuf encode(Object object) throws IOException {
-            try (JSONWriter writer = JSONWriter.of(context)) {
-                if (object == null) {
-                    writer.writeNull();
-                } else {
-                    writer.setRootObject(object);
-
-                    Class<?> valueClass = object.getClass();
-                    if (valueClass == JSONObject.class && context.getFeatures() == 0) {
-                        writer.write((JSONObject) object);
-                    } else {
-                        ObjectWriter objectWriter = context.getObjectWriter(valueClass, valueClass);
-                        objectWriter.write(writer, object, null, null, 0);
-                    }
-                }
-
-                int size = writer.size();
-                if (!context.isEnabled(JSONWriter.Feature.OptimizedForAscii)) {
-                    size <<= 2;
-                }
-                ByteBuf out = ByteBufAllocator.DEFAULT.buffer(size);
-                ByteBufOutputStream baos = new ByteBufOutputStream(out);
-                writer.flushTo(baos, charset);
-                return baos.buffer();
-            } catch (NullPointerException | NumberFormatException e) {
-                throw new JSONException("JSON#toJSONString cannot serialize '" + object + "'", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    static final class JSONDecoder
-            implements Decoder<Object> {
+    static final class JSONDecoder implements Decoder<Object> {
+
         final Type valueType;
+
         final Charset charset;
+
         final JSONReader.Context context;
 
         public JSONDecoder(Type valueType) {
@@ -127,15 +105,7 @@ public class JSONCodec
 
         @Override
         public Object decode(ByteBuf buf, State state) throws IOException {
-            Object value;
-            try (JSONReader jsonReader = JSONReader.of(new ByteBufInputStream(buf), charset, context)) {
-                if (valueType == null || valueType == Object.class) {
-                    value = jsonReader.readAny();
-                } else {
-                    value = jsonReader.read(valueType);
-                }
-            }
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

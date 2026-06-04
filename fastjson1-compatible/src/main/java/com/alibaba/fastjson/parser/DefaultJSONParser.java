@@ -3,18 +3,20 @@ package com.alibaba.fastjson.parser;
 import com.alibaba.fastjson.JSONException;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson2.JSONReader;
-
 import java.io.Closeable;
 import java.lang.reflect.Type;
 import java.math.BigInteger;
 import java.util.Collection;
 import java.util.List;
 
-public class DefaultJSONParser
-        implements Closeable {
+public class DefaultJSONParser implements Closeable {
+
     private final JSONReader reader;
+
     private final ParserConfig config;
+
     private final JSONScanner lexer;
+
     private Object input;
 
     public DefaultJSONParser(String text) {
@@ -30,7 +32,7 @@ public class DefaultJSONParser
     }
 
     public ParserConfig getConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DefaultJSONParser(String text, ParserConfig config) {
@@ -44,47 +46,47 @@ public class DefaultJSONParser
     }
 
     public JSONLexer getLexer() {
-        return lexer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONReader getRawReader() {
-        return reader;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object parse() {
-        return reader.readAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> List<T> parseArray(Class<T> clazz) {
-        return reader.readArray(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseArray(Type type, Collection array) {
-        reader.readArray(array, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseArray(Class<?> clazz, @SuppressWarnings("rawtypes") Collection array) {
-        reader.readArray(array, clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object[] parseArray(Type[] types) {
-        return reader.readArray(types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void parseArray(final Collection array) {
-        reader.readArray(array, Object.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T parseObject(Class<T> clazz) {
-        return reader.read(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T parseObject(Type type) {
-        return reader.read(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void parseObject(Object object) {
-        reader.readObject(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -98,141 +100,31 @@ public class DefaultJSONParser
     }
 
     public void handleResolveTasks(Object value) {
-        reader.handleResolveTasks(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void accept(final int token) {
-        char expect;
-        switch (token) {
-            case JSONToken.DOT:
-                expect = '.';
-                break;
-            case JSONToken.LBRACE:
-                expect = '{';
-                break;
-            case JSONToken.RBRACE:
-                expect = '}';
-                break;
-            case JSONToken.LBRACKET:
-                expect = '[';
-                break;
-            case JSONToken.RBRACKET:
-                expect = ']';
-                break;
-            case JSONToken.LPAREN:
-                expect = '(';
-                break;
-            case JSONToken.RPAREN:
-                expect = ')';
-                break;
-            case JSONToken.COMMA:
-                if (reader.hasComma() || reader.nextIfComma()) {
-                    return;
-                }
-                throw new JSONException(
-                        "syntax error, expect ',', actual " + reader.current()
-                );
-            case JSONToken.COLON:
-                expect = ':';
-                break;
-            case JSONToken.TRUE:
-                if (!reader.nextIfMatchIdent('t', 'r', 'u', 'e')) {
-                    throw new JSONException(
-                            "syntax error, expect true, actual " + reader.current()
-                    );
-                }
-                return;
-            case JSONToken.FALSE:
-                if (!reader.nextIfMatchIdent('f', 'a', 'l', 's', 'e')) {
-                    throw new JSONException(
-                            "syntax error, expect false, actual " + reader.current()
-                    );
-                }
-                return;
-            case JSONToken.NULL:
-                if (!reader.nextIfNull()) {
-                    throw new JSONException(
-                            "syntax error, expect false, actual " + reader.current()
-                    );
-                }
-                return;
-            case JSONToken.LITERAL_STRING: {
-                char ch = reader.current();
-                if (ch == '\"' || ch == '\'') {
-                    reader.readString();
-                    return;
-                }
-                throw new JSONException(
-                        "syntax error, expect string, actual " + ch
-                );
-            }
-            case JSONToken.SET:
-                if (!reader.nextIfSet()) {
-                    throw new JSONException(
-                            "syntax error, expect set, actual " + reader.current()
-                    );
-                }
-                return;
-            case JSONToken.LITERAL_INT:
-            case JSONToken.LITERAL_FLOAT:
-                char ch = reader.current();
-                if (ch != '-' && ch != '+' && (ch < '0' || ch > '9')) {
-                    throw new JSONException(
-                            "syntax error, expect int, actual " + reader.current()
-                    );
-                }
-                Number number = reader.readNumber();
-                boolean isInt = number instanceof Integer || number instanceof Long || number instanceof BigInteger;
-                if (isInt) {
-                    if (token == JSONToken.LITERAL_INT) {
-                        return;
-                    }
-                } else {
-                    if (token == JSONToken.LITERAL_FLOAT) {
-                        return;
-                    }
-                }
-                throw new JSONException(
-                        "syntax error, expect int, actual " + reader.current()
-                );
-            default:
-                throw new JSONException("not support accept token " + JSONToken.name(token));
-        }
-
-        if (!reader.nextIfMatch(expect)) {
-            throw new JSONException(
-                    "syntax error, expect " + JSONToken.name(token) + ", actual " + reader.current()
-            );
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONObject parseObject() {
-        if (reader.nextIfNull()) {
-            return null;
-        }
-
-        JSONObject object = new JSONObject(lexer.isOrderedField());
-        reader.read(object, 0L);
-        return object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void config(Feature feature, boolean state) {
-        lexer.config(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() {
-        this.reader.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getInput() {
-        if (input instanceof char[]) {
-            return new String((char[]) input);
-        }
-        return input.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnabled(Feature feature) {
-        return lexer.isEnabled(feature);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

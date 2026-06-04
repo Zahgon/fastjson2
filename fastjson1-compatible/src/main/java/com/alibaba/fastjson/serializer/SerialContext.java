@@ -3,10 +3,15 @@ package com.alibaba.fastjson.serializer;
 import com.alibaba.fastjson2.JSONWriter;
 
 public class SerialContext {
+
     public final SerialContext parent;
+
     public final Object object;
+
     public final Object fieldName;
+
     public final int features;
+
     JSONWriter jsonWriter;
 
     SerialContext(JSONWriter jsonWriter, SerialContext parent, Object object, Object fieldName, int features, int fieldFeatures) {
@@ -28,15 +33,10 @@ public class SerialContext {
      * @deprecated
      */
     public String getPath() {
-        return toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        String path = null;
-        if (jsonWriter != null) {
-            path = jsonWriter.getPath();
-        }
-
-        return path;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

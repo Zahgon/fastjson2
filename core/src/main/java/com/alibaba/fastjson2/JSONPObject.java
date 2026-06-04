@@ -26,6 +26,7 @@ import java.util.List;
  * @see <a href="https://en.wikipedia.org/wiki/JSONP">JSONP Wikipedia</a>
  */
 public class JSONPObject {
+
     /**
      * The function name for JSONP callback
      */
@@ -57,7 +58,7 @@ public class JSONPObject {
      * @return the function name
      */
     public String getFunction() {
-        return function;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,7 +67,7 @@ public class JSONPObject {
      * @param function the function name to set
      */
     public void setFunction(String function) {
-        this.function = function;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,7 +76,7 @@ public class JSONPObject {
      * @return the parameters list
      */
     public List<Object> getParameters() {
-        return parameters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +85,7 @@ public class JSONPObject {
      * @param parameter the parameter to add
      */
     public void addParameter(Object parameter) {
-        this.parameters.add(parameter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,6 +95,6 @@ public class JSONPObject {
      */
     @Override
     public String toString() {
-        return JSON.toJSONString(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

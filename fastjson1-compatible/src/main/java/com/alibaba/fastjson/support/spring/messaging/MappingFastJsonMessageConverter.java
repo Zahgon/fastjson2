@@ -6,7 +6,6 @@ import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageHeaders;
 import org.springframework.messaging.converter.AbstractMessageConverter;
 import org.springframework.util.MimeType;
-
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -19,8 +18,8 @@ import java.nio.charset.StandardCharsets;
  * @see AbstractMessageConverter
  * @since 2.0.2
  */
-public class MappingFastJsonMessageConverter
-        extends AbstractMessageConverter {
+public class MappingFastJsonMessageConverter extends AbstractMessageConverter {
+
     /**
      * with fastJson config
      */
@@ -34,63 +33,38 @@ public class MappingFastJsonMessageConverter
      * @return the fastJsonConfig.
      */
     public FastJsonConfig getFastJsonConfig() {
-        return fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param fastJsonConfig the fastJsonConfig to set.
      */
     public void setFastJsonConfig(FastJsonConfig fastJsonConfig) {
-        this.fastJsonConfig = fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean supports(Class<?> clazz) {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean canConvertFrom(Message<?> message, Class<?> targetClass) {
-        return supports(targetClass);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected boolean canConvertTo(Object payload, MessageHeaders headers) {
-        return supports(payload.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object convertFromInternal(Message<?> message, Class<?> targetClass, Object conversionHint) {
-        // parse byte[] or String payload to Java Object
-        Object payload = message.getPayload();
-        Object obj = null;
-        if (payload instanceof byte[]) {
-            obj = JSON.parseObject((byte[]) payload, targetClass, fastJsonConfig.getFeatures());
-        } else if (payload instanceof String) {
-            obj = JSON.parseObject((String) payload, targetClass, fastJsonConfig.getFeatures());
-        }
-
-        return obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object convertToInternal(Object payload, MessageHeaders headers, Object conversionHint) {
-        // encode payload to json string or byte[]
-        Object obj;
-        if (byte[].class == getSerializedPayloadClass()) {
-            if (payload instanceof String && JSON.isValid((String) payload)) {
-                obj = ((String) payload).getBytes(fastJsonConfig.getCharset());
-            } else {
-                obj = JSON.toJSONBytes(payload, fastJsonConfig.getSerializeFilters(), fastJsonConfig.getSerializerFeatures());
-            }
-        } else {
-            if (payload instanceof String && JSON.isValid((String) payload)) {
-                obj = payload;
-            } else {
-                obj = JSON.toJSONString(payload, fastJsonConfig.getSerializeFilters(), fastJsonConfig.getSerializerFeatures());
-            }
-        }
-
-        return obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,7 +14,6 @@ import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.http.server.ServletServerHttpRequest;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
-
 import javax.servlet.http.HttpServletRequest;
 
 /**
@@ -34,59 +33,26 @@ import javax.servlet.http.HttpServletRequest;
  * In Spring 3.x, use method directly return a <code>JSONPObject</code> instead.
  * </p>
  */
-@Order(Integer.MIN_VALUE)//before FastJsonViewResponseBodyAdvice
+//before FastJsonViewResponseBodyAdvice
+@Order(Integer.MIN_VALUE)
 @ControllerAdvice
-public class JSONPResponseBodyAdvice
-        implements ResponseBodyAdvice<Object> {
+public class JSONPResponseBodyAdvice implements ResponseBodyAdvice<Object> {
+
     public final Log logger = LogFactory.getLog(this.getClass());
 
     public JSONPResponseBodyAdvice() {
     }
 
     public boolean supports(MethodParameter returnType, Class<? extends HttpMessageConverter<?>> converterType) {
-        return FastJsonHttpMessageConverter.class.isAssignableFrom(converterType)
-                &&
-                (returnType.getContainingClass().isAnnotationPresent(ResponseJSONP.class) || returnType.hasMethodAnnotation(ResponseJSONP.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Object beforeBodyWrite(
-            Object body,
-            MethodParameter returnType,
-            MediaType selectedContentType,
-            Class<? extends HttpMessageConverter<?>> selectedConverterType,
-            ServerHttpRequest request,
-            ServerHttpResponse response
-    ) {
-        ResponseJSONP responseJsonp = returnType.getMethodAnnotation(ResponseJSONP.class);
-        if (responseJsonp == null) {
-            responseJsonp = returnType.getContainingClass().getAnnotation(ResponseJSONP.class);
-        }
-
-        HttpServletRequest servletRequest = ((ServletServerHttpRequest) request).getServletRequest();
-        String callbackMethodName = servletRequest.getParameter(responseJsonp.callback());
-
-        if (!IOUtils.isValidJsonpQueryParam(callbackMethodName)) {
-            if (logger.isDebugEnabled()) {
-                logger.debug("Invalid jsonp parameter value:" + callbackMethodName);
-            }
-            callbackMethodName = null;
-        }
-
-        JSONPObject jsonpObject = new JSONPObject(callbackMethodName);
-        jsonpObject.addParameter(body);
-        beforeBodyWriteInternal(jsonpObject, selectedContentType, returnType, request, response);
-        return jsonpObject;
+    public Object beforeBodyWrite(Object body, MethodParameter returnType, MediaType selectedContentType, Class<? extends HttpMessageConverter<?>> selectedConverterType, ServerHttpRequest request, ServerHttpResponse response) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public void beforeBodyWriteInternal(
-            JSONPObject jsonpObject,
-            MediaType contentType,
-            MethodParameter returnType,
-            ServerHttpRequest request,
-            ServerHttpResponse response
-    ) {
-        //MediaType contentTypeToUse = getContentType(contentType, request, response);
-        //response.getHeaders().setContentType(contentTypeToUse);
+    public void beforeBodyWriteInternal(JSONPObject jsonpObject, MediaType contentType, MethodParameter returnType, ServerHttpRequest request, ServerHttpResponse response) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -99,6 +65,6 @@ public class JSONPResponseBodyAdvice
      * @return the content type to set the response to
      */
     protected MediaType getContentType(MediaType contentType, ServerHttpRequest request, ServerHttpResponse response) {
-        return FastJsonHttpMessageConverter.APPLICATION_JAVASCRIPT;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

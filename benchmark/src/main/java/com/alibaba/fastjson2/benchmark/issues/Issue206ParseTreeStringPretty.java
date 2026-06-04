@@ -10,13 +10,14 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.concurrent.TimeUnit;
 
 public class Issue206ParseTreeStringPretty {
+
     static String str;
+
     static ObjectMapper mapper = new ObjectMapper();
 
     static {
@@ -30,66 +31,38 @@ public class Issue206ParseTreeStringPretty {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parseObject(str));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(JSON.parseObject(str));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(str, HashMap.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Test
     public void fastjson1_perf_test() {
-        for (int i = 0; i < 10; i++) {
-            fastjson1_perf();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Test
     public void fastjson2_perf_test() {
-        for (int i = 0; i < 10; i++) {
-            fastjson2_perf();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fastjson2_perf() {
-        long start = System.currentTimeMillis();
-        for (int i = 0; i < 1000 * 100; ++i) {
-            JSON.parseObject(str);
-        }
-        long millis = System.currentTimeMillis() - start;
-        System.out.println("millis : " + millis);
-        // zulu17.32.13 :
-        // zulu11.52.13 :
-        // zulu8.58.0.13 : 929 928
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fastjson1_perf() {
-        long start = System.currentTimeMillis();
-        for (int i = 0; i < 1000 * 1000; ++i) {
-            com.alibaba.fastjson.JSON.parseObject(str);
-        }
-        long millis = System.currentTimeMillis() - start;
-        System.out.println("millis : " + millis);
-        // zulu17.32.13 :
-        // zulu11.52.13 : 928
-        // zulu8.58.0.13 :
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-//        new Issue206ParseTreeStringPretty().fastjson2_perf_test();
-
-        Options options = new OptionsBuilder()
-                .include(Issue206ParseTreeStringPretty.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2.introspect;
 
 import com.alibaba.fastjson2.JSONException;
-
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 
@@ -16,15 +15,30 @@ import java.lang.reflect.Type;
  * </p>
  */
 public abstract class MethodAccessor implements PropertyAccessor {
-    /** The name of the property being accessed */
+
+    /**
+     * The name of the property being accessed
+     */
     protected final String name;
-    /** The generic type of the property */
+
+    /**
+     * The generic type of the property
+     */
     protected final Type propertyType;
-    /** The runtime class of the property */
+
+    /**
+     * The runtime class of the property
+     */
     protected final Class<?> propertyClass;
-    /** The getter method for accessing the property value */
+
+    /**
+     * The getter method for accessing the property value
+     */
     protected final Method getter;
-    /** The setter method for setting the property value */
+
+    /**
+     * The setter method for setting the property value
+     */
     protected final Method setter;
 
     /**
@@ -46,7 +60,7 @@ public abstract class MethodAccessor implements PropertyAccessor {
 
     @Override
     public final String name() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -56,7 +70,7 @@ public abstract class MethodAccessor implements PropertyAccessor {
      * @return true if the getter method is not null, false otherwise
      */
     public final boolean supportGet() {
-        return getter != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,15 +80,15 @@ public abstract class MethodAccessor implements PropertyAccessor {
      * @return true if the setter method is not null, false otherwise
      */
     public final boolean supportSet() {
-        return setter != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final Class<?> propertyClass() {
-        return propertyClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final Type propertyType() {
-        return propertyType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -84,7 +98,7 @@ public abstract class MethodAccessor implements PropertyAccessor {
      * @return a JSONException with details about the getter error
      */
     final JSONException errorForGet(Throwable e) {
-        return new JSONException((getter == null ? name : getter.toString()).concat(" get error"), e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -94,6 +108,6 @@ public abstract class MethodAccessor implements PropertyAccessor {
      * @return a JSONException with details about the setter error
      */
     final JSONException errorForSet(Throwable e) {
-        return new JSONException((setter == null ? name : setter.toString()).concat(" set error"), e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

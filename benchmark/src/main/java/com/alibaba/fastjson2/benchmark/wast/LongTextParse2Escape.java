@@ -7,7 +7,6 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -17,7 +16,9 @@ import java.util.concurrent.TimeUnit;
  * date 2022/6/3 8:45
  */
 public class LongTextParse2Escape {
+
     static final ObjectMapper mapper = new ObjectMapper();
+
     private static String escapeResult;
 
     static {
@@ -46,33 +47,25 @@ public class LongTextParse2Escape {
         map.put("p", value);
         map.put("q", value);
         map.put("r", value);
-
         escapeResult = io.github.wycst.wast.json.JSON.toJsonString(map);
     }
 
     //    @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson2.JSON.parseObject(escapeResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(escapeResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Benchmark
     public void wastjson(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(escapeResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(LongTextParse2Escape.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.SECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

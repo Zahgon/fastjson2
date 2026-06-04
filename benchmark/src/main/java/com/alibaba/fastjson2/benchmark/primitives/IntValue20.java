@@ -12,23 +12,24 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class IntValue20 {
+
     static final Class OBJECT_CLASS = Int20Field.class;
+
     static String str;
+
     static byte[] jsonbBytes;
+
     static ObjectMapper mapper = new ObjectMapper();
 
     public IntValue20() {
         try {
             InputStream is = IntValue20.class.getClassLoader().getResourceAsStream("data/Int20.json");
             str = IOUtils.toString(is, "UTF-8");
-            jsonbBytes = JSONB.toBytes(
-                    JSON.parseObject(str, OBJECT_CLASS)
-            );
+            jsonbBytes = JSONB.toBytes(JSON.parseObject(str, OBJECT_CLASS));
         } catch (Exception ex) {
             ex.printStackTrace();
         }
@@ -36,47 +37,30 @@ public class IntValue20 {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(
-                com.alibaba.fastjson.JSON.parseObject(str, OBJECT_CLASS)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void wastjson(Blackhole bh) {
-        bh.consume(
-                io.github.wycst.wast.json.JSON.parseObject(str, OBJECT_CLASS)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(
-                JSON.parseObject(str, OBJECT_CLASS)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2_jsonb(Blackhole bh) {
-        bh.consume(
-                JSONB.parseObject(jsonbBytes, OBJECT_CLASS)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(
-                mapper.readValue(str, OBJECT_CLASS)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(OBJECT_CLASS.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,15 +14,17 @@ import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
 import org.openjdk.jmh.runner.options.TimeValue;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class CSVCOVID19 {
+
     static final String file = "csv/COVID-19_Public_Therapeutic_Locator.csv";
+
     static byte[] byteArray;
+
     static {
         try (InputStream is = EishayParseBinary.class.getClassLoader().getResourceAsStream(file)) {
             String str = IOUtils.toString(is, "UTF-8");
@@ -34,29 +36,20 @@ public class CSVCOVID19 {
 
     @Benchmark
     public void fastjson2(Blackhole BH) {
-        CSVReader
-                .of(new ByteArrayInputStream(byteArray), Covid19.class)
-                .readLineObjectAll(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void univocity(Blackhole BH) {
-        CsvParserSettings settings = new CsvParserSettings();
-        CsvRoutines processor = new CsvRoutines(settings);
-        settings.getFormat().setLineSeparator("\n");
-        settings.setNumberOfRowsToSkip(1);
-        processor.iterate(Covid19.class, new ByteArrayInputStream(byteArray))
-                .forEach(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void cainiao(Blackhole BH) {
-//        com.cainiao.ai.seq.csv.CsvType.of(Covid19.class, false)
-//                .csvReader(',')
-//                .read(com.cainiao.ai.seq.InputSource.of(byteArray), 1)
-//                .supply(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Covid19 {
+
         @Parsed(index = 0)
         public String providerName;
 
@@ -104,14 +97,6 @@ public class CSVCOVID19 {
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(CSVCOVID19.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .measurementTime(TimeValue.seconds(30))
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

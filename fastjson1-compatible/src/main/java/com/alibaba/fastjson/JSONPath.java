@@ -3,11 +3,11 @@ package com.alibaba.fastjson;
 import com.alibaba.fastjson.parser.ParserConfig;
 import com.alibaba.fastjson.util.TypeUtils;
 import com.alibaba.fastjson2.JSONReader;
-
 import java.lang.reflect.Type;
 import java.util.Map;
 
 public class JSONPath {
+
     private final com.alibaba.fastjson2.JSONPath path;
 
     private JSONPath(com.alibaba.fastjson2.JSONPath path) {
@@ -15,90 +15,62 @@ public class JSONPath {
     }
 
     public static JSONPath compile(String path) {
-        if (path == null) {
-            throw new JSONException("jsonpath can not be null");
-        }
-
-        return new JSONPath(com.alibaba.fastjson2.JSONPath.of(path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object eval(Object object) {
-        return path.eval(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean set(Object object, Object value) {
-        path.set(object, value);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getPath() {
-        return path.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T read(String json, String path, Type clazz, ParserConfig parserConfig) {
-        com.alibaba.fastjson2.JSONPath jsonPath = com.alibaba.fastjson2.JSONPath.of(path);
-        JSONReader.Context context = JSON.createReadContext(JSON.DEFAULT_PARSER_FEATURE);
-        JSONReader jsonReader = JSONReader.of(json, context);
-        Object r = jsonPath.extract(jsonReader);
-        return TypeUtils.cast(r, clazz, parserConfig);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> T read(String json, String path, Type clazz) {
-        com.alibaba.fastjson2.JSONPath jsonPath = com.alibaba.fastjson2.JSONPath.of(path);
-        Object r = jsonPath.extract(JSONReader.of(json));
-        return TypeUtils.cast(r, clazz, ParserConfig.global);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object eval(String rootObject, String path) {
-        return JSON.adaptResult(com.alibaba.fastjson2.JSONPath.eval(rootObject, path));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object eval(Object rootObject, String path) {
-        return JSON.adaptResult(com.alibaba.fastjson2.JSONPath.of(path).eval(rootObject));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean set(Object rootObject, String path, Object value) {
-        com.alibaba.fastjson2.JSONPath jsonPath = com.alibaba.fastjson2.JSONPath.of(path);
-        jsonPath.setReaderContext(JSON.createReadContext(JSON.DEFAULT_PARSER_FEATURE));
-        jsonPath.set(rootObject, value);
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Map<String, Object> paths(Object javaObject) {
-        return com.alibaba.fastjson2.JSONPath.paths(javaObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void arrayAdd(Object rootObject, String path, Object... values) {
-        com.alibaba.fastjson2.JSONPath jsonPath = com.alibaba.fastjson2.JSONPath.of(path);
-        jsonPath.arrayAdd(rootObject, values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object extract(String json, String path) {
-        com.alibaba.fastjson2.JSONPath jsonPath = com.alibaba.fastjson2.JSONPath.of(path);
-        JSONReader.Context context = JSON.createReadContext(JSON.DEFAULT_PARSER_FEATURE);
-        JSONReader jsonReader = JSONReader.of(json, context);
-        Object result = jsonPath.extract(jsonReader);
-        return JSON.adaptResult(result);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean remove(Object root, String path) {
-        return com.alibaba.fastjson2.JSONPath
-                .of(path)
-                .remove(root);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean contains(Object rootObject, String path) {
-        if (rootObject == null) {
-            return false;
-        }
-        com.alibaba.fastjson2.JSONPath jsonPath = com.alibaba.fastjson2.JSONPath.of(path);
-        return jsonPath.contains(rootObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Object read(String json, String path) {
-        JSONReader.Context context = JSON.createReadContext(JSON.DEFAULT_PARSER_FEATURE);
-        JSONReader jsonReader = JSONReader.of(json, context);
-        com.alibaba.fastjson2.JSONPath jsonPath = com.alibaba.fastjson2.JSONPath.of(path);
-        return jsonPath.extract(jsonReader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

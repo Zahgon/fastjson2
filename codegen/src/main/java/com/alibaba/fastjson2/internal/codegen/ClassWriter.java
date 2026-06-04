@@ -6,13 +6,19 @@ import java.util.Set;
 import java.util.TreeSet;
 
 public class ClassWriter {
+
     final String packageName;
+
     final String name;
+
     final Class superClass;
+
     final Class[] interfaces;
 
     private Set<String> imports = new TreeSet<>();
+
     private List<FieldWriter> fields = new ArrayList<>();
+
     private List<MethodWriter> methods = new ArrayList<>();
 
     public ClassWriter(String packageName, String name, Class superClass, Class[] interfaces) {
@@ -23,80 +29,22 @@ public class ClassWriter {
     }
 
     public MethodWriter method(int modifiers, String name, Class returnType, Class[] paramTypes, String[] paramNames) {
-        MethodWriter mw = new MethodWriter(this, modifiers, name, returnType, paramTypes, paramNames);
-        methods.add(mw);
-        return mw;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static String getTypeName(Class type) {
-        Package pkg = type.getPackage();
-        if (pkg != null && "java.lang".equals(pkg.getName()) && !type.isArray()) {
-            return type.getSimpleName();
-        }
-
-        String className;
-        if (type.isArray()) {
-            className = getTypeName(type.getComponentType()) + "[]";
-        } else {
-            className = type.getName();
-            className = className.replace('$', '.');
-        }
-        return className;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FieldWriter field(int modifier, String name, Class fieldClass) {
-        FieldWriter fw = new FieldWriter(modifier, name, fieldClass);
-        fields.add(fw);
-        return fw;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void toString(StringBuilder buf) {
-        if (packageName != null && !packageName.isEmpty()) {
-            buf.append("package ").append(packageName).append(";\n\n");
-        }
-
-        if (!imports.isEmpty()) {
-            for (String item : imports) {
-                buf.append("import ").append(item).append(";\n");
-            }
-        }
-
-        buf.append("public final class ").append(name);
-
-        if (superClass != null) {
-            buf.append("\n\t\textends ").append(getTypeName(superClass));
-        }
-
-        buf.append(" {\n");
-
-        for (FieldWriter fw : fields) {
-            buf.append('\t')
-                    .append(getTypeName(fw.fieldClass))
-                    .append(' ')
-                    .append(fw.name)
-                    .append(";\n");
-        }
-
-        if (!fields.isEmpty()) {
-            buf.append("\n");
-        }
-
-        for (int i = 0; i < methods.size(); i++) {
-            if (i != 0) {
-                buf.append("\n");
-            }
-
-            MethodWriter mw = methods.get(i);
-            mw.toString(buf);
-            buf.append("\n");
-        }
-
-        buf.append("}");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        StringBuilder buf = new StringBuilder();
-        toString(buf);
-        return buf.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

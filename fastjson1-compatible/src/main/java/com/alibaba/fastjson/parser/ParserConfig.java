@@ -6,25 +6,29 @@ import com.alibaba.fastjson2.JSONFactory;
 import com.alibaba.fastjson2.JSONReader;
 import com.alibaba.fastjson2.reader.ObjectReader;
 import com.alibaba.fastjson2.reader.ObjectReaderProvider;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Type;
 import java.util.Map;
 import java.util.Properties;
 
 public class ParserConfig {
+
     public static final String DENY_PROPERTY = "fastjson.parser.deny";
+
     public static final String AUTOTYPE_ACCEPT = "fastjson.parser.autoTypeAccept";
 
     public static ParserConfig global = new ParserConfig(JSONFactory.getDefaultObjectReaderProvider(), false);
 
     public static ParserConfig getGlobalInstance() {
-        return global;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     final ObjectReaderProvider provider;
+
     public final boolean fieldBase;
+
     private boolean asmEnable;
+
     private boolean autoTypeSupport;
 
     ParserConfig(ObjectReaderProvider provider, boolean fieldBase) {
@@ -45,53 +49,51 @@ public class ParserConfig {
     }
 
     public boolean isAsmEnable() {
-        return asmEnable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsmEnable(boolean asmEnable) {
-        this.asmEnable = asmEnable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectReaderProvider getProvider() {
-        return provider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void putDeserializer(Type type, ObjectDeserializer deserializer) {
-        getProvider().register(type, deserializer);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> checkAutoType(Class type) {
-        return JSONFactory.getDefaultObjectReaderProvider().checkAutoType(type.getName(), null, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isSafeMode() {
-        return ObjectReaderProvider.SAFE_MODE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSafeMode(boolean safeMode) {
-        if (safeMode != ObjectReaderProvider.SAFE_MODE) {
-            throw new JSONException("not support operation");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAutoTypeSupport() {
-        return autoTypeSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAutoTypeSupport(boolean autoTypeSupport) {
-        this.autoTypeSupport = autoTypeSupport;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addAccept(String name) {
-        getProvider().addAutoTypeAccept(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDeny(String name) {
-        getProvider().addAutoTypeDeny(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDenyInternal(String name) {
-        getProvider().addAutoTypeDeny(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -100,47 +102,33 @@ public class ParserConfig {
     }
 
     public void addAutoTypeCheckHandler(AutoTypeCheckHandler h) {
-        if (getProvider().getAutoTypeBeforeHandler() != null) {
-            throw new JSONException("not support operation");
-        }
-
-        getProvider().setAutoTypeBeforeHandler(h);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @since 1.2.68
      */
-    public interface AutoTypeCheckHandler
-            extends JSONReader.AutoTypeBeforeHandler {
+    public interface AutoTypeCheckHandler extends JSONReader.AutoTypeBeforeHandler {
+
         Class<?> handler(String typeName, Class<?> expectClass, int features);
 
         default Class<?> apply(long typeNameHash, Class<?> expectClass, long features) {
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         default Class<?> apply(String typeName, Class<?> expectClass, long features) {
-            return handler(typeName, expectClass, (int) features);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public void configFromPropety(Properties properties) {
-        {
-            String property = properties.getProperty(DENY_PROPERTY);
-            String[] items = splitItemsFormProperty(property);
-            addItemsToDeny(items);
-        }
-        {
-            String property = properties.getProperty(AUTOTYPE_ACCEPT);
-            String[] items = splitItemsFormProperty(property);
-            addItemsToAccept(items);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void addItemsToDeny(final String[] items) {
         if (items == null) {
             return;
         }
-
         for (int i = 0; i < items.length; ++i) {
             String item = items[i];
             this.addDeny(item);
@@ -151,7 +139,6 @@ public class ParserConfig {
         if (items == null) {
             return;
         }
-
         for (int i = 0; i < items.length; ++i) {
             String item = items[i];
             this.addAccept(item);
@@ -166,31 +153,15 @@ public class ParserConfig {
     }
 
     public ObjectDeserializer get(Type type) {
-        ObjectReader objectReader = getProvider().getObjectReader(type);
-        if (objectReader instanceof ObjectDeserializer) {
-            return (ObjectDeserializer) objectReader;
-        }
-        return new ObjectDeserializerWrapper(objectReader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectDeserializer getDeserializer(Type type) {
-        ObjectReader objectReader = getProvider().getObjectReader(type);
-        if (objectReader instanceof ObjectDeserializer) {
-            return (ObjectDeserializer) objectReader;
-        }
-        return new ObjectDeserializerWrapper(objectReader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectDeserializer getDeserializer(Class<?> clazz, Type type) {
-        if (type == null) {
-            type = clazz;
-        }
-
-        ObjectReader objectReader = getProvider().getObjectReader(type);
-        if (objectReader instanceof ObjectDeserializer) {
-            return (ObjectDeserializer) objectReader;
-        }
-        return new ObjectDeserializerWrapper(objectReader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -200,52 +171,10 @@ public class ParserConfig {
      * @param fieldCacheMap :map&lt;fieldName ,Field&gt;
      */
     public static void parserAllFieldToCache(Class<?> clazz, Map<String, Field> fieldCacheMap) {
-        Field[] fields = clazz.getDeclaredFields();
-        for (Field field : fields) {
-            String fieldName = field.getName();
-            if (!fieldCacheMap.containsKey(fieldName)) {
-                fieldCacheMap.put(fieldName, field);
-            }
-        }
-        if (clazz.getSuperclass() != null && clazz.getSuperclass() != Object.class) {
-            parserAllFieldToCache(clazz.getSuperclass(), fieldCacheMap);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Field getFieldFromCache(String fieldName, Map<String, Field> fieldCacheMap) {
-        Field field = fieldCacheMap.get(fieldName);
-
-        if (field == null) {
-            field = fieldCacheMap.get("_" + fieldName);
-        }
-
-        if (field == null) {
-            field = fieldCacheMap.get("m_" + fieldName);
-        }
-
-        if (field == null) {
-            char c0 = fieldName.charAt(0);
-            if (c0 >= 'a' && c0 <= 'z') {
-                char[] chars = fieldName.toCharArray();
-                chars[0] -= 32; // lower
-                String fieldNameX = new String(chars);
-                field = fieldCacheMap.get(fieldNameX);
-            }
-
-            if (fieldName.length() > 2) {
-                char c1 = fieldName.charAt(1);
-                if (c0 >= 'a' && c0 <= 'z'
-                        && c1 >= 'A' && c1 <= 'Z') {
-                    for (Map.Entry<String, Field> entry : fieldCacheMap.entrySet()) {
-                        if (fieldName.equalsIgnoreCase(entry.getKey())) {
-                            field = entry.getValue();
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

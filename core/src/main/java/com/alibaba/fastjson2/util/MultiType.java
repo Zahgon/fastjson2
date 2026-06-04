@@ -1,11 +1,10 @@
 package com.alibaba.fastjson2.util;
 
 import com.alibaba.fastjson2.JSON;
-
 import java.lang.reflect.Type;
 
-public class MultiType
-        implements Type {
+public class MultiType implements Type {
+
     private final Type[] types;
 
     public MultiType(Type... types) {
@@ -13,15 +12,15 @@ public class MultiType
     }
 
     public int size() {
-        return types.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType(int index) {
-        return types[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return JSON.toJSONString(types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

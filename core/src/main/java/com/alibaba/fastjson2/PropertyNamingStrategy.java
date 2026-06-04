@@ -18,11 +18,11 @@ import com.alibaba.fastjson2.util.BeanUtils;
  * PropertyNamingStrategy.PascalCase.fieldName("userName"); // returns "UserName"
  * </pre>
  *
- *
  * @author wenshao[szujobs@hotmail.com]
  * @since 1.2.15
  */
 public enum PropertyNamingStrategy {
+
     CamelCase,
     /**
      * for fastjson 1.x compatible
@@ -151,7 +151,7 @@ public enum PropertyNamingStrategy {
      * @return the transformed field name according to the naming strategy
      */
     public String fieldName(String name) {
-        return BeanUtils.fieldName(name, this.name());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,33 +168,7 @@ public enum PropertyNamingStrategy {
      * @return the camelCase string, or the original string if it doesn't contain underscores
      */
     public static String snakeToCamel(String name) {
-        if (name == null || name.indexOf('_') == -1) {
-            return name;
-        }
-
-        int underscoreCount = 0;
-        for (int i = 0; i < name.length(); i++) {
-            char ch = name.charAt(i);
-            if (ch == '_') {
-                underscoreCount++;
-            }
-        }
-
-        char[] chars = new char[name.length() - underscoreCount];
-        for (int i = 0, j = 0; i < name.length(); i++) {
-            char ch = name.charAt(i);
-            if (ch == '_') {
-                continue;
-            }
-            if (i > 0 && name.charAt(i - 1) == '_') {
-                if (ch >= 'a' && ch <= 'z') {
-                    ch -= 32;
-                }
-            }
-            chars[j++] = ch;
-        }
-
-        return new String(chars);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -212,30 +186,6 @@ public enum PropertyNamingStrategy {
      * @return the PropertyNamingStrategy with the specified name, or null if not found
      */
     public static PropertyNamingStrategy of(String strategy) {
-        if (strategy == null || strategy.isEmpty()) {
-            return null;
-        }
-
-        switch (strategy) {
-            case "Upper":
-            case "upper":
-                return UpperCase;
-            case "Lower":
-            case "lower":
-                return LowerCase;
-            case "Camel":
-            case "camel":
-                return CamelCase;
-            default:
-                break;
-        }
-
-        for (PropertyNamingStrategy value : values()) {
-            if (value.name().equals(strategy)) {
-                return value;
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,9 +14,10 @@ import org.springframework.data.redis.serializer.SerializationException;
  * @see RedisSerializer
  * @since 2.0.2
  */
-public class FastJsonRedisSerializer<T>
-        implements RedisSerializer<T> {
+public class FastJsonRedisSerializer<T> implements RedisSerializer<T> {
+
     private FastJsonConfig config = new FastJsonConfig();
+
     private final Class<T> type;
 
     public FastJsonRedisSerializer(Class<T> type) {
@@ -24,42 +25,20 @@ public class FastJsonRedisSerializer<T>
     }
 
     public FastJsonConfig getFastJsonConfig() {
-        return config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFastJsonConfig(FastJsonConfig fastJsonConfig) {
-        this.config = fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] serialize(T t) throws SerializationException {
-        if (t == null) {
-            return new byte[0];
-        }
-        try {
-            if (config.isJSONB()) {
-                return JSONB.toBytes(t, config.getSymbolTable(), config.getWriterFilters(), config.getWriterFeatures());
-            } else {
-                return JSON.toJSONBytes(t, config.getDateFormat(), config.getWriterFilters(), config.getWriterFeatures());
-            }
-        } catch (Exception ex) {
-            throw new SerializationException("Could not serialize: " + ex.getMessage(), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T deserialize(byte[] bytes) throws SerializationException {
-        if (bytes == null || bytes.length == 0) {
-            return null;
-        }
-        try {
-            if (config.isJSONB()) {
-                return JSONB.parseObject(bytes, type, config.getSymbolTable(), config.getReaderFilters(), config.getReaderFeatures());
-            } else {
-                return JSON.parseObject(bytes, type, config.getDateFormat(), config.getReaderFilters(), config.getReaderFeatures());
-            }
-        } catch (Exception ex) {
-            throw new SerializationException("Could not deserialize: " + ex.getMessage(), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

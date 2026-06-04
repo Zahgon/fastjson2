@@ -4,7 +4,6 @@ import com.alibaba.fastjson2.util.BeanUtils;
 import com.alibaba.fastjson2.util.MultiType;
 import com.alibaba.fastjson2.util.ParameterizedTypeImpl;
 import com.alibaba.fastjson2.util.TypeUtils;
-
 import java.lang.reflect.GenericArrayType;
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -39,9 +38,10 @@ import java.util.Map;
  * @author wenshao[szujobs@hotmail.com]
  * @since 2.0.2
  */
-
 public abstract class TypeReference<T> {
+
     protected final Type type;
+
     protected final Class<? super T> rawType;
 
     /**
@@ -68,7 +68,6 @@ public abstract class TypeReference<T> {
         if (type == null) {
             throw new NullPointerException();
         }
-
         this.type = BeanUtils.canonicalize(type);
         this.rawType = (Class<? super T>) BeanUtils.getRawType(type);
     }
@@ -88,19 +87,15 @@ public abstract class TypeReference<T> {
      */
     @SuppressWarnings("unchecked")
     public TypeReference(Type... actualTypeArguments) {
-        if (actualTypeArguments == null
-                || actualTypeArguments.length == 0) {
+        if (actualTypeArguments == null || actualTypeArguments.length == 0) {
             throw new NullPointerException();
         }
-
         if (actualTypeArguments.length == 1 && actualTypeArguments[0] == null) {
-            actualTypeArguments = new Type[]{Object.class};
+            actualTypeArguments = new Type[] { Object.class };
         }
-
         Class<?> thisClass = getClass();
         Type superClass = thisClass.getGenericSuperclass();
         ParameterizedType argType = (ParameterizedType) ((ParameterizedType) superClass).getActualTypeArguments()[0];
-
         type = canonicalize(thisClass, argType, actualTypeArguments, 0);
         rawType = (Class<? super T>) BeanUtils.getRawType(type);
     }
@@ -111,7 +106,7 @@ public abstract class TypeReference<T> {
      * @return the {@link Type}
      */
     public final Type getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,7 +115,7 @@ public abstract class TypeReference<T> {
      * @return the raw {@link Class}
      */
     public final Class<? super T> getRawType() {
-        return rawType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +130,7 @@ public abstract class TypeReference<T> {
      * @since 2.0.2
      */
     public T parseObject(String text) {
-        return JSON.parseObject(text, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -150,7 +145,7 @@ public abstract class TypeReference<T> {
      * @since 2.0.3
      */
     public T parseObject(byte[] utf8Bytes) {
-        return JSON.parseObject(utf8Bytes, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -166,7 +161,7 @@ public abstract class TypeReference<T> {
      * @since 2.0.2
      */
     public List<T> parseArray(String text, JSONReader.Feature... features) {
-        return JSON.parseArray(text, type, features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -182,7 +177,7 @@ public abstract class TypeReference<T> {
      * @since 2.0.3
      */
     public List<T> parseArray(byte[] utf8Bytes, JSONReader.Feature... features) {
-        return JSON.parseArray(utf8Bytes, type, features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -197,7 +192,7 @@ public abstract class TypeReference<T> {
      * @since 2.0.4
      */
     public T to(JSONArray array) {
-        return array.to(type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -213,7 +208,7 @@ public abstract class TypeReference<T> {
      * @since 2.0.4
      */
     public T to(JSONObject object, JSONReader.Feature... features) {
-        return object.to(type, features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,9 +241,7 @@ public abstract class TypeReference<T> {
      * @return the type reference
      */
     public static TypeReference<?> get(Type type) {
-        return new TypeReference<Object>(type) {
-            // nothing
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -261,33 +254,24 @@ public abstract class TypeReference<T> {
      * @return the canonicalized type
      * @since 2.0.3
      */
-    private static Type canonicalize(Class<?> thisClass,
-                                     ParameterizedType type,
-                                     Type[] actualTypeArguments,
-                                     int actualIndex) {
+    private static Type canonicalize(Class<?> thisClass, ParameterizedType type, Type[] actualTypeArguments, int actualIndex) {
         Type rawType = type.getRawType();
         Type[] argTypes = type.getActualTypeArguments();
-
         for (int i = 0; i < argTypes.length; ++i) {
-            if (argTypes[i] instanceof TypeVariable
-                    && actualIndex < actualTypeArguments.length) {
+            if (argTypes[i] instanceof TypeVariable && actualIndex < actualTypeArguments.length) {
                 argTypes[i] = actualTypeArguments[actualIndex++];
             }
-
             // fix for openjdk and android env
             if (argTypes[i] instanceof GenericArrayType) {
                 Type componentType = argTypes[i];
-
                 int dimension = 0;
                 while (componentType instanceof GenericArrayType) {
                     dimension++;
                     componentType = ((GenericArrayType) componentType).getGenericComponentType();
                 }
-
                 if (componentType instanceof Class<?>) {
                     Class<?> cls = (Class<?>) componentType;
-                    Loader:
-                    if (cls.isPrimitive()) {
+                    Loader: if (cls.isPrimitive()) {
                         final char ch;
                         if (cls == int.class) {
                             ch = 'I';
@@ -308,7 +292,6 @@ public abstract class TypeReference<T> {
                         } else {
                             break Loader;
                         }
-
                         char[] chars = new char[dimension + 1];
                         for (int j = 0; j < dimension; j++) {
                             chars[j] = '[';
@@ -319,20 +302,13 @@ public abstract class TypeReference<T> {
                     }
                 }
             }
-
             // if it is a ParameterizedType,
             // iterate to find the real Type
             if (argTypes[i] instanceof ParameterizedType) {
-                argTypes[i] = canonicalize(
-                        thisClass, (ParameterizedType) argTypes[i],
-                        actualTypeArguments, actualIndex
-                );
+                argTypes[i] = canonicalize(thisClass, (ParameterizedType) argTypes[i], actualTypeArguments, actualIndex);
             }
         }
-
-        return new ParameterizedTypeImpl(
-                argTypes, thisClass, rawType
-        );
+        return new ParameterizedTypeImpl(argTypes, thisClass, rawType);
     }
 
     /**
@@ -342,7 +318,7 @@ public abstract class TypeReference<T> {
      * @return the multi-type
      */
     public static Type of(Type... types) {
-        return new MultiType(types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -352,11 +328,8 @@ public abstract class TypeReference<T> {
      * @param elementClass the element class
      * @return the parameterized type
      */
-    public static Type collectionType(
-            Class<? extends Collection> collectionClass,
-            Class<?> elementClass
-    ) {
-        return new ParameterizedTypeImpl(collectionClass, elementClass);
+    public static Type collectionType(Class<? extends Collection> collectionClass, Class<?> elementClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -366,7 +339,7 @@ public abstract class TypeReference<T> {
      * @return the generic array type
      */
     public static Type arrayType(Class<?> elementType) {
-        return new BeanUtils.GenericArrayTypeImpl(elementType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -377,12 +350,8 @@ public abstract class TypeReference<T> {
      * @param valueClass the value class
      * @return the parameterized type
      */
-    public static Type mapType(
-            Class<? extends Map> mapClass,
-            Class<?> keyClass,
-            Class<?> valueClass
-    ) {
-        return new ParameterizedTypeImpl(mapClass, keyClass, valueClass);
+    public static Type mapType(Class<? extends Map> mapClass, Class<?> keyClass, Class<?> valueClass) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -392,11 +361,8 @@ public abstract class TypeReference<T> {
      * @param valueType the value type
      * @return the parameterized type
      */
-    public static Type mapType(
-            Class<?> keyClass,
-            Type valueType
-    ) {
-        return new ParameterizedTypeImpl(Map.class, keyClass, valueType);
+    public static Type mapType(Class<?> keyClass, Type valueType) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -407,7 +373,7 @@ public abstract class TypeReference<T> {
      * @return the parameterized type
      */
     public static Type parametricType(Class<?> parametrized, Class<?>... parameterClasses) {
-        return new ParameterizedTypeImpl(parametrized, parameterClasses);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -418,6 +384,6 @@ public abstract class TypeReference<T> {
      * @return the parameterized type
      */
     public static Type parametricType(Class<?> parametrized, Type... parameterTypes) {
-        return new ParameterizedTypeImpl(parametrized, parameterTypes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

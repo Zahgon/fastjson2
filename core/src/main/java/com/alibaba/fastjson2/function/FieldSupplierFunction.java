@@ -2,9 +2,10 @@ package com.alibaba.fastjson2.function;
 
 import java.util.function.Function;
 
-public final class FieldSupplierFunction<T>
-        implements Function<T, Object> {
+public final class FieldSupplierFunction<T> implements Function<T, Object> {
+
     public final FieldSupplier<T> supplier;
+
     public final int fieldIndex;
 
     public FieldSupplierFunction(FieldSupplier<T> supplier, int fieldIndex) {
@@ -14,6 +15,6 @@ public final class FieldSupplierFunction<T>
 
     @Override
     public Object apply(T object) {
-        return supplier.get(object, fieldIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

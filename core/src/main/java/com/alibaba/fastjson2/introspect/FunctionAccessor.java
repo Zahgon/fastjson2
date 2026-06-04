@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2.introspect;
 
 import com.alibaba.fastjson2.JSONException;
-
 import java.lang.reflect.Type;
 import java.util.function.BiFunction;
 
@@ -17,27 +16,36 @@ import java.util.function.BiFunction;
  *
  * @param <T> the type of the object containing the property
  */
-public abstract class FunctionAccessor<T>
-        implements PropertyAccessor {
-    /** The name of the property being accessed */
+public abstract class FunctionAccessor<T> implements PropertyAccessor {
+
+    /**
+     * The name of the property being accessed
+     */
     protected final String name;
-    /** The generic type of the property */
+
+    /**
+     * The generic type of the property
+     */
     protected final Type propertyType;
-    /** The runtime class of the property */
+
+    /**
+     * The runtime class of the property
+     */
     protected final Class<?> propertyClass;
-    /** The getter function for accessing the property value */
+
+    /**
+     * The getter function for accessing the property value
+     */
     protected final Object getter;
-    /** The setter function for setting the property value */
+
+    /**
+     * The setter function for setting the property value
+     */
     protected final Object setter;
+
     protected final BiFunction<PropertyAccessor, Throwable, RuntimeException> exceptionHandler;
 
-    public FunctionAccessor(
-            String name,
-            Type propertyType,
-            Class<?> propertyClass,
-            Object getter,
-            Object setter
-    ) {
+    public FunctionAccessor(String name, Type propertyType, Class<?> propertyClass, Object getter, Object setter) {
         this(name, propertyType, propertyClass, getter, setter, (p, e) -> (RuntimeException) e);
     }
 
@@ -50,14 +58,7 @@ public abstract class FunctionAccessor<T>
      * @param getter the getter function for accessing the property value
      * @param setter the setter function for setting the property value
      */
-    public FunctionAccessor(
-            String name,
-            Type propertyType,
-            Class<?> propertyClass,
-            Object getter,
-            Object setter,
-            BiFunction<PropertyAccessor, Throwable, RuntimeException> exceptionHandler
-    ) {
+    public FunctionAccessor(String name, Type propertyType, Class<?> propertyClass, Object getter, Object setter, BiFunction<PropertyAccessor, Throwable, RuntimeException> exceptionHandler) {
         this.name = name;
         this.propertyType = propertyType;
         this.propertyClass = propertyClass;
@@ -68,7 +69,7 @@ public abstract class FunctionAccessor<T>
 
     @Override
     public final String name() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +79,7 @@ public abstract class FunctionAccessor<T>
      * @return true if the getter function is not null, false otherwise
      */
     public final boolean supportGet() {
-        return getter != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,15 +89,15 @@ public abstract class FunctionAccessor<T>
      * @return true if the setter function is not null, false otherwise
      */
     public final boolean supportSet() {
-        return setter != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final Class<?> propertyClass() {
-        return propertyClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final Type propertyType() {
-        return propertyType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -106,7 +107,7 @@ public abstract class FunctionAccessor<T>
      * @return a JSONException with details about the getter error
      */
     final JSONException errorForGet(Throwable e) {
-        return new JSONException(name.concat(" get error"), e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -116,9 +117,6 @@ public abstract class FunctionAccessor<T>
      * @return a JSONException with details about the setter error
      */
     RuntimeException errorForSet(Throwable e) {
-        if (exceptionHandler != null) {
-            return exceptionHandler.apply(this, e);
-        }
-        return new JSONException(name.concat(" set error"), e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

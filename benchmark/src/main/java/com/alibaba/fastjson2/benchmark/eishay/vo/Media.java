@@ -6,40 +6,39 @@ import java.util.Objects;
 //@com.alibaba.fastjson2.annotation.JSONCompiled
 //@com.alibaba.fastjson2.annotation.JSONType(disableReferenceDetect = true, disableArrayMapping = true, disableSmartMatch = true, disableAutoType = true, disableJSONB = true)
 @SuppressWarnings("serial")
-public class Media
-        implements java.io.Serializable {
+public class Media implements java.io.Serializable {
+
     public enum Player {
+
         JAVA, FLASH
     }
 
     private int bitrate;
+
     private long duration;
+
     private String format;
+
     private int height;
+
     private List<String> persons;
+
     private Player player;
+
     private long size;
+
     private String title;
+
     private String uri;
+
     private int width;
+
     private String copyright;
 
     public Media() {
     }
 
-    public Media(
-            String uri,
-            String title,
-            int width,
-            int height,
-            String format,
-            long duration,
-            long size,
-            int bitrate,
-            List<String> persons,
-            Player player,
-            String copyright
-    ) {
+    public Media(String uri, String title, int width, int height, String format, long duration, long size, int bitrate, List<String> persons, Player player, String copyright) {
         this.uri = uri;
         this.title = title;
         this.width = width;
@@ -54,107 +53,100 @@ public class Media
     }
 
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUri(String uri) {
-        this.uri = uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTitle(String title) {
-        this.title = title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getWidth() {
-        return width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWidth(int width) {
-        this.width = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getHeight() {
-        return height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeight(int height) {
-        this.height = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFormat(String format) {
-        this.format = format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getDuration() {
-        return duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDuration(long duration) {
-        this.duration = duration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSize(long size) {
-        this.size = size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getBitrate() {
-        return bitrate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setBitrate(int bitrate) {
-        this.bitrate = bitrate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getPersons() {
-        return persons;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPersons(List<String> persons) {
-        this.persons = persons;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Player getPlayer() {
-        return player;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPlayer(Player player) {
-        this.player = player;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCopyright() {
-        return copyright;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCopyright(String copyright) {
-        this.copyright = copyright;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Media media = (Media) o;
-        return bitrate == media.bitrate && duration == media.duration && height == media.height && size == media.size && width == media.width && Objects.equals(format, media.format) && Objects.equals(persons, media.persons) && player == media.player && Objects.equals(title, media.title) && Objects.equals(uri, media.uri) && Objects.equals(copyright, media.copyright);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(bitrate, duration, format, height, persons, player, size, title, uri, width, copyright);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

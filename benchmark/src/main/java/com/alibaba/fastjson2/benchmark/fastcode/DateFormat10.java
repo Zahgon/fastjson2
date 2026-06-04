@@ -8,7 +8,6 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -16,56 +15,51 @@ import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 public class DateFormat10 {
+
     static final String pattern = "yyyy-MM-dd";
+
     static DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern);
+
     static Date date = new Date(1673323068000L);
+
     static final String str = "2023-01-10";
 
-//    @Benchmark
+    //    @Benchmark
     public void javaTimeDateFormatter(Blackhole bh) throws Throwable {
-        LocalDateTime ldt = date.toInstant().atZone(DateUtils.DEFAULT_ZONE_ID).toLocalDateTime();
-        String str = formatter.format(ldt);
-        bh.consume(str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Benchmark
+    //    @Benchmark
     public void fastjson_format(Blackhole bh) throws Throwable {
-        bh.consume(DateUtils.format(date, pattern));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Benchmark
+    //    @Benchmark
     public void fastjson_formatYMD10(Blackhole bh) throws Throwable {
-        bh.consume(DateUtils.formatYMD10(date.getTime(), DateUtils.DEFAULT_ZONE_ID));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void simpleFormat(Blackhole bh) throws Throwable {
-        bh.consume(new SimpleDateFormat(pattern).format(date));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void simpleFormatX(Blackhole bh) throws Throwable {
-        bh.consume(new SimpleDateFormatX(pattern).format(date));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void simpleParse(Blackhole bh) throws Throwable {
-        bh.consume(new SimpleDateFormat(pattern).parse(str));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void simpleParseX(Blackhole bh) throws Throwable {
-        bh.consume(new SimpleDateFormatX(pattern).parse(str));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(DateFormat10.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(1)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

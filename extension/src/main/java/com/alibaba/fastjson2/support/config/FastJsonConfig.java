@@ -6,7 +6,6 @@ import com.alibaba.fastjson2.JSONReader;
 import com.alibaba.fastjson2.JSONWriter;
 import com.alibaba.fastjson2.SymbolTable;
 import com.alibaba.fastjson2.filter.Filter;
-
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 
@@ -20,6 +19,7 @@ import java.nio.charset.StandardCharsets;
  * @since 2.0.2
  */
 public class FastJsonConfig {
+
     /**
      * default charset
      */
@@ -65,9 +65,14 @@ public class FastJsonConfig {
      */
     private SymbolTable symbolTable;
 
-    /** internal cache for JSONReader.Context, avoid repeatedly constructing new objects */
+    /**
+     * internal cache for JSONReader.Context, avoid repeatedly constructing new objects
+     */
     private transient JSONReader.Context readerContext;
-    /** internal cache for JSONWriter.Context, avoid repeatedly constructing new objects */
+
+    /**
+     * internal cache for JSONWriter.Context, avoid repeatedly constructing new objects
+     */
     private transient JSONWriter.Context writerContext;
 
     /**
@@ -77,10 +82,7 @@ public class FastJsonConfig {
         this.dateFormat = "yyyy-MM-dd HH:mm:ss";
         this.charset = StandardCharsets.UTF_8;
         this.readerFeatures = new JSONReader.Feature[0];
-        this.writerFeatures = new JSONWriter.Feature[] {
-                JSONWriter.Feature.WriteByteArrayAsBase64,
-                JSONWriter.Feature.BrowserSecure
-        };
+        this.writerFeatures = new JSONWriter.Feature[] { JSONWriter.Feature.WriteByteArrayAsBase64, JSONWriter.Feature.BrowserSecure };
         this.readerFilters = new Filter[0];
         this.writerFilters = new Filter[0];
         this.writeContentLength = true;
@@ -92,7 +94,7 @@ public class FastJsonConfig {
      * @return the charset
      */
     public Charset getCharset() {
-        return charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -101,8 +103,7 @@ public class FastJsonConfig {
      * @param charset the charset
      */
     public void setCharset(Charset charset) {
-        this.charset = charset;
-        this.clearContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +112,7 @@ public class FastJsonConfig {
      * @return the date format
      */
     public String getDateFormat() {
-        return dateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -120,8 +121,7 @@ public class FastJsonConfig {
      * @param dateFormat the date format
      */
     public void setDateFormat(String dateFormat) {
-        this.dateFormat = dateFormat;
-        this.clearContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -130,7 +130,7 @@ public class FastJsonConfig {
      * @return the json reader . feature [ ]
      */
     public JSONReader.Feature[] getReaderFeatures() {
-        return readerFeatures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -139,8 +139,7 @@ public class FastJsonConfig {
      * @param readerFeatures the reader features
      */
     public void setReaderFeatures(JSONReader.Feature... readerFeatures) {
-        this.readerFeatures = readerFeatures;
-        this.readerContext = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -149,7 +148,7 @@ public class FastJsonConfig {
      * @return the json writer . feature [ ]
      */
     public JSONWriter.Feature[] getWriterFeatures() {
-        return writerFeatures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -158,8 +157,7 @@ public class FastJsonConfig {
      * @param writerFeatures the writer features
      */
     public void setWriterFeatures(JSONWriter.Feature... writerFeatures) {
-        this.writerFeatures = writerFeatures;
-        this.writerContext = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +166,7 @@ public class FastJsonConfig {
      * @return the filter [ ]
      */
     public Filter[] getReaderFilters() {
-        return readerFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -177,8 +175,7 @@ public class FastJsonConfig {
      * @param readerFilters the reader filters
      */
     public void setReaderFilters(Filter... readerFilters) {
-        this.readerFilters = readerFilters;
-        this.readerContext = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +184,7 @@ public class FastJsonConfig {
      * @return the filter [ ]
      */
     public Filter[] getWriterFilters() {
-        return writerFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,8 +193,7 @@ public class FastJsonConfig {
      * @param writerFilters the writer filters
      */
     public void setWriterFilters(Filter... writerFilters) {
-        this.writerFilters = writerFilters;
-        this.writerContext = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -206,7 +202,7 @@ public class FastJsonConfig {
      * @return the boolean
      */
     public boolean isWriteContentLength() {
-        return writeContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -215,7 +211,7 @@ public class FastJsonConfig {
      * @param writeContentLength the write content length
      */
     public void setWriteContentLength(boolean writeContentLength) {
-        this.writeContentLength = writeContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -225,7 +221,7 @@ public class FastJsonConfig {
      * @since 2.0.5
      */
     public boolean isJSONB() {
-        return jsonb;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -235,8 +231,7 @@ public class FastJsonConfig {
      * @since 2.0.5
      */
     public void setJSONB(boolean jsonb) {
-        this.jsonb = jsonb;
-        this.clearContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,7 +241,7 @@ public class FastJsonConfig {
      * @since 2.0.5
      */
     public SymbolTable getSymbolTable() {
-        return symbolTable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -256,41 +251,21 @@ public class FastJsonConfig {
      * @since 2.0.5
      */
     public void setSymbolTable(String... names) {
-        this.symbolTable = JSONB.symbolTable(names);
-        this.clearContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Clear internal caches of JSONReader.Context and JSONWriter.Context
      */
     public void clearContext() {
-        readerContext = null;
-        writerContext = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONReader.Context readerContext() {
-        JSONReader.Context context = readerContext;
-        if (context == null) { // Concurrency may occur, but it will not cause any problems
-            context = new JSONReader.Context(JSONFactory.getDefaultObjectReaderProvider(), jsonb ? symbolTable : null, readerFilters, readerFeatures);
-            context.setDateFormat(dateFormat);
-            this.readerContext = context;
-        }
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONWriter.Context writerContext() {
-        JSONWriter.Context context = writerContext;
-        if (context == null) {
-            context = new JSONWriter.Context(dateFormat, writerFeatures);
-            if (dateFormat != null && !dateFormat.isEmpty()) {
-                context.setDateFormat(dateFormat);
-            }
-            // symbolTable is only in JSONWriter class
-            if (writerFilters != null && writerFilters.length > 0) {
-                context.configFilter(writerFilters);
-            }
-            this.writerContext = context;
-        }
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,11 +9,11 @@ import org.openjdk.jmh.results.format.ResultFormatType;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.util.HashMap;
 import java.util.Map;
 
 public class MapWrite {
+
     static final Map map;
 
     static {
@@ -33,18 +33,10 @@ public class MapWrite {
     @Benchmark
     @BenchmarkMode(Mode.Throughput)
     public void writeMap(Blackhole bh) {
-        bh.consume(
-                JSON.toJSONString(map));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws Exception {
-        Options opt = new OptionsBuilder()
-                .include(MapWrite.class.getName())
-                .resultFormat(ResultFormatType.JSON)
-                .result("benchmark-result.json") // 在项目根目录下
-                .jvmArgsAppend("-Xms128m", "-Xmx128m")
-                .build();
-
-        new Runner(opt).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

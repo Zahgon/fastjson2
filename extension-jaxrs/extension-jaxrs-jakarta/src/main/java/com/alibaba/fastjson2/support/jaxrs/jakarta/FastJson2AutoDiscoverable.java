@@ -14,23 +14,18 @@ import org.glassfish.jersey.internal.spi.AutoDiscoverable;
  * @see AutoDiscoverable
  */
 @Priority(AutoDiscoverable.DEFAULT_PRIORITY - 1)
-public class FastJson2AutoDiscoverable
-        implements AutoDiscoverable {
+public class FastJson2AutoDiscoverable implements AutoDiscoverable {
+
     public static final String FASTJSON_AUTO_DISCOVERABLE = "fastjson.auto.discoverable";
+
     public static volatile boolean autoDiscover;
 
     static {
-        autoDiscover = Boolean.parseBoolean(
-                System.getProperty(FASTJSON_AUTO_DISCOVERABLE, Boolean.TRUE.toString()));
+        autoDiscover = Boolean.parseBoolean(System.getProperty(FASTJSON_AUTO_DISCOVERABLE, Boolean.TRUE.toString()));
     }
 
     @Override
     public void configure(final FeatureContext context) {
-        final Configuration config = context.getConfiguration();
-
-        // Register FastJson.
-        if (!config.isRegistered(FastJson2Feature.class) && autoDiscover) {
-            context.register(FastJson2Feature.class);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

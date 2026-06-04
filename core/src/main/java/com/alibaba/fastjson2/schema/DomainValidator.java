@@ -7,12 +7,11 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 class DomainValidator {
+
     /**
      * RegexValidator for matching domains.
      */
-    static final Pattern domainRegex = Pattern.compile(
-            "^(?:\\p{Alnum}(?>[\\p{Alnum}-]{0,61}\\p{Alnum})?\\.)+(\\p{Alpha}(?>[\\p{Alnum}-]{0,61}\\p{Alnum})?)\\.?$"
-    );
+    static final Pattern domainRegex = Pattern.compile("^(?:\\p{Alnum}(?>[\\p{Alnum}-]{0,61}\\p{Alnum})?\\.)+(\\p{Alpha}(?>[\\p{Alnum}-]{0,61}\\p{Alnum})?)\\.?$");
 
     /**
      * Returns true if the specified <code>String</code> parses
@@ -22,29 +21,7 @@ class DomainValidator {
      * @return true if the parameter is a valid domain name
      */
     public static boolean isValid(String domain) {
-        if (domain == null) {
-            return false;
-        }
-        domain = unicodeToASCII(domain);
-        // hosts must be equally reachable via punycode and Unicode;
-        // Unicode is never shorter than punycode, so check punycode
-        // if domain did not convert, then it will be caught by ASCII
-        // checks in the regexes below
-        if (domain.length() > 253) {
-            return false;
-        }
-
-        Matcher matcher = domainRegex.matcher(domain);
-        if (matcher.matches()) {
-            int count = matcher.groupCount();
-            String[] groups = new String[count];
-            for (int j = 0; j < count; j++) {
-                groups[j] = matcher.group(j + 1);
-            }
-            return isValidTld(groups[0]);
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -55,14 +32,7 @@ class DomainValidator {
      * @return true if the parameter is a TLD
      */
     public static boolean isValidTld(String tld) {
-        tld = unicodeToASCII(tld);
-        String key = unicodeToASCII(tld).toLowerCase(Locale.ENGLISH);
-        if (key.startsWith(".")) {
-            key = key.substring(1);
-        }
-        return Arrays.binarySearch(INFRASTRUCTURE_TLDS, key) >= 0
-                || Arrays.binarySearch(GENERIC_TLDS, key) >= 0
-                || Arrays.binarySearch(COUNTRY_CODE_TLDS, key) >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,1146 +44,1129 @@ class DomainValidator {
      */
     // Needed by UrlValidator
     static String unicodeToASCII(String input) {
-        boolean ascii = true;
-        for (int i = 0; i < input.length(); i++) {
-            if (input.charAt(i) > 0x7F) {
-                ascii = false;
-                break;
-            }
-        }
-
-        if (ascii) { // skip possibly expensive processing
-            return input;
-        }
-        return IDN.toASCII(input);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // ---------------------------------------------
     // ----- TLDs defined by IANA
     // ----- Authoritative and comprehensive list at:
     // ----- http://data.iana.org/TLD/tlds-alpha-by-domain.txt
-
     // Note that the above list is in UPPER case.
     // The code currently converts strings to lower case (as per the tables below)
-
     // IANA also provide an HTML list at http://www.iana.org/domains/root/db
     // Note that this contains several country code entries which are NOT in
     // the text file. These all have the "Not assigned" in the "Sponsoring Organisation" column
     // For example (as of 2015-01-02):
     // .bl  country-code    Not assigned
     // .um  country-code    Not assigned
+    // WARNING: this array MUST be sorted, otherwise it cannot be searched reliably using binary search
+    private static final String[] INFRASTRUCTURE_TLDS = new String[] { // internet infrastructure
+    "arpa" };
 
     // WARNING: this array MUST be sorted, otherwise it cannot be searched reliably using binary search
-    private static final String[] INFRASTRUCTURE_TLDS = new String[] {
-            "arpa",               // internet infrastructure
-    };
+    private static final String[] GENERIC_TLDS = new String[] { // Taken from Version 2015082801, Last Updated Sat Aug 29 07:07:01 2015 UTC
+    // aaa American Automobile Association, Inc.
+    "aaa", // aarp AARP
+    "aarp", // abb ABB Ltd
+    "abb", // abbott Abbott Laboratories, Inc.
+    "abbott", // abogado Top Level Domain Holdings Limited
+    "abogado", // academy Half Oaks, LLC
+    "academy", // accenture Accenture plc
+    "accenture", // accountant dot Accountant Limited
+    "accountant", // accountants Knob Town, LLC
+    "accountants", // aco ACO Severin Ahlmann GmbH &amp; Co. KG
+    "aco", // active The Active Network, Inc
+    "active", // actor United TLD Holdco Ltd.
+    "actor", // ads Charleston Road Registry Inc.
+    "ads", // adult ICM Registry AD LLC
+    "adult", // aeg Aktiebolaget Electrolux
+    "aeg", // aero Societe Internationale de Telecommunications Aeronautique (SITA INC USA)
+    "aero", // afl Australian Football League
+    "afl", // agency Steel Falls, LLC
+    "agency", // aig American International Group, Inc.
+    "aig", // airforce United TLD Holdco Ltd.
+    "airforce", // airtel Bharti Airtel Limited
+    "airtel", // allfinanz Allfinanz Deutsche Vermögensberatung Aktiengesellschaft
+    "allfinanz", // alsace REGION D ALSACE
+    "alsace", // amica Amica Mutual Insurance Company
+    "amica", // amsterdam Gemeente Amsterdam
+    "amsterdam", // android Charleston Road Registry Inc.
+    "android", // apartments June Maple, LLC
+    "apartments", // app Charleston Road Registry Inc.
+    "app", // apple Apple Inc.
+    "apple", // aquarelle Aquarelle.com
+    "aquarelle", // aramco Aramco Services Company
+    "aramco", // archi STARTING DOT LIMITED
+    "archi", // army United TLD Holdco Ltd.
+    "army", // arte Association Relative à la Télévision Européenne G.E.I.E.
+    "arte", // asia DotAsia Organisation Ltd.
+    "asia", // associates Baxter Hill, LLC
+    "associates", // attorney United TLD Holdco, Ltd
+    "attorney", // auction United TLD HoldCo, Ltd.
+    "auction", // audio Uniregistry, Corp.
+    "audio", // auto Uniregistry, Corp.
+    "auto", // autos DERAutos, LLC
+    "autos", // axa AXA SA
+    "axa", // azure Microsoft Corporation
+    "azure", // band United TLD Holdco, Ltd
+    "band", // bank fTLD Registry Services, LLC
+    "bank", // bar Punto 2012 Sociedad Anonima Promotora de Inversion de Capital Variable
+    "bar", // barcelona Municipi de Barcelona
+    "barcelona", // barclaycard Barclays Bank PLC
+    "barclaycard", // barclays Barclays Bank PLC
+    "barclays", // bargains Half Hallow, LLC
+    "bargains", // bauhaus Werkhaus GmbH
+    "bauhaus", // bayern Bayern Connect GmbH
+    "bayern", // bbc British Broadcasting Corporation
+    "bbc", // bbva BANCO BILBAO VIZCAYA ARGENTARIA, S.A.
+    "bbva", // bcn Municipi de Barcelona
+    "bcn", // beats Beats Electronics, LLC
+    "beats", // beer Top Level Domain Holdings Limited
+    "beer", // bentley Bentley Motors Limited
+    "bentley", // berlin dotBERLIN GmbH &amp; Co. KG
+    "berlin", // best BestTLD Pty Ltd
+    "best", // bet Afilias plc
+    "bet", // bharti Bharti Enterprises (Holding) Private Limited
+    "bharti", // bible American Bible Society
+    "bible", // bid dot Bid Limited
+    "bid", // bike Grand Hollow, LLC
+    "bike", // bing Microsoft Corporation
+    "bing", // bingo Sand Cedar, LLC
+    "bingo", // bio STARTING DOT LIMITED
+    "bio", // biz Neustar, Inc.
+    "biz", // black Afilias Limited
+    "black", // blackfriday Uniregistry, Corp.
+    "blackfriday", // bloomberg Bloomberg IP Holdings LLC
+    "bloomberg", // blue Afilias Limited
+    "blue", // bms Bristol-Myers Squibb Company
+    "bms", // bmw Bayerische Motoren Werke Aktiengesellschaft
+    "bmw", // bnl Banca Nazionale del Lavoro
+    "bnl", // bnpparibas BNP Paribas
+    "bnpparibas", // boats DERBoats, LLC
+    "boats", // bom Núcleo de Informação e Coordenação do Ponto BR - NIC.br
+    "bom", // bond Bond University Limited
+    "bond", // boo Charleston Road Registry Inc.
+    "boo", // boots THE BOOTS COMPANY PLC
+    "boots", // boutique Over Galley, LLC
+    "boutique", // bradesco Banco Bradesco S.A.
+    "bradesco", // bridgestone Bridgestone Corporation
+    "bridgestone", // broker DOTBROKER REGISTRY LTD
+    "broker", // brother Brother Industries, Ltd.
+    "brother", // brussels DNS.be vzw
+    "brussels", // budapest Top Level Domain Holdings Limited
+    "budapest", // build Plan Bee LLC
+    "build", // builders Atomic Madison, LLC
+    "builders", // business Spring Cross, LLC
+    "business", // buzz DOTSTRATEGY CO.
+    "buzz", // bzh Association www.bzh
+    "bzh", // cab Half Sunset, LLC
+    "cab", // cafe Pioneer Canyon, LLC
+    "cafe", // cal Charleston Road Registry Inc.
+    "cal", // camera Atomic Maple, LLC
+    "camera", // camp Delta Dynamite, LLC
+    "camp", // cancerresearch Australian Cancer Research Foundation
+    "cancerresearch", // canon Canon Inc.
+    "canon", // capetown ZA Central Registry NPC trading as ZA Central Registry
+    "capetown", // capital Delta Mill, LLC
+    "capital", // car Cars Registry Limited
+    "car", // caravan Caravan International, Inc.
+    "caravan", // cards Foggy Hollow, LLC
+    "cards", // care Goose Cross, LLC
+    "care", // career dotCareer LLC
+    "career", // careers Wild Corner, LLC
+    "careers", // cars Uniregistry, Corp.
+    "cars", // cartier Richemont DNS Inc.
+    "cartier", // casa Top Level Domain Holdings Limited
+    "casa", // cash Delta Lake, LLC
+    "cash", // casino Binky Sky, LLC
+    "casino", // cat Fundacio puntCAT
+    "cat", // catering New Falls. LLC
+    "catering", // cba COMMONWEALTH BANK OF AUSTRALIA
+    "cba", // cbn The Christian Broadcasting Network, Inc.
+    "cbn", // ceb The Corporate Executive Board Company
+    "ceb", // center Tin Mill, LLC
+    "center", // ceo CEOTLD Pty Ltd
+    "ceo", // cern European Organization for Nuclear Research (&quot;CERN&quot;)
+    "cern", // cfa CFA Institute
+    "cfa", // cfd DOTCFD REGISTRY LTD
+    "cfd", // chanel Chanel International B.V.
+    "chanel", // channel Charleston Road Registry Inc.
+    "channel", // chat Sand Fields, LLC
+    "chat", // cheap Sand Cover, LLC
+    "cheap", // chloe Richemont DNS Inc.
+    "chloe", // christmas Uniregistry, Corp.
+    "christmas", // chrome Charleston Road Registry Inc.
+    "chrome", // church Holly Fileds, LLC
+    "church", // cipriani Hotel Cipriani Srl
+    "cipriani", // cisco Cisco Technology, Inc.
+    "cisco", // citic CITIC Group Corporation
+    "citic", // city Snow Sky, LLC
+    "city", // claims Black Corner, LLC
+    "claims", // cleaning Fox Shadow, LLC
+    "cleaning", // click Uniregistry, Corp.
+    "click", // clinic Goose Park, LLC
+    "clinic", // clothing Steel Lake, LLC
+    "clothing", // cloud ARUBA S.p.A.
+    "cloud", // club .CLUB DOMAINS, LLC
+    "club", // clubmed Club Méditerranée S.A.
+    "clubmed", // coach Koko Island, LLC
+    "coach", // codes Puff Willow, LLC
+    "codes", // coffee Trixy Cover, LLC
+    "coffee", // college XYZ.COM LLC
+    "college", // cologne NetCologne Gesellschaft für Telekommunikation mbH
+    "cologne", // com VeriSign Global Registry Services
+    "com", // commbank COMMONWEALTH BANK OF AUSTRALIA
+    "commbank", // community Fox Orchard, LLC
+    "community", // company Silver Avenue, LLC
+    "company", // computer Pine Mill, LLC
+    "computer", // condos Pine House, LLC
+    "condos", // construction Fox Dynamite, LLC
+    "construction", // consulting United TLD Holdco, LTD.
+    "consulting", // contractors Magic Woods, LLC
+    "contractors", // cooking Top Level Domain Holdings Limited
+    "cooking", // cool Koko Lake, LLC
+    "cool", // coop DotCooperation LLC
+    "coop", // corsica Collectivité Territoriale de Corse
+    "corsica", // country Top Level Domain Holdings Limited
+    "country", // coupons Black Island, LLC
+    "coupons", // courses OPEN UNIVERSITIES AUSTRALIA PTY LTD
+    "courses", // credit Snow Shadow, LLC
+    "credit", // creditcard Binky Frostbite, LLC
+    "creditcard", // cricket dot Cricket Limited
+    "cricket", // crown Crown Equipment Corporation
+    "crown", // crs Federated Co-operatives Limited
+    "crs", // cruises Spring Way, LLC
+    "cruises", // csc Alliance-One Services, Inc.
+    "csc", // cuisinella SALM S.A.S.
+    "cuisinella", // cymru Nominet UK
+    "cymru", // cyou Beijing Gamease Age Digital Technology Co., Ltd.
+    "cyou", // dabur Dabur India Limited
+    "dabur", // dad Charleston Road Registry Inc.
+    "dad", // dance United TLD Holdco Ltd.
+    "dance", // date dot Date Limited
+    "date", // dating Pine Fest, LLC
+    "dating", // datsun NISSAN MOTOR CO., LTD.
+    "datsun", // day Charleston Road Registry Inc.
+    "day", // dclk Charleston Road Registry Inc.
+    "dclk", // deals Sand Sunset, LLC
+    "deals", // degree United TLD Holdco, Ltd
+    "degree", // delivery Steel Station, LLC
+    "delivery", // dell Dell Inc.
+    "dell", // delta Delta Air Lines, Inc.
+    "delta", // democrat United TLD Holdco Ltd.
+    "democrat", // dental Tin Birch, LLC
+    "dental", // dentist United TLD Holdco, Ltd
+    "dentist", // desi Desi Networks LLC
+    "desi", // design Top Level Design, LLC
+    "design", // dev Charleston Road Registry Inc.
+    "dev", // diamonds John Edge, LLC
+    "diamonds", // diet Uniregistry, Corp.
+    "diet", // digital Dash Park, LLC
+    "digital", // direct Half Trail, LLC
+    "direct", // directory Extra Madison, LLC
+    "directory", // discount Holly Hill, LLC
+    "discount", // dnp Dai Nippon Printing Co., Ltd.
+    "dnp", // docs Charleston Road Registry Inc.
+    "docs", // dog Koko Mill, LLC
+    "dog", // doha Communications Regulatory Authority (CRA)
+    "doha", // domains Sugar Cross, LLC
+    "domains", // doosan Doosan Corporation
+    "doosan", // download dot Support Limited
+    "download", // drive Charleston Road Registry Inc.
+    "drive", // durban ZA Central Registry NPC trading as ZA Central Registry
+    "durban", // dvag Deutsche Vermögensberatung Aktiengesellschaft DVAG
+    "dvag", // earth Interlink Co., Ltd.
+    "earth", // eat Charleston Road Registry Inc.
+    "eat", // edu EDUCAUSE
+    "edu", // education Brice Way, LLC
+    "education", // email Spring Madison, LLC
+    "email", // emerck Merck KGaA
+    "emerck", // energy Binky Birch, LLC
+    "energy", // engineer United TLD Holdco Ltd.
+    "engineer", // engineering Romeo Canyon
+    "engineering", // enterprises Snow Oaks, LLC
+    "enterprises", // epson Seiko Epson Corporation
+    "epson", // equipment Corn Station, LLC
+    "equipment", // erni ERNI Group Holding AG
+    "erni", // esq Charleston Road Registry Inc.
+    "esq", // estate Trixy Park, LLC
+    "estate", // eurovision European Broadcasting Union (EBU)
+    "eurovision", // eus Puntueus Fundazioa
+    "eus", // events Pioneer Maple, LLC
+    "events", // everbank EverBank
+    "everbank", // exchange Spring Falls, LLC
+    "exchange", // expert Magic Pass, LLC
+    "expert", // exposed Victor Beach, LLC
+    "exposed", // express Sea Sunset, LLC
+    "express", // fage Fage International S.A.
+    "fage", // fail Atomic Pipe, LLC
+    "fail", // faith dot Faith Limited
+    "faith", // family United TLD Holdco Ltd.
+    "family", // fan Asiamix Digital Ltd
+    "fan", // fans Asiamix Digital Limited
+    "fans", // farm Just Maple, LLC
+    "farm", // fashion Top Level Domain Holdings Limited
+    "fashion", // feedback Top Level Spectrum, Inc.
+    "feedback", // ferrero Ferrero Trading Lux S.A.
+    "ferrero", // film Motion Picture Domain Registry Pty Ltd
+    "film", // final Núcleo de Informação e Coordenação do Ponto BR - NIC.br
+    "final", // finance Cotton Cypress, LLC
+    "finance", // financial Just Cover, LLC
+    "financial", // firmdale Firmdale Holdings Limited
+    "firmdale", // fish Fox Woods, LLC
+    "fish", // fishing Top Level Domain Holdings Limited
+    "fishing", // fit Minds + Machines Group Limited
+    "fit", // fitness Brice Orchard, LLC
+    "fitness", // flights Fox Station, LLC
+    "flights", // florist Half Cypress, LLC
+    "florist", // flowers Uniregistry, Corp.
+    "flowers", // flsmidth FLSmidth A/S
+    "flsmidth", // fly Charleston Road Registry Inc.
+    "fly", // foo Charleston Road Registry Inc.
+    "foo", // football Foggy Farms, LLC
+    "football", // forex DOTFOREX REGISTRY LTD
+    "forex", // forsale United TLD Holdco, LLC
+    "forsale", // forum Fegistry, LLC
+    "forum", // foundation John Dale, LLC
+    "foundation", // frl FRLregistry B.V.
+    "frl", // frogans OP3FT
+    "frogans", // fund John Castle, LLC
+    "fund", // furniture Lone Fields, LLC
+    "furniture", // futbol United TLD Holdco, Ltd.
+    "futbol", // fyi Silver Tigers, LLC
+    "fyi", // gal Asociación puntoGAL
+    "gal", // gallery Sugar House, LLC
+    "gallery", // game Uniregistry, Corp.
+    "game", // garden Top Level Domain Holdings Limited
+    "garden", // gbiz Charleston Road Registry Inc.
+    "gbiz", // gdn Joint Stock Company "Navigation-information systems"
+    "gdn", // gea GEA Group Aktiengesellschaft
+    "gea", // gent COMBELL GROUP NV/SA
+    "gent", // genting Resorts World Inc. Pte. Ltd.
+    "genting", // ggee GMO Internet, Inc.
+    "ggee", // gift Uniregistry, Corp.
+    "gift", // gifts Goose Sky, LLC
+    "gifts", // gives United TLD Holdco Ltd.
+    "gives", // giving Giving Limited
+    "giving", // glass Black Cover, LLC
+    "glass", // gle Charleston Road Registry Inc.
+    "gle", // global Dot Global Domain Registry Limited
+    "global", // globo Globo Comunicação e Participações S.A
+    "globo", // gmail Charleston Road Registry Inc.
+    "gmail", // gmo GMO Internet, Inc.
+    "gmo", // gmx 1&amp;1 Mail &amp; Media GmbH
+    "gmx", // gold June Edge, LLC
+    "gold", // goldpoint YODOBASHI CAMERA CO.,LTD.
+    "goldpoint", // golf Lone Falls, LLC
+    "golf", // goo NTT Resonant Inc.
+    "goo", // goog Charleston Road Registry Inc.
+    "goog", // google Charleston Road Registry Inc.
+    "google", // gop Republican State Leadership Committee, Inc.
+    "gop", // gov General Services Administration Attn: QTDC, 2E08 (.gov Domain Registration)
+    "gov", // graphics Over Madison, LLC
+    "graphics", // gratis Pioneer Tigers, LLC
+    "gratis", // green Afilias Limited
+    "green", // gripe Corn Sunset, LLC
+    "gripe", // group Romeo Town, LLC
+    "group", // gucci Guccio Gucci S.p.a.
+    "gucci", // guge Charleston Road Registry Inc.
+    "guge", // guide Snow Moon, LLC
+    "guide", // guitars Uniregistry, Corp.
+    "guitars", // guru Pioneer Cypress, LLC
+    "guru", // hamburg Hamburg Top-Level-Domain GmbH
+    "hamburg", // hangout Charleston Road Registry Inc.
+    "hangout", // haus United TLD Holdco, LTD.
+    "haus", // healthcare Silver Glen, LLC
+    "healthcare", // help Uniregistry, Corp.
+    "help", // here Charleston Road Registry Inc.
+    "here", // hermes Hermes International
+    "hermes", // hiphop Uniregistry, Corp.
+    "hiphop", // hitachi Hitachi, Ltd.
+    "hitachi", // hiv dotHIV gemeinnuetziger e.V.
+    "hiv", // hockey Half Willow, LLC
+    "hockey", // holdings John Madison, LLC
+    "holdings", // holiday Goose Woods, LLC
+    "holiday", // homedepot Homer TLC, Inc.
+    "homedepot", // homes DERHomes, LLC
+    "homes", // honda Honda Motor Co., Ltd.
+    "honda", // horse Top Level Domain Holdings Limited
+    "horse", // host DotHost Inc.
+    "host", // hosting Uniregistry, Corp.
+    "hosting", // hoteles Travel Reservations SRL
+    "hoteles", // hotmail Microsoft Corporation
+    "hotmail", // house Sugar Park, LLC
+    "house", // how Charleston Road Registry Inc.
+    "how", // hsbc HSBC Holdings PLC
+    "hsbc", // hyundai Hyundai Motor Company
+    "hyundai", // ibm International Business Machines Corporation
+    "ibm", // icbc Industrial and Commercial Bank of China Limited
+    "icbc", // ice IntercontinentalExchange, Inc.
+    "ice", // icu One.com A/S
+    "icu", // ifm ifm electronic gmbh
+    "ifm", // iinet Connect West Pty. Ltd.
+    "iinet", // immo Auburn Bloom, LLC
+    "immo", // immobilien United TLD Holdco Ltd.
+    "immobilien", // industries Outer House, LLC
+    "industries", // infiniti NISSAN MOTOR CO., LTD.
+    "infiniti", // info Afilias Limited
+    "info", // ing Charleston Road Registry Inc.
+    "ing", // ink Top Level Design, LLC
+    "ink", // institute Outer Maple, LLC
+    "institute", // insure Pioneer Willow, LLC
+    "insure", // int Internet Assigned Numbers Authority
+    "int", // international Wild Way, LLC
+    "international", // investments Holly Glen, LLC
+    "investments", // ipiranga Ipiranga Produtos de Petroleo S.A.
+    "ipiranga", // irish Dot-Irish LLC
+    "irish", // ist Istanbul Metropolitan Municipality
+    "ist", // istanbul Istanbul Metropolitan Municipality / Medya A.S.
+    "istanbul", // itau Itau Unibanco Holding S.A.
+    "itau", // iwc Richemont DNS Inc.
+    "iwc", // jaguar Jaguar Land Rover Ltd
+    "jaguar", // java Oracle Corporation
+    "java", // jcb JCB Co., Ltd.
+    "jcb", // jetzt New TLD Company AB
+    "jetzt", // jewelry Wild Bloom, LLC
+    "jewelry", // jlc Richemont DNS Inc.
+    "jlc", // jll Jones Lang LaSalle Incorporated
+    "jll", // jobs Employ Media LLC
+    "jobs", // joburg ZA Central Registry NPC trading as ZA Central Registry
+    "joburg", // jprs Japan Registry Services Co., Ltd.
+    "jprs", // juegos Uniregistry, Corp.
+    "juegos", // kaufen United TLD Holdco Ltd.
+    "kaufen", // kddi KDDI CORPORATION
+    "kddi", // kia KIA MOTORS CORPORATION
+    "kia", // kim Afilias Limited
+    "kim", // kinder Ferrero Trading Lux S.A.
+    "kinder", // kitchen Just Goodbye, LLC
+    "kitchen", // kiwi DOT KIWI LIMITED
+    "kiwi", // koeln NetCologne Gesellschaft für Telekommunikation mbH
+    "koeln", // komatsu Komatsu Ltd.
+    "komatsu", // krd KRG Department of Information Technology
+    "krd", // kred KredTLD Pty Ltd
+    "kred", // kyoto Academic Institution: Kyoto Jyoho Gakuen
+    "kyoto", // lacaixa CAIXA D&#39;ESTALVIS I PENSIONS DE BARCELONA
+    "lacaixa", // lancaster LANCASTER
+    "lancaster", // land Pine Moon, LLC
+    "land", // landrover Jaguar Land Rover Ltd
+    "landrover", // lasalle Jones Lang LaSalle Incorporated
+    "lasalle", // lat ECOM-LAC Federación de Latinoamérica y el Caribe para Internet y el Comercio Electrónico
+    "lat", // latrobe La Trobe University
+    "latrobe", // law Minds + Machines Group Limited
+    "law", // lawyer United TLD Holdco, Ltd
+    "lawyer", // lds IRI Domain Management, LLC
+    "lds", // lease Victor Trail, LLC
+    "lease", // leclerc A.C.D. LEC Association des Centres Distributeurs Edouard Leclerc
+    "leclerc", // legal Blue Falls, LLC
+    "legal", // lexus TOYOTA MOTOR CORPORATION
+    "lexus", // lgbt Afilias Limited
+    "lgbt", // liaison Liaison Technologies, Incorporated
+    "liaison", // lidl Schwarz Domains und Services GmbH &amp; Co. KG
+    "lidl", // life Trixy Oaks, LLC
+    "life", // lighting John McCook, LLC
+    "lighting", // limited Big Fest, LLC
+    "limited", // limo Hidden Frostbite, LLC
+    "limo", // linde Linde Aktiengesellschaft
+    "linde", // link Uniregistry, Corp.
+    "link", // live United TLD Holdco Ltd.
+    "live", // lixil LIXIL Group Corporation
+    "lixil", // loan dot Loan Limited
+    "loan", // loans June Woods, LLC
+    "loans", // lol Uniregistry, Corp.
+    "lol", // london Dot London Domains Limited
+    "london", // lotte Lotte Holdings Co., Ltd.
+    "lotte", // lotto Afilias Limited
+    "lotto", // love Merchant Law Group LLP
+    "love", // ltd Over Corner, LLC
+    "ltd", // ltda InterNetX Corp.
+    "ltda", // lupin LUPIN LIMITED
+    "lupin", // luxe Top Level Domain Holdings Limited
+    "luxe", // luxury Luxury Partners LLC
+    "luxury", // madrid Comunidad de Madrid
+    "madrid", // maif Mutuelle Assurance Instituteur France (MAIF)
+    "maif", // maison Victor Frostbite, LLC
+    "maison", // man MAN SE
+    "man", // management John Goodbye, LLC
+    "management", // mango PUNTO FA S.L.
+    "mango", // market Unitied TLD Holdco, Ltd
+    "market", // marketing Fern Pass, LLC
+    "marketing", // markets DOTMARKETS REGISTRY LTD
+    "markets", // marriott Marriott Worldwide Corporation
+    "marriott", // mba Lone Hollow, LLC
+    "mba", // media Grand Glen, LLC
+    "media", // meet Afilias Limited
+    "meet", // melbourne The Crown in right of the State of Victoria, represented by its Department of State Development, Business and Innovation
+    "melbourne", // meme Charleston Road Registry Inc.
+    "meme", // memorial Dog Beach, LLC
+    "memorial", // men Exclusive Registry Limited
+    "men", // menu Wedding TLD2, LLC
+    "menu", // meo PT Comunicacoes S.A.
+    "meo", // miami Top Level Domain Holdings Limited
+    "miami", // microsoft Microsoft Corporation
+    "microsoft", // mil DoD Network Information Center
+    "mil", // mini Bayerische Motoren Werke Aktiengesellschaft
+    "mini", // mma MMA IARD
+    "mma", // mobi Afilias Technologies Limited dba dotMobi
+    "mobi", // moda United TLD Holdco Ltd.
+    "moda", // moe Interlink Co., Ltd.
+    "moe", // moi Amazon Registry Services, Inc.
+    "moi", // mom Uniregistry, Corp.
+    "mom", // monash Monash University
+    "monash", // money Outer McCook, LLC
+    "money", // montblanc Richemont DNS Inc.
+    "montblanc", // mormon IRI Domain Management, LLC (&quot;Applicant&quot;)
+    "mormon", // mortgage United TLD Holdco, Ltd
+    "mortgage", // moscow Foundation for Assistance for Internet Technologies and Infrastructure Development (FAITID)
+    "moscow", // motorcycles DERMotorcycles, LLC
+    "motorcycles", // mov Charleston Road Registry Inc.
+    "mov", // movie New Frostbite, LLC
+    "movie", // movistar Telefónica S.A.
+    "movistar", // mtn MTN Dubai Limited
+    "mtn", // mtpc Mitsubishi Tanabe Pharma Corporation
+    "mtpc", // mtr MTR Corporation Limited
+    "mtr", // museum Museum Domain Management Association
+    "museum", // mutuelle Fédération Nationale de la Mutualité Française
+    "mutuelle", // nadex Nadex Domains, Inc
+    "nadex", // nagoya GMO Registry, Inc.
+    "nagoya", // name VeriSign Information Services, Inc.
+    "name", // navy United TLD Holdco Ltd.
+    "navy", // nec NEC Corporation
+    "nec", // net VeriSign Global Registry Services
+    "net", // netbank COMMONWEALTH BANK OF AUSTRALIA
+    "netbank", // network Trixy Manor, LLC
+    "network", // neustar NeuStar, Inc.
+    "neustar", // new Charleston Road Registry Inc.
+    "new", // news United TLD Holdco Ltd.
+    "news", // nexus Charleston Road Registry Inc.
+    "nexus", // ngo Public Interest Registry
+    "ngo", // nhk Japan Broadcasting Corporation (NHK)
+    "nhk", // nico DWANGO Co., Ltd.
+    "nico", // ninja United TLD Holdco Ltd.
+    "ninja", // nissan NISSAN MOTOR CO., LTD.
+    "nissan", // nokia Nokia Corporation
+    "nokia", // nra NRA Holdings Company, INC.
+    "nra", // nrw Minds + Machines GmbH
+    "nrw", // ntt NIPPON TELEGRAPH AND TELEPHONE CORPORATION
+    "ntt", // nyc The City of New York by and through the New York City Department of Information Technology &amp; Telecommunications
+    "nyc", // obi OBI Group Holding SE &amp; Co. KGaA
+    "obi", // office Microsoft Corporation
+    "office", // okinawa BusinessRalliart inc.
+    "okinawa", // omega The Swatch Group Ltd
+    "omega", // one One.com A/S
+    "one", // ong Public Interest Registry
+    "ong", // onl I-REGISTRY Ltd., Niederlassung Deutschland
+    "onl", // online DotOnline Inc.
+    "online", // ooo INFIBEAM INCORPORATION LIMITED
+    "ooo", // oracle Oracle Corporation
+    "oracle", // orange Orange Brand Services Limited
+    "orange", // org Public Interest Registry (PIR)
+    "org", // organic Afilias Limited
+    "organic", // osaka Interlink Co., Ltd.
+    "osaka", // otsuka Otsuka Holdings Co., Ltd.
+    "otsuka", // ovh OVH SAS
+    "ovh", // page Charleston Road Registry Inc.
+    "page", // panerai Richemont DNS Inc.
+    "panerai", // paris City of Paris
+    "paris", // partners Magic Glen, LLC
+    "partners", // parts Sea Goodbye, LLC
+    "parts", // party Blue Sky Registry Limited
+    "party", // pet Afilias plc
+    "pet", // pharmacy National Association of Boards of Pharmacy
+    "pharmacy", // philips Koninklijke Philips N.V.
+    "philips", // photo Uniregistry, Corp.
+    "photo", // photography Sugar Glen, LLC
+    "photography", // photos Sea Corner, LLC
+    "photos", // physio PhysBiz Pty Ltd
+    "physio", // piaget Richemont DNS Inc.
+    "piaget", // pics Uniregistry, Corp.
+    "pics", // pictet Pictet Europe S.A.
+    "pictet", // pictures Foggy Sky, LLC
+    "pictures", // ping Ping Registry Provider, Inc.
+    "ping", // pink Afilias Limited
+    "pink", // pizza Foggy Moon, LLC
+    "pizza", // place Snow Galley, LLC
+    "place", // play Charleston Road Registry Inc.
+    "play", // playstation Sony Computer Entertainment Inc.
+    "playstation", // plumbing Spring Tigers, LLC
+    "plumbing", // plus Sugar Mill, LLC
+    "plus", // pohl Deutsche Vermögensberatung Aktiengesellschaft DVAG
+    "pohl", // poker Afilias Domains No. 5 Limited
+    "poker", // porn ICM Registry PN LLC
+    "porn", // post Universal Postal Union
+    "post", // praxi Praxi S.p.A.
+    "praxi", // press DotPress Inc.
+    "press", // pro Registry Services Corporation dba RegistryPro
+    "pro", // prod Charleston Road Registry Inc.
+    "prod", // productions Magic Birch, LLC
+    "productions", // prof Charleston Road Registry Inc.
+    "prof", // properties Big Pass, LLC
+    "properties", // property Uniregistry, Corp.
+    "property", // protection XYZ.COM LLC
+    "protection", // pub United TLD Holdco Ltd.
+    "pub", // qpon dotCOOL, Inc.
+    "qpon", // quebec PointQuébec Inc
+    "quebec", // racing Premier Registry Limited
+    "racing", // realtor Real Estate Domains LLC
+    "realtor", // realty Fegistry, LLC
+    "realty", // recipes Grand Island, LLC
+    "recipes", // red Afilias Limited
+    "red", // redstone Redstone Haute Couture Co., Ltd.
+    "redstone", // rehab United TLD Holdco Ltd.
+    "rehab", // reise Foggy Way, LLC
+    "reise", // reisen New Cypress, LLC
+    "reisen", // reit National Association of Real Estate Investment Trusts, Inc.
+    "reit", // ren Beijing Qianxiang Wangjing Technology Development Co., Ltd.
+    "ren", // rent XYZ.COM LLC
+    "rent", // rentals Big Hollow,LLC
+    "rentals", // repair Lone Sunset, LLC
+    "repair", // report Binky Glen, LLC
+    "report", // republican United TLD Holdco Ltd.
+    "republican", // rest Punto 2012 Sociedad Anonima Promotora de Inversion de Capital Variable
+    "rest", // restaurant Snow Avenue, LLC
+    "restaurant", // review dot Review Limited
+    "review", // reviews United TLD Holdco, Ltd.
+    "reviews", // rich I-REGISTRY Ltd., Niederlassung Deutschland
+    "rich", // ricoh Ricoh Company, Ltd.
+    "ricoh", // rio Empresa Municipal de Informática SA - IPLANRIO
+    "rio", // rip United TLD Holdco Ltd.
+    "rip", // rocher Ferrero Trading Lux S.A.
+    "rocher", // rocks United TLD Holdco, LTD.
+    "rocks", // rodeo Top Level Domain Holdings Limited
+    "rodeo", // rsvp Charleston Road Registry Inc.
+    "rsvp", // ruhr regiodot GmbH &amp; Co. KG
+    "ruhr", // run Snow Park, LLC
+    "run", // rwe RWE AG
+    "rwe", // ryukyu BusinessRalliart inc.
+    "ryukyu", // saarland dotSaarland GmbH
+    "saarland", // sakura SAKURA Internet Inc.
+    "sakura", // sale United TLD Holdco, Ltd
+    "sale", // samsung SAMSUNG SDS CO., LTD
+    "samsung", // sandvik Sandvik AB
+    "sandvik", // sandvikcoromant Sandvik AB
+    "sandvikcoromant", // sanofi Sanofi
+    "sanofi", // sap SAP AG
+    "sap", // sapo PT Comunicacoes S.A.
+    "sapo", // sarl Delta Orchard, LLC
+    "sarl", // saxo Saxo Bank A/S
+    "saxo", // sbs SPECIAL BROADCASTING SERVICE CORPORATION
+    "sbs", // sca SVENSKA CELLULOSA AKTIEBOLAGET SCA (publ)
+    "sca", // scb The Siam Commercial Bank Public Company Limited (&quot;SCB&quot;)
+    "scb", // schmidt SALM S.A.S.
+    "schmidt", // scholarships Scholarships.com, LLC
+    "scholarships", // school Little Galley, LLC
+    "school", // schule Outer Moon, LLC
+    "schule", // schwarz Schwarz Domains und Services GmbH &amp; Co. KG
+    "schwarz", // science dot Science Limited
+    "science", // scor SCOR SE
+    "scor", // scot Dot Scot Registry Limited
+    "scot", // seat SEAT, S.A. (Sociedad Unipersonal)
+    "seat", // security XYZ.COM LLC
+    "security", // seek Seek Limited
+    "seek", // sener Sener Ingeniería y Sistemas, S.A.
+    "sener", // services Fox Castle, LLC
+    "services", // seven Seven West Media Ltd
+    "seven", // sew SEW-EURODRIVE GmbH &amp; Co KG
+    "sew", // sex ICM Registry SX LLC
+    "sex", // sexy Uniregistry, Corp.
+    "sexy", // shiksha Afilias Limited
+    "shiksha", // shoes Binky Galley, LLC
+    "shoes", // show Snow Beach, LLC
+    "show", // shriram Shriram Capital Ltd.
+    "shriram", // singles Fern Madison, LLC
+    "singles", // site DotSite Inc.
+    "site", // ski STARTING DOT LIMITED
+    "ski", // sky Sky International AG
+    "sky", // skype Microsoft Corporation
+    "skype", // sncf SNCF (Société Nationale des Chemins de fer Francais)
+    "sncf", // soccer Foggy Shadow, LLC
+    "soccer", // social United TLD Holdco Ltd.
+    "social", // software United TLD Holdco, Ltd
+    "software", // sohu Sohu.com Limited
+    "sohu", // solar Ruby Town, LLC
+    "solar", // solutions Silver Cover, LLC
+    "solutions", // sony Sony Corporation
+    "sony", // soy Charleston Road Registry Inc.
+    "soy", // space DotSpace Inc.
+    "space", // spiegel SPIEGEL-Verlag Rudolf Augstein GmbH &amp; Co. KG
+    "spiegel", // spreadbetting DOTSPREADBETTING REGISTRY LTD
+    "spreadbetting", // srl InterNetX Corp.
+    "srl", // stada STADA Arzneimittel AG
+    "stada", // starhub StarHub Limited
+    "starhub", // statoil Statoil ASA
+    "statoil", // stc Saudi Telecom Company
+    "stc", // stcgroup Saudi Telecom Company
+    "stcgroup", // stockholm Stockholms kommun
+    "stockholm", // studio United TLD Holdco Ltd.
+    "studio", // study OPEN UNIVERSITIES AUSTRALIA PTY LTD
+    "study", // style Binky Moon, LLC
+    "style", // sucks Vox Populi Registry Ltd.
+    "sucks", // supplies Atomic Fields, LLC
+    "supplies", // supply Half Falls, LLC
+    "supply", // support Grand Orchard, LLC
+    "support", // surf Top Level Domain Holdings Limited
+    "surf", // surgery Tin Avenue, LLC
+    "surgery", // suzuki SUZUKI MOTOR CORPORATION
+    "suzuki", // swatch The Swatch Group Ltd
+    "swatch", // swiss Swiss Confederation
+    "swiss", // sydney State of New South Wales, Department of Premier and Cabinet
+    "sydney", // systems Dash Cypress, LLC
+    "systems", // taipei Taipei City Government
+    "taipei", // tatamotors Tata Motors Ltd
+    "tatamotors", // tatar Limited Liability Company &quot;Coordination Center of Regional Domain of Tatarstan Republic&quot;
+    "tatar", // tattoo Uniregistry, Corp.
+    "tattoo", // tax Storm Orchard, LLC
+    "tax", // taxi Pine Falls, LLC
+    "taxi", // team Atomic Lake, LLC
+    "team", // tech Dot Tech LLC
+    "tech", // technology Auburn Falls, LLC
+    "technology", // tel Telnic Ltd.
+    "tel", // telefonica Telefónica S.A.
+    "telefonica", // temasek Temasek Holdings (Private) Limited
+    "temasek", // tennis Cotton Bloom, LLC
+    "tennis", // thd Homer TLC, Inc.
+    "thd", // theater Blue Tigers, LLC
+    "theater", // theatre XYZ.COM LLC
+    "theatre", // tickets Accent Media Limited
+    "tickets", // tienda Victor Manor, LLC
+    "tienda", // tips Corn Willow, LLC
+    "tips", // tires Dog Edge, LLC
+    "tires", // tirol punkt Tirol GmbH
+    "tirol", // today Pearl Woods, LLC
+    "today", // tokyo GMO Registry, Inc.
+    "tokyo", // tools Pioneer North, LLC
+    "tools", // top Jiangsu Bangning Science &amp; Technology Co.,Ltd.
+    "top", // toray Toray Industries, Inc.
+    "toray", // toshiba TOSHIBA Corporation
+    "toshiba", // tours Sugar Station, LLC
+    "tours", // town Koko Moon, LLC
+    "town", // toyota TOYOTA MOTOR CORPORATION
+    "toyota", // toys Pioneer Orchard, LLC
+    "toys", // trade Elite Registry Limited
+    "trade", // trading DOTTRADING REGISTRY LTD
+    "trading", // training Wild Willow, LLC
+    "training", // travel Tralliance Registry Management Company, LLC.
+    "travel", // trust Artemis Internet Inc
+    "trust", // tui TUI AG
+    "tui", // ubs UBS AG
+    "ubs", // university Little Station, LLC
+    "university", // uno Dot Latin LLC
+    "uno", // uol UBN INTERNET LTDA.
+    "uol", // vacations Atomic Tigers, LLC
+    "vacations", // vegas Dot Vegas, Inc.
+    "vegas", // ventures Binky Lake, LLC
+    "ventures", // versicherung dotversicherung-registry GmbH
+    "versicherung", // vet United TLD Holdco, Ltd
+    "vet", // viajes Black Madison, LLC
+    "viajes", // video United TLD Holdco, Ltd
+    "video", // villas New Sky, LLC
+    "villas", // vin Holly Shadow, LLC
+    "vin", // virgin Virgin Enterprises Limited
+    "virgin", // vision Koko Station, LLC
+    "vision", // vista Vistaprint Limited
+    "vista", // vistaprint Vistaprint Limited
+    "vistaprint", // viva Saudi Telecom Company
+    "viva", // vlaanderen DNS.be vzw
+    "vlaanderen", // vodka Top Level Domain Holdings Limited
+    "vodka", // vote Monolith Registry LLC
+    "vote", // voting Valuetainment Corp.
+    "voting", // voto Monolith Registry LLC
+    "voto", // voyage Ruby House, LLC
+    "voyage", // wales Nominet UK
+    "wales", // walter Sandvik AB
+    "walter", // wang Zodiac Registry Limited
+    "wang", // watch Sand Shadow, LLC
+    "watch", // webcam dot Webcam Limited
+    "webcam", // website DotWebsite Inc.
+    "website", // wed Atgron, Inc.
+    "wed", // wedding Top Level Domain Holdings Limited
+    "wedding", // weir Weir Group IP Limited
+    "weir", // whoswho Who&#39;s Who Registry
+    "whoswho", // wien punkt.wien GmbH
+    "wien", // wiki Top Level Design, LLC
+    "wiki", // williamhill William Hill Organization Limited
+    "williamhill", // win First Registry Limited
+    "win", // windows Microsoft Corporation
+    "windows", // wine June Station, LLC
+    "wine", // wme William Morris Endeavor Entertainment, LLC
+    "wme", // work Top Level Domain Holdings Limited
+    "work", // works Little Dynamite, LLC
+    "works", // world Bitter Fields, LLC
+    "world", // wtc World Trade Centers Association, Inc.
+    "wtc", // wtf Hidden Way, LLC
+    "wtf", // xbox Microsoft Corporation
+    "xbox", // xerox Xerox DNHC LLC
+    "xerox", // xin Elegant Leader Limited
+    "xin", // कॉम VeriSign Sarl
+    "xn--11b4c3d", // 佛山 Guangzhou YU Wei Information Technology Co., Ltd.
+    "xn--1qqw23a", // 慈善 Excellent First Limited
+    "xn--30rr7y", // 集团 Eagle Horizon Limited
+    "xn--3bst00m", // 在线 TLD REGISTRY LIMITED
+    "xn--3ds443g", // 点看 VeriSign Sarl
+    "xn--3pxu8k", // คอม VeriSign Sarl
+    "xn--42c2d9a", // 八卦 Zodiac Scorpio Limited
+    "xn--45q11c", // موقع Suhub Electronic Establishment
+    "xn--4gbrim", // 公益 China Organizational Name Administration Center
+    "xn--55qw42g", // 公司 Computer Network Information Center of Chinese Academy of Sciences （China Internet Network Information Center）
+    "xn--55qx5d", // 移动 Afilias Limited
+    "xn--6frz82g", // 我爱你 Tycoon Treasure Limited
+    "xn--6qq986b3xl", // москва Foundation for Assistance for Internet Technologies and Infrastructure Development (FAITID)
+    "xn--80adxhks", // онлайн CORE Association
+    "xn--80asehdb", // сайт CORE Association
+    "xn--80aswg", // קום VeriSign Sarl
+    "xn--9dbq2a", // 时尚 RISE VICTORY LIMITED
+    "xn--9et52u", // 淡马锡 Temasek Holdings (Private) Limited
+    "xn--b4w605ferd", // орг Public Interest Registry
+    "xn--c1avg", // नेट VeriSign Sarl
+    "xn--c2br7g", // 삼성 SAMSUNG SDS CO., LTD
+    "xn--cg4bki", // 商标 HU YI GLOBAL INFORMATION RESOURCES(HOLDING) COMPANY.HONGKONG LIMITED
+    "xn--czr694b", // 商店 Wild Island, LLC
+    "xn--czrs0t", // 商城 Zodiac Aquarius Limited
+    "xn--czru2d", // дети The Foundation for Network Initiatives “The Smart Internet”
+    "xn--d1acj3b", // 新闻 Xinhua News Agency Guangdong Branch 新华通讯社广东分社
+    "xn--efvy88h", // 工行 Industrial and Commercial Bank of China Limited
+    "xn--estv75g", // كوم VeriSign Sarl
+    "xn--fhbei", // 中文网 TLD REGISTRY LIMITED
+    "xn--fiq228c5hs", // 中信 CITIC Group Corporation
+    "xn--fiq64b", // 娱乐 Will Bloom, LLC
+    "xn--fjq720a", // 谷歌 Charleston Road Registry Inc.
+    "xn--flw351e", // 网店 Zodiac Libra Limited
+    "xn--hxt814e", // संगठन Public Interest Registry
+    "xn--i1b6b1a6a2e", // 餐厅 HU YI GLOBAL INFORMATION RESOURCES (HOLDING) COMPANY. HONGKONG LIMITED
+    "xn--imr513n", // 网络 Computer Network Information Center of Chinese Academy of Sciences （China Internet Network Information Center）
+    "xn--io0a7i", // ком VeriSign Sarl
+    "xn--j1aef", // 飞利浦 Koninklijke Philips N.V.
+    "xn--kcrx77d1x4a", // 手机 Beijing RITT-Net Technology Development Co., Ltd
+    "xn--kput3i", // ارامكو Aramco Services Company
+    "xn--mgba3a3ejt", // بازار CORE Association
+    "xn--mgbab2bd", // 닷컴 VeriSign Sarl
+    "xn--mk1bu44c", // 政府 Net-Chinese Co., Ltd.
+    "xn--mxtq1m", // شبكة International Domain Registry Pty. Ltd.
+    "xn--ngbc5azd", // 机构 Public Interest Registry
+    "xn--nqv7f", // 组织机构 Public Interest Registry
+    "xn--nqv7fs00ema", // 健康 Stable Tone Limited
+    "xn--nyqy26a", // рус Rusnames Limited
+    "xn--p1acf", // 大拿 VeriSign Sarl
+    "xn--pssy2u", // みんな Charleston Road Registry Inc.
+    "xn--q9jyb4c", // グーグル Charleston Road Registry Inc.
+    "xn--qcka1pmc", // 世界 Stable Tone Limited
+    "xn--rhqv96g", // 网址 KNET Co., Ltd
+    "xn--ses554g", // 닷넷 VeriSign Sarl
+    "xn--t60b56a", // コム VeriSign Sarl
+    "xn--tckwe", // 游戏 Spring Fields, LLC
+    "xn--unup4y", // VERMöGENSBERATER Deutsche Vermögensberatung Aktiengesellschaft DVAG
+    "xn--vermgensberater-ctb", // VERMöGENSBERATUNG Deutsche Vermögensberatung Aktiengesellschaft DVAG
+    "xn--vermgensberatung-pwb", // 企业 Dash McCook, LLC
+    "xn--vhquv", // 信息 Beijing Tele-info Network Technology Co., Ltd.
+    "xn--vuq861b", // 广东 Guangzhou YU Wei Information Technology Co., Ltd.
+    "xn--xhq521b", // 政务 China Organizational Name Administration Center
+    "xn--zfr164b", // xperia Sony Mobile Communications AB
+    "xperia", // xxx ICM Registry LLC
+    "xxx", // xyz XYZ.COM LLC
+    "xyz", // yachts DERYachts, LLC
+    "yachts", // yamaxun Amazon Registry Services, Inc.
+    "yamaxun", // yandex YANDEX, LLC
+    "yandex", // yodobashi YODOBASHI CAMERA CO.,LTD.
+    "yodobashi", // yoga Top Level Domain Holdings Limited
+    "yoga", // yokohama GMO Registry, Inc.
+    "yokohama", // youtube Charleston Road Registry Inc.
+    "youtube", // zara Industria de Diseño Textil, S.A. (INDITEX, S.A.)
+    "zara", // zip Charleston Road Registry Inc.
+    "zip", // zone Outer Falls, LLC
+    "zone", // zuerich Kanton Zürich (Canton of Zurich)
+    "zuerich" };
 
     // WARNING: this array MUST be sorted, otherwise it cannot be searched reliably using binary search
-    private static final String[] GENERIC_TLDS = new String[] {
-            // Taken from Version 2015082801, Last Updated Sat Aug 29 07:07:01 2015 UTC
-            "aaa", // aaa American Automobile Association, Inc.
-            "aarp", // aarp AARP
-            "abb", // abb ABB Ltd
-            "abbott", // abbott Abbott Laboratories, Inc.
-            "abogado", // abogado Top Level Domain Holdings Limited
-            "academy", // academy Half Oaks, LLC
-            "accenture", // accenture Accenture plc
-            "accountant", // accountant dot Accountant Limited
-            "accountants", // accountants Knob Town, LLC
-            "aco", // aco ACO Severin Ahlmann GmbH &amp; Co. KG
-            "active", // active The Active Network, Inc
-            "actor", // actor United TLD Holdco Ltd.
-            "ads", // ads Charleston Road Registry Inc.
-            "adult", // adult ICM Registry AD LLC
-            "aeg", // aeg Aktiebolaget Electrolux
-            "aero", // aero Societe Internationale de Telecommunications Aeronautique (SITA INC USA)
-            "afl", // afl Australian Football League
-            "agency", // agency Steel Falls, LLC
-            "aig", // aig American International Group, Inc.
-            "airforce", // airforce United TLD Holdco Ltd.
-            "airtel", // airtel Bharti Airtel Limited
-            "allfinanz", // allfinanz Allfinanz Deutsche Vermögensberatung Aktiengesellschaft
-            "alsace", // alsace REGION D ALSACE
-            "amica", // amica Amica Mutual Insurance Company
-            "amsterdam", // amsterdam Gemeente Amsterdam
-            "android", // android Charleston Road Registry Inc.
-            "apartments", // apartments June Maple, LLC
-            "app", // app Charleston Road Registry Inc.
-            "apple", // apple Apple Inc.
-            "aquarelle", // aquarelle Aquarelle.com
-            "aramco", // aramco Aramco Services Company
-            "archi", // archi STARTING DOT LIMITED
-            "army", // army United TLD Holdco Ltd.
-            "arte", // arte Association Relative à la Télévision Européenne G.E.I.E.
-            "asia", // asia DotAsia Organisation Ltd.
-            "associates", // associates Baxter Hill, LLC
-            "attorney", // attorney United TLD Holdco, Ltd
-            "auction", // auction United TLD HoldCo, Ltd.
-            "audio", // audio Uniregistry, Corp.
-            "auto", // auto Uniregistry, Corp.
-            "autos", // autos DERAutos, LLC
-            "axa", // axa AXA SA
-            "azure", // azure Microsoft Corporation
-            "band", // band United TLD Holdco, Ltd
-            "bank", // bank fTLD Registry Services, LLC
-            "bar", // bar Punto 2012 Sociedad Anonima Promotora de Inversion de Capital Variable
-            "barcelona", // barcelona Municipi de Barcelona
-            "barclaycard", // barclaycard Barclays Bank PLC
-            "barclays", // barclays Barclays Bank PLC
-            "bargains", // bargains Half Hallow, LLC
-            "bauhaus", // bauhaus Werkhaus GmbH
-            "bayern", // bayern Bayern Connect GmbH
-            "bbc", // bbc British Broadcasting Corporation
-            "bbva", // bbva BANCO BILBAO VIZCAYA ARGENTARIA, S.A.
-            "bcn", // bcn Municipi de Barcelona
-            "beats", // beats Beats Electronics, LLC
-            "beer", // beer Top Level Domain Holdings Limited
-            "bentley", // bentley Bentley Motors Limited
-            "berlin", // berlin dotBERLIN GmbH &amp; Co. KG
-            "best", // best BestTLD Pty Ltd
-            "bet", // bet Afilias plc
-            "bharti", // bharti Bharti Enterprises (Holding) Private Limited
-            "bible", // bible American Bible Society
-            "bid", // bid dot Bid Limited
-            "bike", // bike Grand Hollow, LLC
-            "bing", // bing Microsoft Corporation
-            "bingo", // bingo Sand Cedar, LLC
-            "bio", // bio STARTING DOT LIMITED
-            "biz", // biz Neustar, Inc.
-            "black", // black Afilias Limited
-            "blackfriday", // blackfriday Uniregistry, Corp.
-            "bloomberg", // bloomberg Bloomberg IP Holdings LLC
-            "blue", // blue Afilias Limited
-            "bms", // bms Bristol-Myers Squibb Company
-            "bmw", // bmw Bayerische Motoren Werke Aktiengesellschaft
-            "bnl", // bnl Banca Nazionale del Lavoro
-            "bnpparibas", // bnpparibas BNP Paribas
-            "boats", // boats DERBoats, LLC
-            "bom", // bom Núcleo de Informação e Coordenação do Ponto BR - NIC.br
-            "bond", // bond Bond University Limited
-            "boo", // boo Charleston Road Registry Inc.
-            "boots", // boots THE BOOTS COMPANY PLC
-            "boutique", // boutique Over Galley, LLC
-            "bradesco", // bradesco Banco Bradesco S.A.
-            "bridgestone", // bridgestone Bridgestone Corporation
-            "broker", // broker DOTBROKER REGISTRY LTD
-            "brother", // brother Brother Industries, Ltd.
-            "brussels", // brussels DNS.be vzw
-            "budapest", // budapest Top Level Domain Holdings Limited
-            "build", // build Plan Bee LLC
-            "builders", // builders Atomic Madison, LLC
-            "business", // business Spring Cross, LLC
-            "buzz", // buzz DOTSTRATEGY CO.
-            "bzh", // bzh Association www.bzh
-            "cab", // cab Half Sunset, LLC
-            "cafe", // cafe Pioneer Canyon, LLC
-            "cal", // cal Charleston Road Registry Inc.
-            "camera", // camera Atomic Maple, LLC
-            "camp", // camp Delta Dynamite, LLC
-            "cancerresearch", // cancerresearch Australian Cancer Research Foundation
-            "canon", // canon Canon Inc.
-            "capetown", // capetown ZA Central Registry NPC trading as ZA Central Registry
-            "capital", // capital Delta Mill, LLC
-            "car", // car Cars Registry Limited
-            "caravan", // caravan Caravan International, Inc.
-            "cards", // cards Foggy Hollow, LLC
-            "care", // care Goose Cross, LLC
-            "career", // career dotCareer LLC
-            "careers", // careers Wild Corner, LLC
-            "cars", // cars Uniregistry, Corp.
-            "cartier", // cartier Richemont DNS Inc.
-            "casa", // casa Top Level Domain Holdings Limited
-            "cash", // cash Delta Lake, LLC
-            "casino", // casino Binky Sky, LLC
-            "cat", // cat Fundacio puntCAT
-            "catering", // catering New Falls. LLC
-            "cba", // cba COMMONWEALTH BANK OF AUSTRALIA
-            "cbn", // cbn The Christian Broadcasting Network, Inc.
-            "ceb", // ceb The Corporate Executive Board Company
-            "center", // center Tin Mill, LLC
-            "ceo", // ceo CEOTLD Pty Ltd
-            "cern", // cern European Organization for Nuclear Research (&quot;CERN&quot;)
-            "cfa", // cfa CFA Institute
-            "cfd", // cfd DOTCFD REGISTRY LTD
-            "chanel", // chanel Chanel International B.V.
-            "channel", // channel Charleston Road Registry Inc.
-            "chat", // chat Sand Fields, LLC
-            "cheap", // cheap Sand Cover, LLC
-            "chloe", // chloe Richemont DNS Inc.
-            "christmas", // christmas Uniregistry, Corp.
-            "chrome", // chrome Charleston Road Registry Inc.
-            "church", // church Holly Fileds, LLC
-            "cipriani", // cipriani Hotel Cipriani Srl
-            "cisco", // cisco Cisco Technology, Inc.
-            "citic", // citic CITIC Group Corporation
-            "city", // city Snow Sky, LLC
-            "claims", // claims Black Corner, LLC
-            "cleaning", // cleaning Fox Shadow, LLC
-            "click", // click Uniregistry, Corp.
-            "clinic", // clinic Goose Park, LLC
-            "clothing", // clothing Steel Lake, LLC
-            "cloud", // cloud ARUBA S.p.A.
-            "club", // club .CLUB DOMAINS, LLC
-            "clubmed", // clubmed Club Méditerranée S.A.
-            "coach", // coach Koko Island, LLC
-            "codes", // codes Puff Willow, LLC
-            "coffee", // coffee Trixy Cover, LLC
-            "college", // college XYZ.COM LLC
-            "cologne", // cologne NetCologne Gesellschaft für Telekommunikation mbH
-            "com", // com VeriSign Global Registry Services
-            "commbank", // commbank COMMONWEALTH BANK OF AUSTRALIA
-            "community", // community Fox Orchard, LLC
-            "company", // company Silver Avenue, LLC
-            "computer", // computer Pine Mill, LLC
-            "condos", // condos Pine House, LLC
-            "construction", // construction Fox Dynamite, LLC
-            "consulting", // consulting United TLD Holdco, LTD.
-            "contractors", // contractors Magic Woods, LLC
-            "cooking", // cooking Top Level Domain Holdings Limited
-            "cool", // cool Koko Lake, LLC
-            "coop", // coop DotCooperation LLC
-            "corsica", // corsica Collectivité Territoriale de Corse
-            "country", // country Top Level Domain Holdings Limited
-            "coupons", // coupons Black Island, LLC
-            "courses", // courses OPEN UNIVERSITIES AUSTRALIA PTY LTD
-            "credit", // credit Snow Shadow, LLC
-            "creditcard", // creditcard Binky Frostbite, LLC
-            "cricket", // cricket dot Cricket Limited
-            "crown", // crown Crown Equipment Corporation
-            "crs", // crs Federated Co-operatives Limited
-            "cruises", // cruises Spring Way, LLC
-            "csc", // csc Alliance-One Services, Inc.
-            "cuisinella", // cuisinella SALM S.A.S.
-            "cymru", // cymru Nominet UK
-            "cyou", // cyou Beijing Gamease Age Digital Technology Co., Ltd.
-            "dabur", // dabur Dabur India Limited
-            "dad", // dad Charleston Road Registry Inc.
-            "dance", // dance United TLD Holdco Ltd.
-            "date", // date dot Date Limited
-            "dating", // dating Pine Fest, LLC
-            "datsun", // datsun NISSAN MOTOR CO., LTD.
-            "day", // day Charleston Road Registry Inc.
-            "dclk", // dclk Charleston Road Registry Inc.
-            "deals", // deals Sand Sunset, LLC
-            "degree", // degree United TLD Holdco, Ltd
-            "delivery", // delivery Steel Station, LLC
-            "dell", // dell Dell Inc.
-            "delta", // delta Delta Air Lines, Inc.
-            "democrat", // democrat United TLD Holdco Ltd.
-            "dental", // dental Tin Birch, LLC
-            "dentist", // dentist United TLD Holdco, Ltd
-            "desi", // desi Desi Networks LLC
-            "design", // design Top Level Design, LLC
-            "dev", // dev Charleston Road Registry Inc.
-            "diamonds", // diamonds John Edge, LLC
-            "diet", // diet Uniregistry, Corp.
-            "digital", // digital Dash Park, LLC
-            "direct", // direct Half Trail, LLC
-            "directory", // directory Extra Madison, LLC
-            "discount", // discount Holly Hill, LLC
-            "dnp", // dnp Dai Nippon Printing Co., Ltd.
-            "docs", // docs Charleston Road Registry Inc.
-            "dog", // dog Koko Mill, LLC
-            "doha", // doha Communications Regulatory Authority (CRA)
-            "domains", // domains Sugar Cross, LLC
-            "doosan", // doosan Doosan Corporation
-            "download", // download dot Support Limited
-            "drive", // drive Charleston Road Registry Inc.
-            "durban", // durban ZA Central Registry NPC trading as ZA Central Registry
-            "dvag", // dvag Deutsche Vermögensberatung Aktiengesellschaft DVAG
-            "earth", // earth Interlink Co., Ltd.
-            "eat", // eat Charleston Road Registry Inc.
-            "edu", // edu EDUCAUSE
-            "education", // education Brice Way, LLC
-            "email", // email Spring Madison, LLC
-            "emerck", // emerck Merck KGaA
-            "energy", // energy Binky Birch, LLC
-            "engineer", // engineer United TLD Holdco Ltd.
-            "engineering", // engineering Romeo Canyon
-            "enterprises", // enterprises Snow Oaks, LLC
-            "epson", // epson Seiko Epson Corporation
-            "equipment", // equipment Corn Station, LLC
-            "erni", // erni ERNI Group Holding AG
-            "esq", // esq Charleston Road Registry Inc.
-            "estate", // estate Trixy Park, LLC
-            "eurovision", // eurovision European Broadcasting Union (EBU)
-            "eus", // eus Puntueus Fundazioa
-            "events", // events Pioneer Maple, LLC
-            "everbank", // everbank EverBank
-            "exchange", // exchange Spring Falls, LLC
-            "expert", // expert Magic Pass, LLC
-            "exposed", // exposed Victor Beach, LLC
-            "express", // express Sea Sunset, LLC
-            "fage", // fage Fage International S.A.
-            "fail", // fail Atomic Pipe, LLC
-            "faith", // faith dot Faith Limited
-            "family", // family United TLD Holdco Ltd.
-            "fan", // fan Asiamix Digital Ltd
-            "fans", // fans Asiamix Digital Limited
-            "farm", // farm Just Maple, LLC
-            "fashion", // fashion Top Level Domain Holdings Limited
-            "feedback", // feedback Top Level Spectrum, Inc.
-            "ferrero", // ferrero Ferrero Trading Lux S.A.
-            "film", // film Motion Picture Domain Registry Pty Ltd
-            "final", // final Núcleo de Informação e Coordenação do Ponto BR - NIC.br
-            "finance", // finance Cotton Cypress, LLC
-            "financial", // financial Just Cover, LLC
-            "firmdale", // firmdale Firmdale Holdings Limited
-            "fish", // fish Fox Woods, LLC
-            "fishing", // fishing Top Level Domain Holdings Limited
-            "fit", // fit Minds + Machines Group Limited
-            "fitness", // fitness Brice Orchard, LLC
-            "flights", // flights Fox Station, LLC
-            "florist", // florist Half Cypress, LLC
-            "flowers", // flowers Uniregistry, Corp.
-            "flsmidth", // flsmidth FLSmidth A/S
-            "fly", // fly Charleston Road Registry Inc.
-            "foo", // foo Charleston Road Registry Inc.
-            "football", // football Foggy Farms, LLC
-            "forex", // forex DOTFOREX REGISTRY LTD
-            "forsale", // forsale United TLD Holdco, LLC
-            "forum", // forum Fegistry, LLC
-            "foundation", // foundation John Dale, LLC
-            "frl", // frl FRLregistry B.V.
-            "frogans", // frogans OP3FT
-            "fund", // fund John Castle, LLC
-            "furniture", // furniture Lone Fields, LLC
-            "futbol", // futbol United TLD Holdco, Ltd.
-            "fyi", // fyi Silver Tigers, LLC
-            "gal", // gal Asociación puntoGAL
-            "gallery", // gallery Sugar House, LLC
-            "game", // game Uniregistry, Corp.
-            "garden", // garden Top Level Domain Holdings Limited
-            "gbiz", // gbiz Charleston Road Registry Inc.
-            "gdn", // gdn Joint Stock Company "Navigation-information systems"
-            "gea", // gea GEA Group Aktiengesellschaft
-            "gent", // gent COMBELL GROUP NV/SA
-            "genting", // genting Resorts World Inc. Pte. Ltd.
-            "ggee", // ggee GMO Internet, Inc.
-            "gift", // gift Uniregistry, Corp.
-            "gifts", // gifts Goose Sky, LLC
-            "gives", // gives United TLD Holdco Ltd.
-            "giving", // giving Giving Limited
-            "glass", // glass Black Cover, LLC
-            "gle", // gle Charleston Road Registry Inc.
-            "global", // global Dot Global Domain Registry Limited
-            "globo", // globo Globo Comunicação e Participações S.A
-            "gmail", // gmail Charleston Road Registry Inc.
-            "gmo", // gmo GMO Internet, Inc.
-            "gmx", // gmx 1&amp;1 Mail &amp; Media GmbH
-            "gold", // gold June Edge, LLC
-            "goldpoint", // goldpoint YODOBASHI CAMERA CO.,LTD.
-            "golf", // golf Lone Falls, LLC
-            "goo", // goo NTT Resonant Inc.
-            "goog", // goog Charleston Road Registry Inc.
-            "google", // google Charleston Road Registry Inc.
-            "gop", // gop Republican State Leadership Committee, Inc.
-            "gov", // gov General Services Administration Attn: QTDC, 2E08 (.gov Domain Registration)
-            "graphics", // graphics Over Madison, LLC
-            "gratis", // gratis Pioneer Tigers, LLC
-            "green", // green Afilias Limited
-            "gripe", // gripe Corn Sunset, LLC
-            "group", // group Romeo Town, LLC
-            "gucci", // gucci Guccio Gucci S.p.a.
-            "guge", // guge Charleston Road Registry Inc.
-            "guide", // guide Snow Moon, LLC
-            "guitars", // guitars Uniregistry, Corp.
-            "guru", // guru Pioneer Cypress, LLC
-            "hamburg", // hamburg Hamburg Top-Level-Domain GmbH
-            "hangout", // hangout Charleston Road Registry Inc.
-            "haus", // haus United TLD Holdco, LTD.
-            "healthcare", // healthcare Silver Glen, LLC
-            "help", // help Uniregistry, Corp.
-            "here", // here Charleston Road Registry Inc.
-            "hermes", // hermes Hermes International
-            "hiphop", // hiphop Uniregistry, Corp.
-            "hitachi", // hitachi Hitachi, Ltd.
-            "hiv", // hiv dotHIV gemeinnuetziger e.V.
-            "hockey", // hockey Half Willow, LLC
-            "holdings", // holdings John Madison, LLC
-            "holiday", // holiday Goose Woods, LLC
-            "homedepot", // homedepot Homer TLC, Inc.
-            "homes", // homes DERHomes, LLC
-            "honda", // honda Honda Motor Co., Ltd.
-            "horse", // horse Top Level Domain Holdings Limited
-            "host", // host DotHost Inc.
-            "hosting", // hosting Uniregistry, Corp.
-            "hoteles", // hoteles Travel Reservations SRL
-            "hotmail", // hotmail Microsoft Corporation
-            "house", // house Sugar Park, LLC
-            "how", // how Charleston Road Registry Inc.
-            "hsbc", // hsbc HSBC Holdings PLC
-            "hyundai", // hyundai Hyundai Motor Company
-            "ibm", // ibm International Business Machines Corporation
-            "icbc", // icbc Industrial and Commercial Bank of China Limited
-            "ice", // ice IntercontinentalExchange, Inc.
-            "icu", // icu One.com A/S
-            "ifm", // ifm ifm electronic gmbh
-            "iinet", // iinet Connect West Pty. Ltd.
-            "immo", // immo Auburn Bloom, LLC
-            "immobilien", // immobilien United TLD Holdco Ltd.
-            "industries", // industries Outer House, LLC
-            "infiniti", // infiniti NISSAN MOTOR CO., LTD.
-            "info", // info Afilias Limited
-            "ing", // ing Charleston Road Registry Inc.
-            "ink", // ink Top Level Design, LLC
-            "institute", // institute Outer Maple, LLC
-            "insure", // insure Pioneer Willow, LLC
-            "int", // int Internet Assigned Numbers Authority
-            "international", // international Wild Way, LLC
-            "investments", // investments Holly Glen, LLC
-            "ipiranga", // ipiranga Ipiranga Produtos de Petroleo S.A.
-            "irish", // irish Dot-Irish LLC
-            "ist", // ist Istanbul Metropolitan Municipality
-            "istanbul", // istanbul Istanbul Metropolitan Municipality / Medya A.S.
-            "itau", // itau Itau Unibanco Holding S.A.
-            "iwc", // iwc Richemont DNS Inc.
-            "jaguar", // jaguar Jaguar Land Rover Ltd
-            "java", // java Oracle Corporation
-            "jcb", // jcb JCB Co., Ltd.
-            "jetzt", // jetzt New TLD Company AB
-            "jewelry", // jewelry Wild Bloom, LLC
-            "jlc", // jlc Richemont DNS Inc.
-            "jll", // jll Jones Lang LaSalle Incorporated
-            "jobs", // jobs Employ Media LLC
-            "joburg", // joburg ZA Central Registry NPC trading as ZA Central Registry
-            "jprs", // jprs Japan Registry Services Co., Ltd.
-            "juegos", // juegos Uniregistry, Corp.
-            "kaufen", // kaufen United TLD Holdco Ltd.
-            "kddi", // kddi KDDI CORPORATION
-            "kia", // kia KIA MOTORS CORPORATION
-            "kim", // kim Afilias Limited
-            "kinder", // kinder Ferrero Trading Lux S.A.
-            "kitchen", // kitchen Just Goodbye, LLC
-            "kiwi", // kiwi DOT KIWI LIMITED
-            "koeln", // koeln NetCologne Gesellschaft für Telekommunikation mbH
-            "komatsu", // komatsu Komatsu Ltd.
-            "krd", // krd KRG Department of Information Technology
-            "kred", // kred KredTLD Pty Ltd
-            "kyoto", // kyoto Academic Institution: Kyoto Jyoho Gakuen
-            "lacaixa", // lacaixa CAIXA D&#39;ESTALVIS I PENSIONS DE BARCELONA
-            "lancaster", // lancaster LANCASTER
-            "land", // land Pine Moon, LLC
-            "landrover", // landrover Jaguar Land Rover Ltd
-            "lasalle", // lasalle Jones Lang LaSalle Incorporated
-            "lat", // lat ECOM-LAC Federación de Latinoamérica y el Caribe para Internet y el Comercio Electrónico
-            "latrobe", // latrobe La Trobe University
-            "law", // law Minds + Machines Group Limited
-            "lawyer", // lawyer United TLD Holdco, Ltd
-            "lds", // lds IRI Domain Management, LLC
-            "lease", // lease Victor Trail, LLC
-            "leclerc", // leclerc A.C.D. LEC Association des Centres Distributeurs Edouard Leclerc
-            "legal", // legal Blue Falls, LLC
-            "lexus", // lexus TOYOTA MOTOR CORPORATION
-            "lgbt", // lgbt Afilias Limited
-            "liaison", // liaison Liaison Technologies, Incorporated
-            "lidl", // lidl Schwarz Domains und Services GmbH &amp; Co. KG
-            "life", // life Trixy Oaks, LLC
-            "lighting", // lighting John McCook, LLC
-            "limited", // limited Big Fest, LLC
-            "limo", // limo Hidden Frostbite, LLC
-            "linde", // linde Linde Aktiengesellschaft
-            "link", // link Uniregistry, Corp.
-            "live", // live United TLD Holdco Ltd.
-            "lixil", // lixil LIXIL Group Corporation
-            "loan", // loan dot Loan Limited
-            "loans", // loans June Woods, LLC
-            "lol", // lol Uniregistry, Corp.
-            "london", // london Dot London Domains Limited
-            "lotte", // lotte Lotte Holdings Co., Ltd.
-            "lotto", // lotto Afilias Limited
-            "love", // love Merchant Law Group LLP
-            "ltd", // ltd Over Corner, LLC
-            "ltda", // ltda InterNetX Corp.
-            "lupin", // lupin LUPIN LIMITED
-            "luxe", // luxe Top Level Domain Holdings Limited
-            "luxury", // luxury Luxury Partners LLC
-            "madrid", // madrid Comunidad de Madrid
-            "maif", // maif Mutuelle Assurance Instituteur France (MAIF)
-            "maison", // maison Victor Frostbite, LLC
-            "man", // man MAN SE
-            "management", // management John Goodbye, LLC
-            "mango", // mango PUNTO FA S.L.
-            "market", // market Unitied TLD Holdco, Ltd
-            "marketing", // marketing Fern Pass, LLC
-            "markets", // markets DOTMARKETS REGISTRY LTD
-            "marriott", // marriott Marriott Worldwide Corporation
-            "mba", // mba Lone Hollow, LLC
-            "media", // media Grand Glen, LLC
-            "meet", // meet Afilias Limited
-            "melbourne", // melbourne The Crown in right of the State of Victoria, represented by its Department of State Development, Business and Innovation
-            "meme", // meme Charleston Road Registry Inc.
-            "memorial", // memorial Dog Beach, LLC
-            "men", // men Exclusive Registry Limited
-            "menu", // menu Wedding TLD2, LLC
-            "meo", // meo PT Comunicacoes S.A.
-            "miami", // miami Top Level Domain Holdings Limited
-            "microsoft", // microsoft Microsoft Corporation
-            "mil", // mil DoD Network Information Center
-            "mini", // mini Bayerische Motoren Werke Aktiengesellschaft
-            "mma", // mma MMA IARD
-            "mobi", // mobi Afilias Technologies Limited dba dotMobi
-            "moda", // moda United TLD Holdco Ltd.
-            "moe", // moe Interlink Co., Ltd.
-            "moi", // moi Amazon Registry Services, Inc.
-            "mom", // mom Uniregistry, Corp.
-            "monash", // monash Monash University
-            "money", // money Outer McCook, LLC
-            "montblanc", // montblanc Richemont DNS Inc.
-            "mormon", // mormon IRI Domain Management, LLC (&quot;Applicant&quot;)
-            "mortgage", // mortgage United TLD Holdco, Ltd
-            "moscow", // moscow Foundation for Assistance for Internet Technologies and Infrastructure Development (FAITID)
-            "motorcycles", // motorcycles DERMotorcycles, LLC
-            "mov", // mov Charleston Road Registry Inc.
-            "movie", // movie New Frostbite, LLC
-            "movistar", // movistar Telefónica S.A.
-            "mtn", // mtn MTN Dubai Limited
-            "mtpc", // mtpc Mitsubishi Tanabe Pharma Corporation
-            "mtr", // mtr MTR Corporation Limited
-            "museum", // museum Museum Domain Management Association
-            "mutuelle", // mutuelle Fédération Nationale de la Mutualité Française
-            "nadex", // nadex Nadex Domains, Inc
-            "nagoya", // nagoya GMO Registry, Inc.
-            "name", // name VeriSign Information Services, Inc.
-            "navy", // navy United TLD Holdco Ltd.
-            "nec", // nec NEC Corporation
-            "net", // net VeriSign Global Registry Services
-            "netbank", // netbank COMMONWEALTH BANK OF AUSTRALIA
-            "network", // network Trixy Manor, LLC
-            "neustar", // neustar NeuStar, Inc.
-            "new", // new Charleston Road Registry Inc.
-            "news", // news United TLD Holdco Ltd.
-            "nexus", // nexus Charleston Road Registry Inc.
-            "ngo", // ngo Public Interest Registry
-            "nhk", // nhk Japan Broadcasting Corporation (NHK)
-            "nico", // nico DWANGO Co., Ltd.
-            "ninja", // ninja United TLD Holdco Ltd.
-            "nissan", // nissan NISSAN MOTOR CO., LTD.
-            "nokia", // nokia Nokia Corporation
-            "nra", // nra NRA Holdings Company, INC.
-            "nrw", // nrw Minds + Machines GmbH
-            "ntt", // ntt NIPPON TELEGRAPH AND TELEPHONE CORPORATION
-            "nyc", // nyc The City of New York by and through the New York City Department of Information Technology &amp; Telecommunications
-            "obi", // obi OBI Group Holding SE &amp; Co. KGaA
-            "office", // office Microsoft Corporation
-            "okinawa", // okinawa BusinessRalliart inc.
-            "omega", // omega The Swatch Group Ltd
-            "one", // one One.com A/S
-            "ong", // ong Public Interest Registry
-            "onl", // onl I-REGISTRY Ltd., Niederlassung Deutschland
-            "online", // online DotOnline Inc.
-            "ooo", // ooo INFIBEAM INCORPORATION LIMITED
-            "oracle", // oracle Oracle Corporation
-            "orange", // orange Orange Brand Services Limited
-            "org", // org Public Interest Registry (PIR)
-            "organic", // organic Afilias Limited
-            "osaka", // osaka Interlink Co., Ltd.
-            "otsuka", // otsuka Otsuka Holdings Co., Ltd.
-            "ovh", // ovh OVH SAS
-            "page", // page Charleston Road Registry Inc.
-            "panerai", // panerai Richemont DNS Inc.
-            "paris", // paris City of Paris
-            "partners", // partners Magic Glen, LLC
-            "parts", // parts Sea Goodbye, LLC
-            "party", // party Blue Sky Registry Limited
-            "pet", // pet Afilias plc
-            "pharmacy", // pharmacy National Association of Boards of Pharmacy
-            "philips", // philips Koninklijke Philips N.V.
-            "photo", // photo Uniregistry, Corp.
-            "photography", // photography Sugar Glen, LLC
-            "photos", // photos Sea Corner, LLC
-            "physio", // physio PhysBiz Pty Ltd
-            "piaget", // piaget Richemont DNS Inc.
-            "pics", // pics Uniregistry, Corp.
-            "pictet", // pictet Pictet Europe S.A.
-            "pictures", // pictures Foggy Sky, LLC
-            "ping", // ping Ping Registry Provider, Inc.
-            "pink", // pink Afilias Limited
-            "pizza", // pizza Foggy Moon, LLC
-            "place", // place Snow Galley, LLC
-            "play", // play Charleston Road Registry Inc.
-            "playstation", // playstation Sony Computer Entertainment Inc.
-            "plumbing", // plumbing Spring Tigers, LLC
-            "plus", // plus Sugar Mill, LLC
-            "pohl", // pohl Deutsche Vermögensberatung Aktiengesellschaft DVAG
-            "poker", // poker Afilias Domains No. 5 Limited
-            "porn", // porn ICM Registry PN LLC
-            "post", // post Universal Postal Union
-            "praxi", // praxi Praxi S.p.A.
-            "press", // press DotPress Inc.
-            "pro", // pro Registry Services Corporation dba RegistryPro
-            "prod", // prod Charleston Road Registry Inc.
-            "productions", // productions Magic Birch, LLC
-            "prof", // prof Charleston Road Registry Inc.
-            "properties", // properties Big Pass, LLC
-            "property", // property Uniregistry, Corp.
-            "protection", // protection XYZ.COM LLC
-            "pub", // pub United TLD Holdco Ltd.
-            "qpon", // qpon dotCOOL, Inc.
-            "quebec", // quebec PointQuébec Inc
-            "racing", // racing Premier Registry Limited
-            "realtor", // realtor Real Estate Domains LLC
-            "realty", // realty Fegistry, LLC
-            "recipes", // recipes Grand Island, LLC
-            "red", // red Afilias Limited
-            "redstone", // redstone Redstone Haute Couture Co., Ltd.
-            "rehab", // rehab United TLD Holdco Ltd.
-            "reise", // reise Foggy Way, LLC
-            "reisen", // reisen New Cypress, LLC
-            "reit", // reit National Association of Real Estate Investment Trusts, Inc.
-            "ren", // ren Beijing Qianxiang Wangjing Technology Development Co., Ltd.
-            "rent", // rent XYZ.COM LLC
-            "rentals", // rentals Big Hollow,LLC
-            "repair", // repair Lone Sunset, LLC
-            "report", // report Binky Glen, LLC
-            "republican", // republican United TLD Holdco Ltd.
-            "rest", // rest Punto 2012 Sociedad Anonima Promotora de Inversion de Capital Variable
-            "restaurant", // restaurant Snow Avenue, LLC
-            "review", // review dot Review Limited
-            "reviews", // reviews United TLD Holdco, Ltd.
-            "rich", // rich I-REGISTRY Ltd., Niederlassung Deutschland
-            "ricoh", // ricoh Ricoh Company, Ltd.
-            "rio", // rio Empresa Municipal de Informática SA - IPLANRIO
-            "rip", // rip United TLD Holdco Ltd.
-            "rocher", // rocher Ferrero Trading Lux S.A.
-            "rocks", // rocks United TLD Holdco, LTD.
-            "rodeo", // rodeo Top Level Domain Holdings Limited
-            "rsvp", // rsvp Charleston Road Registry Inc.
-            "ruhr", // ruhr regiodot GmbH &amp; Co. KG
-            "run", // run Snow Park, LLC
-            "rwe", // rwe RWE AG
-            "ryukyu", // ryukyu BusinessRalliart inc.
-            "saarland", // saarland dotSaarland GmbH
-            "sakura", // sakura SAKURA Internet Inc.
-            "sale", // sale United TLD Holdco, Ltd
-            "samsung", // samsung SAMSUNG SDS CO., LTD
-            "sandvik", // sandvik Sandvik AB
-            "sandvikcoromant", // sandvikcoromant Sandvik AB
-            "sanofi", // sanofi Sanofi
-            "sap", // sap SAP AG
-            "sapo", // sapo PT Comunicacoes S.A.
-            "sarl", // sarl Delta Orchard, LLC
-            "saxo", // saxo Saxo Bank A/S
-            "sbs", // sbs SPECIAL BROADCASTING SERVICE CORPORATION
-            "sca", // sca SVENSKA CELLULOSA AKTIEBOLAGET SCA (publ)
-            "scb", // scb The Siam Commercial Bank Public Company Limited (&quot;SCB&quot;)
-            "schmidt", // schmidt SALM S.A.S.
-            "scholarships", // scholarships Scholarships.com, LLC
-            "school", // school Little Galley, LLC
-            "schule", // schule Outer Moon, LLC
-            "schwarz", // schwarz Schwarz Domains und Services GmbH &amp; Co. KG
-            "science", // science dot Science Limited
-            "scor", // scor SCOR SE
-            "scot", // scot Dot Scot Registry Limited
-            "seat", // seat SEAT, S.A. (Sociedad Unipersonal)
-            "security", // security XYZ.COM LLC
-            "seek", // seek Seek Limited
-            "sener", // sener Sener Ingeniería y Sistemas, S.A.
-            "services", // services Fox Castle, LLC
-            "seven", // seven Seven West Media Ltd
-            "sew", // sew SEW-EURODRIVE GmbH &amp; Co KG
-            "sex", // sex ICM Registry SX LLC
-            "sexy", // sexy Uniregistry, Corp.
-            "shiksha", // shiksha Afilias Limited
-            "shoes", // shoes Binky Galley, LLC
-            "show", // show Snow Beach, LLC
-            "shriram", // shriram Shriram Capital Ltd.
-            "singles", // singles Fern Madison, LLC
-            "site", // site DotSite Inc.
-            "ski", // ski STARTING DOT LIMITED
-            "sky", // sky Sky International AG
-            "skype", // skype Microsoft Corporation
-            "sncf", // sncf SNCF (Société Nationale des Chemins de fer Francais)
-            "soccer", // soccer Foggy Shadow, LLC
-            "social", // social United TLD Holdco Ltd.
-            "software", // software United TLD Holdco, Ltd
-            "sohu", // sohu Sohu.com Limited
-            "solar", // solar Ruby Town, LLC
-            "solutions", // solutions Silver Cover, LLC
-            "sony", // sony Sony Corporation
-            "soy", // soy Charleston Road Registry Inc.
-            "space", // space DotSpace Inc.
-            "spiegel", // spiegel SPIEGEL-Verlag Rudolf Augstein GmbH &amp; Co. KG
-            "spreadbetting", // spreadbetting DOTSPREADBETTING REGISTRY LTD
-            "srl", // srl InterNetX Corp.
-            "stada", // stada STADA Arzneimittel AG
-            "starhub", // starhub StarHub Limited
-            "statoil", // statoil Statoil ASA
-            "stc", // stc Saudi Telecom Company
-            "stcgroup", // stcgroup Saudi Telecom Company
-            "stockholm", // stockholm Stockholms kommun
-            "studio", // studio United TLD Holdco Ltd.
-            "study", // study OPEN UNIVERSITIES AUSTRALIA PTY LTD
-            "style", // style Binky Moon, LLC
-            "sucks", // sucks Vox Populi Registry Ltd.
-            "supplies", // supplies Atomic Fields, LLC
-            "supply", // supply Half Falls, LLC
-            "support", // support Grand Orchard, LLC
-            "surf", // surf Top Level Domain Holdings Limited
-            "surgery", // surgery Tin Avenue, LLC
-            "suzuki", // suzuki SUZUKI MOTOR CORPORATION
-            "swatch", // swatch The Swatch Group Ltd
-            "swiss", // swiss Swiss Confederation
-            "sydney", // sydney State of New South Wales, Department of Premier and Cabinet
-            "systems", // systems Dash Cypress, LLC
-            "taipei", // taipei Taipei City Government
-            "tatamotors", // tatamotors Tata Motors Ltd
-            "tatar", // tatar Limited Liability Company &quot;Coordination Center of Regional Domain of Tatarstan Republic&quot;
-            "tattoo", // tattoo Uniregistry, Corp.
-            "tax", // tax Storm Orchard, LLC
-            "taxi", // taxi Pine Falls, LLC
-            "team", // team Atomic Lake, LLC
-            "tech", // tech Dot Tech LLC
-            "technology", // technology Auburn Falls, LLC
-            "tel", // tel Telnic Ltd.
-            "telefonica", // telefonica Telefónica S.A.
-            "temasek", // temasek Temasek Holdings (Private) Limited
-            "tennis", // tennis Cotton Bloom, LLC
-            "thd", // thd Homer TLC, Inc.
-            "theater", // theater Blue Tigers, LLC
-            "theatre", // theatre XYZ.COM LLC
-            "tickets", // tickets Accent Media Limited
-            "tienda", // tienda Victor Manor, LLC
-            "tips", // tips Corn Willow, LLC
-            "tires", // tires Dog Edge, LLC
-            "tirol", // tirol punkt Tirol GmbH
-            "today", // today Pearl Woods, LLC
-            "tokyo", // tokyo GMO Registry, Inc.
-            "tools", // tools Pioneer North, LLC
-            "top", // top Jiangsu Bangning Science &amp; Technology Co.,Ltd.
-            "toray", // toray Toray Industries, Inc.
-            "toshiba", // toshiba TOSHIBA Corporation
-            "tours", // tours Sugar Station, LLC
-            "town", // town Koko Moon, LLC
-            "toyota", // toyota TOYOTA MOTOR CORPORATION
-            "toys", // toys Pioneer Orchard, LLC
-            "trade", // trade Elite Registry Limited
-            "trading", // trading DOTTRADING REGISTRY LTD
-            "training", // training Wild Willow, LLC
-            "travel", // travel Tralliance Registry Management Company, LLC.
-            "trust", // trust Artemis Internet Inc
-            "tui", // tui TUI AG
-            "ubs", // ubs UBS AG
-            "university", // university Little Station, LLC
-            "uno", // uno Dot Latin LLC
-            "uol", // uol UBN INTERNET LTDA.
-            "vacations", // vacations Atomic Tigers, LLC
-            "vegas", // vegas Dot Vegas, Inc.
-            "ventures", // ventures Binky Lake, LLC
-            "versicherung", // versicherung dotversicherung-registry GmbH
-            "vet", // vet United TLD Holdco, Ltd
-            "viajes", // viajes Black Madison, LLC
-            "video", // video United TLD Holdco, Ltd
-            "villas", // villas New Sky, LLC
-            "vin", // vin Holly Shadow, LLC
-            "virgin", // virgin Virgin Enterprises Limited
-            "vision", // vision Koko Station, LLC
-            "vista", // vista Vistaprint Limited
-            "vistaprint", // vistaprint Vistaprint Limited
-            "viva", // viva Saudi Telecom Company
-            "vlaanderen", // vlaanderen DNS.be vzw
-            "vodka", // vodka Top Level Domain Holdings Limited
-            "vote", // vote Monolith Registry LLC
-            "voting", // voting Valuetainment Corp.
-            "voto", // voto Monolith Registry LLC
-            "voyage", // voyage Ruby House, LLC
-            "wales", // wales Nominet UK
-            "walter", // walter Sandvik AB
-            "wang", // wang Zodiac Registry Limited
-            "watch", // watch Sand Shadow, LLC
-            "webcam", // webcam dot Webcam Limited
-            "website", // website DotWebsite Inc.
-            "wed", // wed Atgron, Inc.
-            "wedding", // wedding Top Level Domain Holdings Limited
-            "weir", // weir Weir Group IP Limited
-            "whoswho", // whoswho Who&#39;s Who Registry
-            "wien", // wien punkt.wien GmbH
-            "wiki", // wiki Top Level Design, LLC
-            "williamhill", // williamhill William Hill Organization Limited
-            "win", // win First Registry Limited
-            "windows", // windows Microsoft Corporation
-            "wine", // wine June Station, LLC
-            "wme", // wme William Morris Endeavor Entertainment, LLC
-            "work", // work Top Level Domain Holdings Limited
-            "works", // works Little Dynamite, LLC
-            "world", // world Bitter Fields, LLC
-            "wtc", // wtc World Trade Centers Association, Inc.
-            "wtf", // wtf Hidden Way, LLC
-            "xbox", // xbox Microsoft Corporation
-            "xerox", // xerox Xerox DNHC LLC
-            "xin", // xin Elegant Leader Limited
-            "xn--11b4c3d", // कॉम VeriSign Sarl
-            "xn--1qqw23a", // 佛山 Guangzhou YU Wei Information Technology Co., Ltd.
-            "xn--30rr7y", // 慈善 Excellent First Limited
-            "xn--3bst00m", // 集团 Eagle Horizon Limited
-            "xn--3ds443g", // 在线 TLD REGISTRY LIMITED
-            "xn--3pxu8k", // 点看 VeriSign Sarl
-            "xn--42c2d9a", // คอม VeriSign Sarl
-            "xn--45q11c", // 八卦 Zodiac Scorpio Limited
-            "xn--4gbrim", // موقع Suhub Electronic Establishment
-            "xn--55qw42g", // 公益 China Organizational Name Administration Center
-            "xn--55qx5d", // 公司 Computer Network Information Center of Chinese Academy of Sciences （China Internet Network Information Center）
-            "xn--6frz82g", // 移动 Afilias Limited
-            "xn--6qq986b3xl", // 我爱你 Tycoon Treasure Limited
-            "xn--80adxhks", // москва Foundation for Assistance for Internet Technologies and Infrastructure Development (FAITID)
-            "xn--80asehdb", // онлайн CORE Association
-            "xn--80aswg", // сайт CORE Association
-            "xn--9dbq2a", // קום VeriSign Sarl
-            "xn--9et52u", // 时尚 RISE VICTORY LIMITED
-            "xn--b4w605ferd", // 淡马锡 Temasek Holdings (Private) Limited
-            "xn--c1avg", // орг Public Interest Registry
-            "xn--c2br7g", // नेट VeriSign Sarl
-            "xn--cg4bki", // 삼성 SAMSUNG SDS CO., LTD
-            "xn--czr694b", // 商标 HU YI GLOBAL INFORMATION RESOURCES(HOLDING) COMPANY.HONGKONG LIMITED
-            "xn--czrs0t", // 商店 Wild Island, LLC
-            "xn--czru2d", // 商城 Zodiac Aquarius Limited
-            "xn--d1acj3b", // дети The Foundation for Network Initiatives “The Smart Internet”
-            "xn--efvy88h", // 新闻 Xinhua News Agency Guangdong Branch 新华通讯社广东分社
-            "xn--estv75g", // 工行 Industrial and Commercial Bank of China Limited
-            "xn--fhbei", // كوم VeriSign Sarl
-            "xn--fiq228c5hs", // 中文网 TLD REGISTRY LIMITED
-            "xn--fiq64b", // 中信 CITIC Group Corporation
-            "xn--fjq720a", // 娱乐 Will Bloom, LLC
-            "xn--flw351e", // 谷歌 Charleston Road Registry Inc.
-            "xn--hxt814e", // 网店 Zodiac Libra Limited
-            "xn--i1b6b1a6a2e", // संगठन Public Interest Registry
-            "xn--imr513n", // 餐厅 HU YI GLOBAL INFORMATION RESOURCES (HOLDING) COMPANY. HONGKONG LIMITED
-            "xn--io0a7i", // 网络 Computer Network Information Center of Chinese Academy of Sciences （China Internet Network Information Center）
-            "xn--j1aef", // ком VeriSign Sarl
-            "xn--kcrx77d1x4a", // 飞利浦 Koninklijke Philips N.V.
-            "xn--kput3i", // 手机 Beijing RITT-Net Technology Development Co., Ltd
-            "xn--mgba3a3ejt", // ارامكو Aramco Services Company
-            "xn--mgbab2bd", // بازار CORE Association
-            "xn--mk1bu44c", // 닷컴 VeriSign Sarl
-            "xn--mxtq1m", // 政府 Net-Chinese Co., Ltd.
-            "xn--ngbc5azd", // شبكة International Domain Registry Pty. Ltd.
-            "xn--nqv7f", // 机构 Public Interest Registry
-            "xn--nqv7fs00ema", // 组织机构 Public Interest Registry
-            "xn--nyqy26a", // 健康 Stable Tone Limited
-            "xn--p1acf", // рус Rusnames Limited
-            "xn--pssy2u", // 大拿 VeriSign Sarl
-            "xn--q9jyb4c", // みんな Charleston Road Registry Inc.
-            "xn--qcka1pmc", // グーグル Charleston Road Registry Inc.
-            "xn--rhqv96g", // 世界 Stable Tone Limited
-            "xn--ses554g", // 网址 KNET Co., Ltd
-            "xn--t60b56a", // 닷넷 VeriSign Sarl
-            "xn--tckwe", // コム VeriSign Sarl
-            "xn--unup4y", // 游戏 Spring Fields, LLC
-            "xn--vermgensberater-ctb", // VERMöGENSBERATER Deutsche Vermögensberatung Aktiengesellschaft DVAG
-            "xn--vermgensberatung-pwb", // VERMöGENSBERATUNG Deutsche Vermögensberatung Aktiengesellschaft DVAG
-            "xn--vhquv", // 企业 Dash McCook, LLC
-            "xn--vuq861b", // 信息 Beijing Tele-info Network Technology Co., Ltd.
-            "xn--xhq521b", // 广东 Guangzhou YU Wei Information Technology Co., Ltd.
-            "xn--zfr164b", // 政务 China Organizational Name Administration Center
-            "xperia", // xperia Sony Mobile Communications AB
-            "xxx", // xxx ICM Registry LLC
-            "xyz", // xyz XYZ.COM LLC
-            "yachts", // yachts DERYachts, LLC
-            "yamaxun", // yamaxun Amazon Registry Services, Inc.
-            "yandex", // yandex YANDEX, LLC
-            "yodobashi", // yodobashi YODOBASHI CAMERA CO.,LTD.
-            "yoga", // yoga Top Level Domain Holdings Limited
-            "yokohama", // yokohama GMO Registry, Inc.
-            "youtube", // youtube Charleston Road Registry Inc.
-            "zara", // zara Industria de Diseño Textil, S.A. (INDITEX, S.A.)
-            "zip", // zip Charleston Road Registry Inc.
-            "zone", // zone Outer Falls, LLC
-            "zuerich", // zuerich Kanton Zürich (Canton of Zurich)
-    };
-
-    // WARNING: this array MUST be sorted, otherwise it cannot be searched reliably using binary search
-    private static final String[] COUNTRY_CODE_TLDS = new String[] {
-            "ac",                 // Ascension Island
-            "ad",                 // Andorra
-            "ae",                 // United Arab Emirates
-            "af",                 // Afghanistan
-            "ag",                 // Antigua and Barbuda
-            "ai",                 // Anguilla
-            "al",                 // Albania
-            "am",                 // Armenia
-//        "an",                 // Netherlands Antilles (retired)
-            "ao",                 // Angola
-            "aq",                 // Antarctica
-            "ar",                 // Argentina
-            "as",                 // American Samoa
-            "at",                 // Austria
-            "au",                 // Australia (includes Ashmore and Cartier Islands and Coral Sea Islands)
-            "aw",                 // Aruba
-            "ax",                 // Åland
-            "az",                 // Azerbaijan
-            "ba",                 // Bosnia and Herzegovina
-            "bb",                 // Barbados
-            "bd",                 // Bangladesh
-            "be",                 // Belgium
-            "bf",                 // Burkina Faso
-            "bg",                 // Bulgaria
-            "bh",                 // Bahrain
-            "bi",                 // Burundi
-            "bj",                 // Benin
-            "bm",                 // Bermuda
-            "bn",                 // Brunei Darussalam
-            "bo",                 // Bolivia
-            "br",                 // Brazil
-            "bs",                 // Bahamas
-            "bt",                 // Bhutan
-            "bv",                 // Bouvet Island
-            "bw",                 // Botswana
-            "by",                 // Belarus
-            "bz",                 // Belize
-            "ca",                 // Canada
-            "cc",                 // Cocos (Keeling) Islands
-            "cd",                 // Democratic Republic of the Congo (formerly Zaire)
-            "cf",                 // Central African Republic
-            "cg",                 // Republic of the Congo
-            "ch",                 // Switzerland
-            "ci",                 // Côte d'Ivoire
-            "ck",                 // Cook Islands
-            "cl",                 // Chile
-            "cm",                 // Cameroon
-            "cn",                 // China, mainland
-            "co",                 // Colombia
-            "cr",                 // Costa Rica
-            "cu",                 // Cuba
-            "cv",                 // Cape Verde
-            "cw",                 // Curaçao
-            "cx",                 // Christmas Island
-            "cy",                 // Cyprus
-            "cz",                 // Czech Republic
-            "de",                 // Germany
-            "dj",                 // Djibouti
-            "dk",                 // Denmark
-            "dm",                 // Dominica
-            "do",                 // Dominican Republic
-            "dz",                 // Algeria
-            "ec",                 // Ecuador
-            "ee",                 // Estonia
-            "eg",                 // Egypt
-            "er",                 // Eritrea
-            "es",                 // Spain
-            "et",                 // Ethiopia
-            "eu",                 // European Union
-            "fi",                 // Finland
-            "fj",                 // Fiji
-            "fk",                 // Falkland Islands
-            "fm",                 // Federated States of Micronesia
-            "fo",                 // Faroe Islands
-            "fr",                 // France
-            "ga",                 // Gabon
-            "gb",                 // Great Britain (United Kingdom)
-            "gd",                 // Grenada
-            "ge",                 // Georgia
-            "gf",                 // French Guiana
-            "gg",                 // Guernsey
-            "gh",                 // Ghana
-            "gi",                 // Gibraltar
-            "gl",                 // Greenland
-            "gm",                 // The Gambia
-            "gn",                 // Guinea
-            "gp",                 // Guadeloupe
-            "gq",                 // Equatorial Guinea
-            "gr",                 // Greece
-            "gs",                 // South Georgia and the South Sandwich Islands
-            "gt",                 // Guatemala
-            "gu",                 // Guam
-            "gw",                 // Guinea-Bissau
-            "gy",                 // Guyana
-            "hk",                 // Hong Kong
-            "hm",                 // Heard Island and McDonald Islands
-            "hn",                 // Honduras
-            "hr",                 // Croatia (Hrvatska)
-            "ht",                 // Haiti
-            "hu",                 // Hungary
-            "id",                 // Indonesia
-            "ie",                 // Ireland (Éire)
-            "il",                 // Israel
-            "im",                 // Isle of Man
-            "in",                 // India
-            "io",                 // British Indian Ocean Territory
-            "iq",                 // Iraq
-            "ir",                 // Iran
-            "is",                 // Iceland
-            "it",                 // Italy
-            "je",                 // Jersey
-            "jm",                 // Jamaica
-            "jo",                 // Jordan
-            "jp",                 // Japan
-            "ke",                 // Kenya
-            "kg",                 // Kyrgyzstan
-            "kh",                 // Cambodia (Khmer)
-            "ki",                 // Kiribati
-            "km",                 // Comoros
-            "kn",                 // Saint Kitts and Nevis
-            "kp",                 // North Korea
-            "kr",                 // South Korea
-            "kw",                 // Kuwait
-            "ky",                 // Cayman Islands
-            "kz",                 // Kazakhstan
-            "la",                 // Laos (currently being marketed as the official domain for Los Angeles)
-            "lb",                 // Lebanon
-            "lc",                 // Saint Lucia
-            "li",                 // Liechtenstein
-            "lk",                 // Sri Lanka
-            "lr",                 // Liberia
-            "ls",                 // Lesotho
-            "lt",                 // Lithuania
-            "lu",                 // Luxembourg
-            "lv",                 // Latvia
-            "ly",                 // Libya
-            "ma",                 // Morocco
-            "mc",                 // Monaco
-            "md",                 // Moldova
-            "me",                 // Montenegro
-            "mg",                 // Madagascar
-            "mh",                 // Marshall Islands
-            "mk",                 // Republic of Macedonia
-            "ml",                 // Mali
-            "mm",                 // Myanmar
-            "mn",                 // Mongolia
-            "mo",                 // Macau
-            "mp",                 // Northern Mariana Islands
-            "mq",                 // Martinique
-            "mr",                 // Mauritania
-            "ms",                 // Montserrat
-            "mt",                 // Malta
-            "mu",                 // Mauritius
-            "mv",                 // Maldives
-            "mw",                 // Malawi
-            "mx",                 // Mexico
-            "my",                 // Malaysia
-            "mz",                 // Mozambique
-            "na",                 // Namibia
-            "nc",                 // New Caledonia
-            "ne",                 // Niger
-            "nf",                 // Norfolk Island
-            "ng",                 // Nigeria
-            "ni",                 // Nicaragua
-            "nl",                 // Netherlands
-            "no",                 // Norway
-            "np",                 // Nepal
-            "nr",                 // Nauru
-            "nu",                 // Niue
-            "nz",                 // New Zealand
-            "om",                 // Oman
-            "pa",                 // Panama
-            "pe",                 // Peru
-            "pf",                 // French Polynesia With Clipperton Island
-            "pg",                 // Papua New Guinea
-            "ph",                 // Philippines
-            "pk",                 // Pakistan
-            "pl",                 // Poland
-            "pm",                 // Saint-Pierre and Miquelon
-            "pn",                 // Pitcairn Islands
-            "pr",                 // Puerto Rico
-            "ps",                 // Palestinian territories (PA-controlled West Bank and Gaza Strip)
-            "pt",                 // Portugal
-            "pw",                 // Palau
-            "py",                 // Paraguay
-            "qa",                 // Qatar
-            "re",                 // Réunion
-            "ro",                 // Romania
-            "rs",                 // Serbia
-            "ru",                 // Russia
-            "rw",                 // Rwanda
-            "sa",                 // Saudi Arabia
-            "sb",                 // Solomon Islands
-            "sc",                 // Seychelles
-            "sd",                 // Sudan
-            "se",                 // Sweden
-            "sg",                 // Singapore
-            "sh",                 // Saint Helena
-            "si",                 // Slovenia
-            "sj",                 // Svalbard and Jan Mayen Islands Not in use (Norwegian dependencies; see .no)
-            "sk",                 // Slovakia
-            "sl",                 // Sierra Leone
-            "sm",                 // San Marino
-            "sn",                 // Senegal
-            "so",                 // Somalia
-            "sr",                 // Suriname
-            "st",                 // São Tomé and Príncipe
-            "su",                 // Soviet Union (deprecated)
-            "sv",                 // El Salvador
-            "sx",                 // Sint Maarten
-            "sy",                 // Syria
-            "sz",                 // Swaziland
-            "tc",                 // Turks and Caicos Islands
-            "td",                 // Chad
-            "tf",                 // French Southern and Antarctic Lands
-            "tg",                 // Togo
-            "th",                 // Thailand
-            "tj",                 // Tajikistan
-            "tk",                 // Tokelau
-            "tl",                 // East Timor (deprecated old code)
-            "tm",                 // Turkmenistan
-            "tn",                 // Tunisia
-            "to",                 // Tonga
-//        "tp",                 // East Timor (Retired)
-            "tr",                 // Turkey
-            "tt",                 // Trinidad and Tobago
-            "tv",                 // Tuvalu
-            "tw",                 // Taiwan, Republic of China
-            "tz",                 // Tanzania
-            "ua",                 // Ukraine
-            "ug",                 // Uganda
-            "uk",                 // United Kingdom
-            "us",                 // United States of America
-            "uy",                 // Uruguay
-            "uz",                 // Uzbekistan
-            "va",                 // Vatican City State
-            "vc",                 // Saint Vincent and the Grenadines
-            "ve",                 // Venezuela
-            "vg",                 // British Virgin Islands
-            "vi",                 // U.S. Virgin Islands
-            "vn",                 // Vietnam
-            "vu",                 // Vanuatu
-            "wf",                 // Wallis and Futuna
-            "ws",                 // Samoa (formerly Western Samoa)
-            "xn--3e0b707e", // 한국 KISA (Korea Internet &amp; Security Agency)
-            "xn--45brj9c", // ভারত National Internet Exchange of India
-            "xn--80ao21a", // қаз Association of IT Companies of Kazakhstan
-            "xn--90a3ac", // срб Serbian National Internet Domain Registry (RNIDS)
-            "xn--90ais", // ??? Reliable Software Inc.
-            "xn--clchc0ea0b2g2a9gcd", // சிங்கப்பூர் Singapore Network Information Centre (SGNIC) Pte Ltd
-            "xn--d1alf", // мкд Macedonian Academic Research Network Skopje
-            "xn--fiqs8s", // 中国 China Internet Network Information Center
-            "xn--fiqz9s", // 中國 China Internet Network Information Center
-            "xn--fpcrj9c3d", // భారత్ National Internet Exchange of India
-            "xn--fzc2c9e2c", // ලංකා LK Domain Registry
-            "xn--gecrj9c", // ભારત National Internet Exchange of India
-            "xn--h2brj9c", // भारत National Internet Exchange of India
-            "xn--j1amh", // укр Ukrainian Network Information Centre (UANIC), Inc.
-            "xn--j6w193g", // 香港 Hong Kong Internet Registration Corporation Ltd.
-            "xn--kprw13d", // 台湾 Taiwan Network Information Center (TWNIC)
-            "xn--kpry57d", // 台灣 Taiwan Network Information Center (TWNIC)
-            "xn--l1acc", // мон Datacom Co.,Ltd
-            "xn--lgbbat1ad8j", // الجزائر CERIST
-            "xn--mgb9awbf", // عمان Telecommunications Regulatory Authority (TRA)
-            "xn--mgba3a4f16a", // ایران Institute for Research in Fundamental Sciences (IPM)
-            "xn--mgbaam7a8h", // امارات Telecommunications Regulatory Authority (TRA)
-            "xn--mgbayh7gpa", // الاردن National Information Technology Center (NITC)
-            "xn--mgbbh1a71e", // بھارت National Internet Exchange of India
-            "xn--mgbc0a9azcg", // المغرب Agence Nationale de Réglementation des Télécommunications (ANRT)
-            "xn--mgberp4a5d4ar", // السعودية Communications and Information Technology Commission
-            "xn--mgbpl2fh", // ????? Sudan Internet Society
-            "xn--mgbtx2b", // عراق Communications and Media Commission (CMC)
-            "xn--mgbx4cd0ab", // مليسيا MYNIC Berhad
-            "xn--node", // გე Information Technologies Development Center (ITDC)
-            "xn--o3cw4h", // ไทย Thai Network Information Center Foundation
-            "xn--ogbpf8fl", // سورية National Agency for Network Services (NANS)
-            "xn--p1ai", // рф Coordination Center for TLD RU
-            "xn--pgbs0dh", // تونس Agence Tunisienne d&#39;Internet
-            "xn--qxam", // ελ ICS-FORTH GR
-            "xn--s9brj9c", // ਭਾਰਤ National Internet Exchange of India
-            "xn--wgbh1c", // مصر National Telecommunication Regulatory Authority - NTRA
-            "xn--wgbl6a", // قطر Communications Regulatory Authority
-            "xn--xkc2al3hye2a", // இலங்கை LK Domain Registry
-            "xn--xkc2dl3a5ee0h", // இந்தியா National Internet Exchange of India
-            "xn--y9a3aq", // ??? Internet Society
-            "xn--yfro4i67o", // 新加坡 Singapore Network Information Centre (SGNIC) Pte Ltd
-            "xn--ygbi2ammx", // فلسطين Ministry of Telecom &amp; Information Technology (MTIT)
-            "ye",                 // Yemen
-            "yt",                 // Mayotte
-            "za",                 // South Africa
-            "zm",                 // Zambia
-            "zw",                 // Zimbabwe
-    };
+    private static final String[] COUNTRY_CODE_TLDS = new String[] { // Ascension Island
+    "ac", // Andorra
+    "ad", // United Arab Emirates
+    "ae", // Afghanistan
+    "af", // Antigua and Barbuda
+    "ag", // Anguilla
+    "ai", // Albania
+    "al", // Armenia
+    "am", //        "an",                 // Netherlands Antilles (retired)
+    // Angola
+    "ao", // Antarctica
+    "aq", // Argentina
+    "ar", // American Samoa
+    "as", // Austria
+    "at", // Australia (includes Ashmore and Cartier Islands and Coral Sea Islands)
+    "au", // Aruba
+    "aw", // Åland
+    "ax", // Azerbaijan
+    "az", // Bosnia and Herzegovina
+    "ba", // Barbados
+    "bb", // Bangladesh
+    "bd", // Belgium
+    "be", // Burkina Faso
+    "bf", // Bulgaria
+    "bg", // Bahrain
+    "bh", // Burundi
+    "bi", // Benin
+    "bj", // Bermuda
+    "bm", // Brunei Darussalam
+    "bn", // Bolivia
+    "bo", // Brazil
+    "br", // Bahamas
+    "bs", // Bhutan
+    "bt", // Bouvet Island
+    "bv", // Botswana
+    "bw", // Belarus
+    "by", // Belize
+    "bz", // Canada
+    "ca", // Cocos (Keeling) Islands
+    "cc", // Democratic Republic of the Congo (formerly Zaire)
+    "cd", // Central African Republic
+    "cf", // Republic of the Congo
+    "cg", // Switzerland
+    "ch", // Côte d'Ivoire
+    "ci", // Cook Islands
+    "ck", // Chile
+    "cl", // Cameroon
+    "cm", // China, mainland
+    "cn", // Colombia
+    "co", // Costa Rica
+    "cr", // Cuba
+    "cu", // Cape Verde
+    "cv", // Curaçao
+    "cw", // Christmas Island
+    "cx", // Cyprus
+    "cy", // Czech Republic
+    "cz", // Germany
+    "de", // Djibouti
+    "dj", // Denmark
+    "dk", // Dominica
+    "dm", // Dominican Republic
+    "do", // Algeria
+    "dz", // Ecuador
+    "ec", // Estonia
+    "ee", // Egypt
+    "eg", // Eritrea
+    "er", // Spain
+    "es", // Ethiopia
+    "et", // European Union
+    "eu", // Finland
+    "fi", // Fiji
+    "fj", // Falkland Islands
+    "fk", // Federated States of Micronesia
+    "fm", // Faroe Islands
+    "fo", // France
+    "fr", // Gabon
+    "ga", // Great Britain (United Kingdom)
+    "gb", // Grenada
+    "gd", // Georgia
+    "ge", // French Guiana
+    "gf", // Guernsey
+    "gg", // Ghana
+    "gh", // Gibraltar
+    "gi", // Greenland
+    "gl", // The Gambia
+    "gm", // Guinea
+    "gn", // Guadeloupe
+    "gp", // Equatorial Guinea
+    "gq", // Greece
+    "gr", // South Georgia and the South Sandwich Islands
+    "gs", // Guatemala
+    "gt", // Guam
+    "gu", // Guinea-Bissau
+    "gw", // Guyana
+    "gy", // Hong Kong
+    "hk", // Heard Island and McDonald Islands
+    "hm", // Honduras
+    "hn", // Croatia (Hrvatska)
+    "hr", // Haiti
+    "ht", // Hungary
+    "hu", // Indonesia
+    "id", // Ireland (Éire)
+    "ie", // Israel
+    "il", // Isle of Man
+    "im", // India
+    "in", // British Indian Ocean Territory
+    "io", // Iraq
+    "iq", // Iran
+    "ir", // Iceland
+    "is", // Italy
+    "it", // Jersey
+    "je", // Jamaica
+    "jm", // Jordan
+    "jo", // Japan
+    "jp", // Kenya
+    "ke", // Kyrgyzstan
+    "kg", // Cambodia (Khmer)
+    "kh", // Kiribati
+    "ki", // Comoros
+    "km", // Saint Kitts and Nevis
+    "kn", // North Korea
+    "kp", // South Korea
+    "kr", // Kuwait
+    "kw", // Cayman Islands
+    "ky", // Kazakhstan
+    "kz", // Laos (currently being marketed as the official domain for Los Angeles)
+    "la", // Lebanon
+    "lb", // Saint Lucia
+    "lc", // Liechtenstein
+    "li", // Sri Lanka
+    "lk", // Liberia
+    "lr", // Lesotho
+    "ls", // Lithuania
+    "lt", // Luxembourg
+    "lu", // Latvia
+    "lv", // Libya
+    "ly", // Morocco
+    "ma", // Monaco
+    "mc", // Moldova
+    "md", // Montenegro
+    "me", // Madagascar
+    "mg", // Marshall Islands
+    "mh", // Republic of Macedonia
+    "mk", // Mali
+    "ml", // Myanmar
+    "mm", // Mongolia
+    "mn", // Macau
+    "mo", // Northern Mariana Islands
+    "mp", // Martinique
+    "mq", // Mauritania
+    "mr", // Montserrat
+    "ms", // Malta
+    "mt", // Mauritius
+    "mu", // Maldives
+    "mv", // Malawi
+    "mw", // Mexico
+    "mx", // Malaysia
+    "my", // Mozambique
+    "mz", // Namibia
+    "na", // New Caledonia
+    "nc", // Niger
+    "ne", // Norfolk Island
+    "nf", // Nigeria
+    "ng", // Nicaragua
+    "ni", // Netherlands
+    "nl", // Norway
+    "no", // Nepal
+    "np", // Nauru
+    "nr", // Niue
+    "nu", // New Zealand
+    "nz", // Oman
+    "om", // Panama
+    "pa", // Peru
+    "pe", // French Polynesia With Clipperton Island
+    "pf", // Papua New Guinea
+    "pg", // Philippines
+    "ph", // Pakistan
+    "pk", // Poland
+    "pl", // Saint-Pierre and Miquelon
+    "pm", // Pitcairn Islands
+    "pn", // Puerto Rico
+    "pr", // Palestinian territories (PA-controlled West Bank and Gaza Strip)
+    "ps", // Portugal
+    "pt", // Palau
+    "pw", // Paraguay
+    "py", // Qatar
+    "qa", // Réunion
+    "re", // Romania
+    "ro", // Serbia
+    "rs", // Russia
+    "ru", // Rwanda
+    "rw", // Saudi Arabia
+    "sa", // Solomon Islands
+    "sb", // Seychelles
+    "sc", // Sudan
+    "sd", // Sweden
+    "se", // Singapore
+    "sg", // Saint Helena
+    "sh", // Slovenia
+    "si", // Svalbard and Jan Mayen Islands Not in use (Norwegian dependencies; see .no)
+    "sj", // Slovakia
+    "sk", // Sierra Leone
+    "sl", // San Marino
+    "sm", // Senegal
+    "sn", // Somalia
+    "so", // Suriname
+    "sr", // São Tomé and Príncipe
+    "st", // Soviet Union (deprecated)
+    "su", // El Salvador
+    "sv", // Sint Maarten
+    "sx", // Syria
+    "sy", // Swaziland
+    "sz", // Turks and Caicos Islands
+    "tc", // Chad
+    "td", // French Southern and Antarctic Lands
+    "tf", // Togo
+    "tg", // Thailand
+    "th", // Tajikistan
+    "tj", // Tokelau
+    "tk", // East Timor (deprecated old code)
+    "tl", // Turkmenistan
+    "tm", // Tunisia
+    "tn", // Tonga
+    "to", //        "tp",                 // East Timor (Retired)
+    // Turkey
+    "tr", // Trinidad and Tobago
+    "tt", // Tuvalu
+    "tv", // Taiwan, Republic of China
+    "tw", // Tanzania
+    "tz", // Ukraine
+    "ua", // Uganda
+    "ug", // United Kingdom
+    "uk", // United States of America
+    "us", // Uruguay
+    "uy", // Uzbekistan
+    "uz", // Vatican City State
+    "va", // Saint Vincent and the Grenadines
+    "vc", // Venezuela
+    "ve", // British Virgin Islands
+    "vg", // U.S. Virgin Islands
+    "vi", // Vietnam
+    "vn", // Vanuatu
+    "vu", // Wallis and Futuna
+    "wf", // Samoa (formerly Western Samoa)
+    "ws", // 한국 KISA (Korea Internet &amp; Security Agency)
+    "xn--3e0b707e", // ভারত National Internet Exchange of India
+    "xn--45brj9c", // қаз Association of IT Companies of Kazakhstan
+    "xn--80ao21a", // срб Serbian National Internet Domain Registry (RNIDS)
+    "xn--90a3ac", // ??? Reliable Software Inc.
+    "xn--90ais", // சிங்கப்பூர் Singapore Network Information Centre (SGNIC) Pte Ltd
+    "xn--clchc0ea0b2g2a9gcd", // мкд Macedonian Academic Research Network Skopje
+    "xn--d1alf", // 中国 China Internet Network Information Center
+    "xn--fiqs8s", // 中國 China Internet Network Information Center
+    "xn--fiqz9s", // భారత్ National Internet Exchange of India
+    "xn--fpcrj9c3d", // ලංකා LK Domain Registry
+    "xn--fzc2c9e2c", // ભારત National Internet Exchange of India
+    "xn--gecrj9c", // भारत National Internet Exchange of India
+    "xn--h2brj9c", // укр Ukrainian Network Information Centre (UANIC), Inc.
+    "xn--j1amh", // 香港 Hong Kong Internet Registration Corporation Ltd.
+    "xn--j6w193g", // 台湾 Taiwan Network Information Center (TWNIC)
+    "xn--kprw13d", // 台灣 Taiwan Network Information Center (TWNIC)
+    "xn--kpry57d", // мон Datacom Co.,Ltd
+    "xn--l1acc", // الجزائر CERIST
+    "xn--lgbbat1ad8j", // عمان Telecommunications Regulatory Authority (TRA)
+    "xn--mgb9awbf", // ایران Institute for Research in Fundamental Sciences (IPM)
+    "xn--mgba3a4f16a", // امارات Telecommunications Regulatory Authority (TRA)
+    "xn--mgbaam7a8h", // الاردن National Information Technology Center (NITC)
+    "xn--mgbayh7gpa", // بھارت National Internet Exchange of India
+    "xn--mgbbh1a71e", // المغرب Agence Nationale de Réglementation des Télécommunications (ANRT)
+    "xn--mgbc0a9azcg", // السعودية Communications and Information Technology Commission
+    "xn--mgberp4a5d4ar", // ????? Sudan Internet Society
+    "xn--mgbpl2fh", // عراق Communications and Media Commission (CMC)
+    "xn--mgbtx2b", // مليسيا MYNIC Berhad
+    "xn--mgbx4cd0ab", // გე Information Technologies Development Center (ITDC)
+    "xn--node", // ไทย Thai Network Information Center Foundation
+    "xn--o3cw4h", // سورية National Agency for Network Services (NANS)
+    "xn--ogbpf8fl", // рф Coordination Center for TLD RU
+    "xn--p1ai", // تونس Agence Tunisienne d&#39;Internet
+    "xn--pgbs0dh", // ελ ICS-FORTH GR
+    "xn--qxam", // ਭਾਰਤ National Internet Exchange of India
+    "xn--s9brj9c", // مصر National Telecommunication Regulatory Authority - NTRA
+    "xn--wgbh1c", // قطر Communications Regulatory Authority
+    "xn--wgbl6a", // இலங்கை LK Domain Registry
+    "xn--xkc2al3hye2a", // இந்தியா National Internet Exchange of India
+    "xn--xkc2dl3a5ee0h", // ??? Internet Society
+    "xn--y9a3aq", // 新加坡 Singapore Network Information Centre (SGNIC) Pte Ltd
+    "xn--yfro4i67o", // فلسطين Ministry of Telecom &amp; Information Technology (MTIT)
+    "xn--ygbi2ammx", // Yemen
+    "ye", // Mayotte
+    "yt", // South Africa
+    "za", // Zambia
+    "zm", // Zimbabwe
+    "zw" };
 }

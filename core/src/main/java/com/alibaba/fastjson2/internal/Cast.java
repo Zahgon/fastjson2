@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2.internal;
 
 import com.alibaba.fastjson2.JSONException;
-
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -10,26 +9,19 @@ import java.math.BigInteger;
  * Provides methods for converting values between different primitive types and objects.
  */
 public class Cast {
-    // region Byte Conversion Methods
 
+    // region Byte Conversion Methods
     /**
      * Converts an Object to byte.
      * @param value the Object to convert
      * @return the converted byte value
      */
     public static byte toByteValue(Object value) {
-        if (value instanceof Byte) {
-            return (Byte) value;
-        }
-
-        return toByteEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static Byte toByte(Object value) {
-        if (value == null || value instanceof Byte) {
-            return (Byte) value;
-        }
-        return toByteEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -38,10 +30,7 @@ public class Cast {
      * @return the converted Short value
      */
     public static Short toShort(Object value) {
-        if (value == null || value instanceof Short) {
-            return (Short) value;
-        }
-        return toShortEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -50,10 +39,7 @@ public class Cast {
      * @return the converted Integer value
      */
     public static Integer toInteger(Object value) {
-        if (value == null || value instanceof Integer) {
-            return (Integer) value;
-        }
-        return toIntEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,10 +48,7 @@ public class Cast {
      * @return the converted Long value
      */
     public static Long toLong(Object value) {
-        if (value == null || value instanceof Long) {
-            return (Long) value;
-        }
-        return toLongEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -74,10 +57,7 @@ public class Cast {
      * @return the converted Float value
      */
     public static Float toFloat(Object value) {
-        if (value == null || value instanceof Float) {
-            return (Float) value;
-        }
-        return toFloatEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,10 +66,7 @@ public class Cast {
      * @return the converted Double value
      */
     public static Double toDouble(Object value) {
-        if (value == null || value instanceof Double) {
-            return (Double) value;
-        }
-        return toDoubleEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,10 +75,7 @@ public class Cast {
      * @return the converted Character value
      */
     public static Character toCharacter(Object value) {
-        if (value == null || value instanceof Character) {
-            return (Character) value;
-        }
-        return toCharEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -110,10 +84,7 @@ public class Cast {
      * @return the converted Boolean value
      */
     public static Boolean toBoolean(Object value) {
-        if (value == null || value instanceof Boolean) {
-            return (Boolean) value;
-        }
-        return toBooleanEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -151,7 +122,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(short value) {
-        return (byte) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -160,7 +131,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(int value) {
-        return (byte) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -169,7 +140,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(long value) {
-        return (byte) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -178,7 +149,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(char value) {
-        return (byte) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -187,7 +158,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(boolean value) {
-        return (byte) (value ? 1 : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -196,7 +167,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(float value) {
-        return (byte) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -205,7 +176,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(double value) {
-        return (byte) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -214,14 +185,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(String value) {
-        if (value == null) {
-            return 0;
-        }
-        try {
-            return Byte.parseByte(value);
-        } catch (NumberFormatException e) {
-            throw errorToByte(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,7 +194,7 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(BigInteger value) {
-        return value.byteValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -239,23 +203,18 @@ public class Cast {
      * @return the converted byte value
      */
     public static byte toByteValue(BigDecimal value) {
-        return value.byteValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Char Conversion Methods
-
     /**
      * Converts an Object to char.
      * @param value the Object to convert
      * @return the converted char value
      */
     public static char toCharValue(Object value) {
-        if (value instanceof Character) {
-            return (Character) value;
-        }
-        return toCharEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -303,7 +262,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(boolean value) {
-        return value ? '1' : '0';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,7 +271,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(short value) {
-        return (char) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -321,7 +280,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(int value) {
-        return (char) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -330,7 +289,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(long value) {
-        return (char) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -339,7 +298,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(float value) {
-        return (char) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -348,7 +307,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(double value) {
-        return (char) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -357,17 +316,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(String value) {
-        if (value == null) {
-            return '\0';
-        }
-        if (value.length() == 1) {
-            return value.charAt(0);
-        }
-        try {
-            return (char) Integer.parseInt(value);
-        } catch (NumberFormatException e) {
-            throw errorToChar(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -376,7 +325,7 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(BigInteger value) {
-        return (char) value.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -385,24 +334,18 @@ public class Cast {
      * @return the converted char value
      */
     public static char toCharValue(BigDecimal value) {
-        return (char) value.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Short Conversion Methods
-
     /**
      * Converts an Object to short.
      * @param value the Object to convert
      * @return the converted short value
      */
     public static short toShortValue(Object value) {
-        if (value instanceof Short) {
-            return (Short) value;
-        }
-
-        return toShortEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -444,7 +387,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(char value) {
-        return (short) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -453,7 +396,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(boolean value) {
-        return (short) (value ? 1 : 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -462,7 +405,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(int value) {
-        return (short) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -471,7 +414,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(long value) {
-        return (short) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -480,7 +423,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(float value) {
-        return (short) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -489,7 +432,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(double value) {
-        return (short) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -498,14 +441,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(String value) {
-        if (value == null) {
-            return 0;
-        }
-        try {
-            return Short.parseShort(value);
-        } catch (NumberFormatException e) {
-            throw errorToShort(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -514,7 +450,7 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(BigInteger value) {
-        return value.shortValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -523,24 +459,18 @@ public class Cast {
      * @return the converted short value
      */
     public static short toShortValue(BigDecimal value) {
-        return value.shortValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Int Conversion Methods
-
     /**
      * Converts an Object to int.
      * @param value the Object to convert
      * @return the converted int value
      */
     public static int toIntValue(Object value) {
-        if (value instanceof Integer) {
-            return (Integer) value;
-        }
-
-        return toIntEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -582,10 +512,7 @@ public class Cast {
      * @return the converted int value
      */
     public static int toIntValue(char value) {
-        if (value >= '0' && value <= '9') {
-            return value - '0';
-        }
-        throw errorToInt(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -594,7 +521,7 @@ public class Cast {
      * @return the converted int value
      */
     public static int toIntValue(long value) {
-        return (int) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -603,7 +530,7 @@ public class Cast {
      * @return the converted int value
      */
     public static int toIntValue(float value) {
-        return (int) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -612,7 +539,7 @@ public class Cast {
      * @return the converted int value
      */
     public static int toIntValue(double value) {
-        return (int) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -621,14 +548,7 @@ public class Cast {
      * @return the converted int value
      */
     public static int toIntValue(String value) {
-        if (value == null) {
-            return 0;
-        }
-        try {
-            return Integer.parseInt(value);
-        } catch (NumberFormatException e) {
-            throw errorToInt(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -637,7 +557,7 @@ public class Cast {
      * @return the converted int value
      */
     public static int toIntValue(BigInteger value) {
-        return value.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -646,24 +566,18 @@ public class Cast {
      * @return the converted int value
      */
     public static int toIntValue(BigDecimal value) {
-        return value.intValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Long Conversion Methods
-
     /**
      * Converts an Object to long.
      * @param value the Object to convert
      * @return the converted long value
      */
     public static long toLongValue(Object value) {
-        if (value instanceof Long) {
-            return (Long) value;
-        }
-
-        return toLongEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -705,7 +619,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(short value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -714,7 +628,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(char value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -723,7 +637,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(boolean value) {
-        return value ? 1L : 0L;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -732,7 +646,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(int value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -741,7 +655,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(float value) {
-        return (long) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -750,7 +664,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(double value) {
-        return (long) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -759,14 +673,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(String value) {
-        if (value == null) {
-            return 0L;
-        }
-        try {
-            return Long.parseLong(value);
-        } catch (NumberFormatException e) {
-            throw errorToLong(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -775,7 +682,7 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(BigInteger value) {
-        return value.longValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,23 +691,18 @@ public class Cast {
      * @return the converted long value
      */
     public static long toLongValue(BigDecimal value) {
-        return value.longValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Float Conversion Methods
-
     /**
      * Converts an Object to float.
      * @param value the Object to convert
      * @return the converted float value
      */
     public static float toFloatValue(Object value) {
-        if (value instanceof Float) {
-            return (Float) value;
-        }
-        return toFloatEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -842,7 +744,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(short value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -851,7 +753,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(char value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -860,7 +762,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(int value) {
-        return (float) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -869,7 +771,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(long value) {
-        return (float) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -878,7 +780,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(double value) {
-        return (float) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -887,7 +789,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(boolean value) {
-        return value ? 1.0f : 0.0f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -896,14 +798,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(String value) {
-        if (value == null) {
-            return 0.0f;
-        }
-        try {
-            return Float.parseFloat(value);
-        } catch (NumberFormatException e) {
-            throw errorToFloat(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -912,7 +807,7 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(BigInteger value) {
-        return value.floatValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -921,24 +816,18 @@ public class Cast {
      * @return the converted float value
      */
     public static float toFloatValue(BigDecimal value) {
-        return value.floatValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Double Conversion Methods
-
     /**
      * Converts an Object to double.
      * @param value the Object to convert
      * @return the converted double value
      */
     public static double toDoubleValue(Object value) {
-        if (value instanceof Double) {
-            return (Double) value;
-        }
-
-        return toDoubleEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -947,7 +836,7 @@ public class Cast {
      * @return the converted double value
      */
     public static double toDoubleValue(int value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -956,7 +845,7 @@ public class Cast {
      * @return the converted double value
      */
     public static double toDoubleValue(long value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -998,7 +887,7 @@ public class Cast {
      * @return the converted double value
      */
     public static double toDoubleValue(boolean value) {
-        return value ? 1.0D : 0.0D;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1007,10 +896,7 @@ public class Cast {
      * @return the converted double value
      */
     public static double toDoubleValue(char value) {
-        if (value >= '0' && value <= '9') {
-            return value - '0';
-        }
-        throw errorToDouble(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1019,14 +905,7 @@ public class Cast {
      * @return the converted double value
      */
     public static double toDoubleValue(String value) {
-        if (value == null) {
-            return 0.0;
-        }
-        try {
-            return Double.parseDouble(value);
-        } catch (NumberFormatException e) {
-            throw errorToDouble(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1035,7 +914,7 @@ public class Cast {
      * @return the converted double value
      */
     public static double toDoubleValue(BigInteger value) {
-        return value.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1044,24 +923,18 @@ public class Cast {
      * @return the converted double value
      */
     public static double toDoubleValue(BigDecimal value) {
-        return value.doubleValue();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Boolean Conversion Methods
-
     /**
      * Converts an Object to boolean.
      * @param value the Object to convert
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(Object value) {
-        if (value instanceof Boolean) {
-            return (Boolean) value;
-        }
-
-        return toBooleanEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1078,11 +951,9 @@ public class Cast {
             return ((Number) value).doubleValue() != 0;
         } else if (value instanceof Character) {
             return (Character) value != 0;
-        }
-        else if (value instanceof String) {
+        } else if (value instanceof String) {
             return toBooleanValue((String) value);
-        }
-        else if (value == null) {
+        } else if (value == null) {
             return false;
         }
         throw errorToBoolean(value);
@@ -1103,7 +974,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(byte value) {
-        return value != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1112,7 +983,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(short value) {
-        return value != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1121,7 +992,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(char value) {
-        return value == '1' || value == 't' || value == 'T';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1130,7 +1001,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(int value) {
-        return value != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1139,7 +1010,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(long value) {
-        return value != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1148,7 +1019,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(float value) {
-        return value != 0.0f;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1157,7 +1028,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(double value) {
-        return value != 0.0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1166,10 +1037,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(String value) {
-        if (value == null) {
-            return false;
-        }
-        return Boolean.parseBoolean(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1178,7 +1046,7 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(BigInteger value) {
-        return !value.equals(BigInteger.ZERO);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1187,26 +1055,18 @@ public class Cast {
      * @return the converted boolean value
      */
     public static boolean toBooleanValue(BigDecimal value) {
-        return value.compareTo(BigDecimal.ZERO) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region BigInteger Conversion Methods
-
     /**
      * Converts an Object to BigInteger.
      * This implementation is optimized for the Java optimizer by keeping
      * the main method small and delegating complex logic to toBigIntegerEx.
      */
     public static BigInteger toBigInteger(Object value) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BigInteger) {
-            return (BigInteger) value;
-        }
-        return toBigIntegerEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1244,7 +1104,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(byte value) {
-        return BigInteger.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1253,7 +1113,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(short value) {
-        return BigInteger.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1262,7 +1122,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(char value) {
-        return BigInteger.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1271,7 +1131,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(int value) {
-        return BigInteger.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1280,7 +1140,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(long value) {
-        return BigInteger.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1289,7 +1149,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(float value) {
-        return BigInteger.valueOf((long) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1298,7 +1158,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(double value) {
-        return BigInteger.valueOf((long) value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1307,7 +1167,7 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(boolean value) {
-        return value ? BigInteger.ONE : BigInteger.ZERO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1316,33 +1176,18 @@ public class Cast {
      * @return the converted BigInteger value
      */
     public static BigInteger toBigInteger(String value) {
-        if (value == null) {
-            return null;
-        }
-        try {
-            return new BigInteger(value);
-        } catch (NumberFormatException e) {
-            throw errorToBigInteger(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region BigDecimal Conversion Methods
-
     /**
      * Converts an Object to BigDecimal.
      * This implementation is optimized for the Java optimizer by keeping
      * the main method small and delegating complex logic to toBigDecimalEx.
      */
     public static BigDecimal toBigDecimal(Object value) {
-        if (value == null) {
-            return null;
-        }
-        if (value instanceof BigDecimal) {
-            return (BigDecimal) value;
-        }
-        return toBigDecimalEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1386,7 +1231,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(byte value) {
-        return BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1395,7 +1240,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(short value) {
-        return BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1404,7 +1249,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(char value) {
-        return BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1413,7 +1258,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(int value) {
-        return BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1422,7 +1267,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(long value) {
-        return BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1431,7 +1276,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(float value) {
-        return BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1440,7 +1285,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(double value) {
-        return BigDecimal.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1449,7 +1294,7 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(boolean value) {
-        return value ? BigDecimal.ONE : BigDecimal.ZERO;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1458,30 +1303,18 @@ public class Cast {
      * @return the converted BigDecimal value
      */
     public static BigDecimal toBigDecimal(String value) {
-        if (value == null) {
-            return null;
-        }
-        try {
-            return new BigDecimal(value);
-        } catch (NumberFormatException e) {
-            throw errorToBigDecimal(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region String Conversion Methods
-
     /**
      * Converts an Object to String.
      * @param value the Object to convert
      * @return the converted String value
      */
     public static String toString(Object value) {
-        if (value == null) {
-            return null;
-        }
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1490,7 +1323,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(byte value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1499,7 +1332,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(short value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1508,7 +1341,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(char value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1517,7 +1350,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(int value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1526,7 +1359,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(long value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1535,7 +1368,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(float value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1544,7 +1377,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(double value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1553,7 +1386,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(boolean value) {
-        return String.valueOf(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1562,10 +1395,7 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(BigInteger value) {
-        if (value == null) {
-            return null;
-        }
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1574,26 +1404,18 @@ public class Cast {
      * @return the converted String value
      */
     public static String toString(BigDecimal value) {
-        if (value == null) {
-            return null;
-        }
-        return value.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // endregion
-
     // region Number Conversion Methods
-
     /**
      * Converts an Object to Number.
      * @param value the Object to convert
      * @return the converted Number value
      */
     public static Number toNumber(Object value) {
-        if (value == null || value instanceof Number) {
-            return (Number) value;
-        }
-        return toNumberEx(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1648,7 +1470,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(byte value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1657,7 +1479,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(short value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1666,7 +1488,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(char value) {
-        return (int) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1675,7 +1497,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(int value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1684,7 +1506,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(long value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1693,7 +1515,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(float value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1702,7 +1524,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(double value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1711,7 +1533,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(boolean value) {
-        return value ? 1 : 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1720,20 +1542,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(String value) {
-        if (value == null) {
-            return null;
-        }
-        try {
-            // Check if it contains decimal point or scientific notation
-            if (value.contains(".") || value.toLowerCase().contains("e")) {
-                return Double.parseDouble(value);
-            } else {
-                // Try long first to handle larger integers
-                return Long.parseLong(value);
-            }
-        } catch (NumberFormatException e) {
-            throw errorToNumber(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1742,7 +1551,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(BigInteger value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1751,8 +1560,7 @@ public class Cast {
      * @return the converted Number value
      */
     public static Number toNumber(BigDecimal value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
     // endregion
 }

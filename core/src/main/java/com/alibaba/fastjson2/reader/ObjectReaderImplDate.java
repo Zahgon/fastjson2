@@ -5,7 +5,6 @@ import com.alibaba.fastjson2.JSONReader;
 import com.alibaba.fastjson2.codec.DateTimeCodec;
 import com.alibaba.fastjson2.util.DateUtils;
 import com.alibaba.fastjson2.util.TypeUtils;
-
 import java.lang.reflect.Type;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -17,16 +16,12 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
 
-public class ObjectReaderImplDate
-        extends DateTimeCodec
-        implements ObjectReader {
+public class ObjectReaderImplDate extends DateTimeCodec implements ObjectReader {
+
     public static final ObjectReaderImplDate INSTANCE = new ObjectReaderImplDate(null, null);
 
     public static ObjectReaderImplDate of(String format, Locale locale) {
-        if (format == null) {
-            return INSTANCE;
-        }
-        return new ObjectReaderImplDate(format, locale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectReaderImplDate(String format, Locale locale) {
@@ -35,17 +30,17 @@ public class ObjectReaderImplDate
 
     @Override
     public Class getObjectClass() {
-        return Date.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object readJSONBObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        return readDate(jsonReader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object readObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        return readDate(jsonReader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Object readDate(JSONReader jsonReader) {
@@ -56,19 +51,15 @@ public class ObjectReaderImplDate
             }
             return new Date(millis);
         }
-
         if (jsonReader.readIfNull()) {
             return null;
         }
-
         if (jsonReader.nextIfNullOrEmptyString()) {
             return null;
         }
-
         if (jsonReader.current() == 'n') {
             return jsonReader.readNullOrNewDate();
         }
-
         long millis;
         if (useSimpleFormatter || locale != null) {
             String str = jsonReader.readString();
@@ -84,7 +75,6 @@ public class ObjectReaderImplDate
                 throw new JSONException(jsonReader.info("parse error : " + str), e);
             }
         }
-
         if ((formatUnixTime || formatMillis) && jsonReader.isString()) {
             millis = jsonReader.readInt64Value();
             if (formatUnixTime) {
@@ -104,18 +94,15 @@ public class ObjectReaderImplDate
                 zdt = jsonReader.readZonedDateTime();
             } else {
                 DateTimeFormatter formatter = getDateFormatter(jsonReader.getLocale());
-
                 if (formatter != null) {
                     String str = jsonReader.readString();
                     if (str.isEmpty() || "null".equals(str)) {
                         return null;
                     }
-
                     if (format.indexOf('-') != -1 && str.indexOf('-') == -1 && TypeUtils.isInteger(str)) {
                         millis = Long.parseLong(str);
                         return new Date(millis);
                     }
-
                     LocalDateTime ldt;
                     if (!formatHasHour) {
                         if (!formatHasDay) {
@@ -123,10 +110,7 @@ public class ObjectReaderImplDate
                             int year = parsed.get(ChronoField.YEAR);
                             int month = parsed.get(ChronoField.MONTH_OF_YEAR);
                             int dayOfYear = 1;
-                            ldt = LocalDateTime.of(
-                                    LocalDate.of(year, month, dayOfYear),
-                                    LocalTime.MIN
-                            );
+                            ldt = LocalDateTime.of(LocalDate.of(year, month, dayOfYear), LocalTime.MIN);
                         } else {
                             LocalDate localDate;
                             if (str.length() == 19 && jsonReader.isEnabled(JSONReader.Feature.SupportSmartMatch)) {
@@ -144,10 +128,7 @@ public class ObjectReaderImplDate
                             }
                         }
                     } else {
-                        if (str.length() == 19
-                                && (yyyyMMddhhmm16
-                                    || jsonReader.isEnabled(JSONReader.Feature.SupportSmartMatch)
-                                    || "yyyy-MM-dd hh:mm:ss".equals(format))) {
+                        if (str.length() == 19 && (yyyyMMddhhmm16 || jsonReader.isEnabled(JSONReader.Feature.SupportSmartMatch) || "yyyy-MM-dd hh:mm:ss".equals(format))) {
                             int length = yyyyMMddhhmm16 ? 16 : 19;
                             ldt = DateUtils.parseLocalDateTime(str, 0, length);
                         } else {
@@ -164,11 +145,9 @@ public class ObjectReaderImplDate
                     zdt = jsonReader.readZonedDateTime();
                 }
             }
-
             if (zdt == null) {
                 return null;
             }
-
             long seconds = zdt.toEpochSecond();
             int nanos = zdt.toLocalTime().getNano();
             if (seconds < 0 && nanos > 0) {
@@ -183,7 +162,6 @@ public class ObjectReaderImplDate
             if (jsonReader.isDate()) {
                 return jsonReader.readDate();
             }
-
             if (jsonReader.isTypeRedirect() && jsonReader.nextIfMatchIdent('"', 'v', 'a', 'l', '"')) {
                 jsonReader.nextIfMatch(':');
                 millis = jsonReader.readInt64Value();
@@ -194,20 +172,17 @@ public class ObjectReaderImplDate
             } else {
                 millis = jsonReader.readMillisFromString();
             }
-
             if (millis == 0 && jsonReader.wasNull()) {
                 return null;
             }
-
             if (formatUnixTime) {
                 millis *= 1000;
             }
         }
-
         return new Date(millis);
     }
 
     public Date createInstance(Map map, long features) {
-        return TypeUtils.toDate(map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

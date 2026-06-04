@@ -5,9 +5,9 @@ import com.alibaba.fastjson.annotation.JSONType;
 /**
  * @since 1.2.68
  */
-@JSONType(typeName = "LineString", orders = {"type", "bbox", "coordinates"})
-public class LineString
-        extends Geometry {
+@JSONType(typeName = "LineString", orders = { "type", "bbox", "coordinates" })
+public class LineString extends Geometry {
+
     private double[][] coordinates;
 
     public LineString() {
@@ -15,10 +15,10 @@ public class LineString
     }
 
     public double[][] getCoordinates() {
-        return coordinates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCoordinates(double[][] coordinates) {
-        this.coordinates = coordinates;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

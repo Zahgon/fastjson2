@@ -7,7 +7,6 @@ import com.alibaba.fastjson2.function.ToFloatFunction;
 import com.alibaba.fastjson2.function.ToShortFunction;
 import com.alibaba.fastjson2.util.ParameterizedTypeImpl;
 import com.alibaba.fastjson2.util.TypeUtils;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
@@ -17,185 +16,150 @@ import java.util.List;
 import java.util.function.*;
 
 public class ObjectWriters {
+
     static final ObjectWriterCreator INSTANCE = ObjectWriterCreator.INSTANCE;
 
     public static ObjectWriter ofReflect(Class objectType) {
-        return ObjectWriterCreator.INSTANCE.createObjectWriter(objectType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectWriter objectWriter(Class objectType) {
-        return INSTANCE.createObjectWriter(objectType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectWriter objectWriter(Class objectType, FieldWriter... fieldWriters) {
-        return INSTANCE.createObjectWriter(objectType, fieldWriters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter<T> of(Class<T> objectType, FieldWriter... fieldWriters) {
-        return INSTANCE.createObjectWriter(objectType, fieldWriters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectWriter objectWriter(Class objectType, long features, FieldWriter... fieldWriters) {
-        return INSTANCE.createObjectWriter(objectType, features, fieldWriters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectWriter objectWriter(FieldWriter... fieldWriters) {
-        return INSTANCE.createObjectWriter(fieldWriters);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToString(Function<T, String> function) {
-        return INSTANCE.createObjectWriter(
-                INSTANCE.createFieldWriter(
-                        null,
-                        null,
-                        "toString",
-                        0,
-                        FieldInfo.VALUE_MASK,
-                        null,
-                        null,
-                        String.class,
-                        String.class,
-                        null,
-                        function
-                )
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToInt(ToIntFunction function) {
-        return INSTANCE.createObjectWriter(
-                new FieldWriterInt32Value<>("toInt", 0, FieldInfo.VALUE_MASK, null, null, null, int.class, int.class, null, null, function)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToLong(ToLongFunction function) {
-        return INSTANCE.createObjectWriter(
-            new FieldWriterInt64Value<>("toLong", 0, FieldInfo.VALUE_MASK, null, null, null, long.class, long.class, null, null, function)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToByteArray(Function<Object, byte[]> function) {
-        return new ObjectWriterImplInt8ValueArray(function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToShortArray(Function<Object, short[]> function) {
-        return new ObjectWriterImplInt16ValueArray(function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToIntArray(Function<Object, int[]> function) {
-        return new ObjectWriterImplInt32ValueArray(function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToLongArray(Function<Object, long[]> function) {
-        return new ObjectWriterImplInt64ValueArray(function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToCharArray(Function<Object, char[]> function) {
-        return new ObjectWriterImplCharValueArray(function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToFloatArray(Function<Object, float[]> function) {
-        return new ObjectWriterImplFloatValueArray(function, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToDoubleArray(Function<Object, double[]> function) {
-        return new ObjectWriterImplDoubleValueArray(function, null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToBooleanArray(Function<Object, boolean[]> function) {
-        return new ObjectWriterImplBoolValueArray(function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> ObjectWriter ofToBooleanArray(
-            ToIntFunction functionSize,
-            BiFunction<Object, Integer, Boolean> functionGet
-    ) {
-        return new ObjectWriterImplBoolValueArrayLambda(functionSize, functionGet);
+    public static <T> ObjectWriter ofToBooleanArray(ToIntFunction functionSize, BiFunction<Object, Integer, Boolean> functionGet) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> ObjectWriter ofToBigDecimal(Function<Object, BigDecimal> function) {
-        return new ObjectWriterImplBigDecimal(null, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T> ObjectWriter ofToBooleanArray(
-            ToLongFunction functionSize,
-            BiFunction<Object, Integer, Boolean> functionGet
-    ) {
-        ToIntFunction functionSizeInt = o -> (int) functionSize.applyAsLong(o);
-        return new ObjectWriterImplBoolValueArrayLambda(functionSizeInt, functionGet);
+    public static <T> ObjectWriter ofToBooleanArray(ToLongFunction functionSize, BiFunction<Object, Integer, Boolean> functionGet) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, ToLongFunction<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, ToIntFunction<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, ToShortFunction<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, ToByteFunction<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, ToFloatFunction<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, ToDoubleFunction<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, ToCharFunction<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, Predicate<T> function) {
-        return INSTANCE.createFieldWriter(fieldName, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriter(String fieldName, Function<T, String> function) {
-        return INSTANCE.createFieldWriter(fieldName, String.class, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T, V> FieldWriter fieldWriter(String fieldName, Class<V> fieldClass, Function<T, V> function) {
-        return INSTANCE.createFieldWriter(fieldName, fieldClass, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T, V> FieldWriter fieldWriter(String fieldName, Field field) {
-        return INSTANCE.createFieldWriter(fieldName, null, field);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T, V> FieldWriter fieldWriter(String fieldName, Method method) {
-        return INSTANCE.createFieldWriter(method.getDeclaringClass(), fieldName, null, method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T, V> FieldWriter fieldWriter(Class objectClass, String fieldName, Method method) {
-        return INSTANCE.createFieldWriter(objectClass, fieldName, null, method);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T, V> FieldWriter fieldWriter(String fieldName,
-                                                 Type fieldType,
-                                                 Class<V> fieldClass,
-                                                 Function<T, V> function) {
-        return INSTANCE.createFieldWriter(fieldName, fieldType, fieldClass, function);
+    public static <T, V> FieldWriter fieldWriter(String fieldName, Type fieldType, Class<V> fieldClass, Function<T, V> function) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T, V> FieldWriter fieldWriterList(String fieldName,
-                                                     Class<V> itemType,
-                                                     Function<T, List<V>> function) {
-        ParameterizedType listType;
-        if (itemType == String.class) {
-            listType = TypeUtils.PARAM_TYPE_LIST_STR;
-        } else {
-            listType = new ParameterizedTypeImpl(List.class, itemType);
-        }
-        return INSTANCE.createFieldWriter(fieldName, listType, List.class, function);
+    public static <T, V> FieldWriter fieldWriterList(String fieldName, Class<V> itemType, Function<T, List<V>> function) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static <T> FieldWriter fieldWriterListString(String fieldName, Function<T, List<String>> function) {
-        return INSTANCE.createFieldWriter(fieldName, TypeUtils.PARAM_TYPE_LIST_STR, List.class, function);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -11,15 +11,17 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.concurrent.TimeUnit;
 
 public class EishayParseTreeUTF8Bytes {
+
     static byte[] utf8Bytes;
+
     static final ObjectMapper mapper = new ObjectMapper();
+
     static final Gson gson = new Gson();
 
     static {
@@ -33,38 +35,25 @@ public class EishayParseTreeUTF8Bytes {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parse(utf8Bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(JSON.parseObject(utf8Bytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(utf8Bytes, HashMap.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void gson(Blackhole bh) throws Exception {
-        bh.consume(gson
-                .fromJson(
-                        new String(utf8Bytes, 0, utf8Bytes.length, StandardCharsets.UTF_8),
-                        HashMap.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(EishayParseTreeUTF8Bytes.class.getName())
-                .exclude(EishayParseTreeUTF8BytesPretty.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

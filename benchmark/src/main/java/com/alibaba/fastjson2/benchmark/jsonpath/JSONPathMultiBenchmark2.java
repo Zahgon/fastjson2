@@ -12,7 +12,6 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.util.Arrays;
@@ -21,40 +20,16 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 public class JSONPathMultiBenchmark2 {
+
     private static String str;
 
-    static String[] paths = {
-            "$.media.bitrate",
-            "$.media.duration",
-            "$.media.format",
-            "$.media.height",
-            "$.media.persons",
-            "$.media.player",
-            "$.media.size",
-            "$.media.title",
-            "$.media.uri",
-            "$.media.width"
-    };
-    static Type[] types = {
-            Integer.class,
-            Long.class,
-            String.class,
-            Integer.class,
-            String[].class,
-            String.class,
-            Long.class,
-            String.class,
-            String.class,
-            Long.class
-    };
+    static String[] paths = { "$.media.bitrate", "$.media.duration", "$.media.format", "$.media.height", "$.media.persons", "$.media.player", "$.media.size", "$.media.title", "$.media.uri", "$.media.width" };
 
-    static JSONPath jsonPathMulti = JSONPath.of(
-            paths,
-            types
-    );
-    static List<JSONPath> jsonPaths = Arrays.stream(paths)
-            .map(JSONPath::of)
-            .collect(Collectors.toList());
+    static Type[] types = { Integer.class, Long.class, String.class, Integer.class, String[].class, String.class, Long.class, String.class, String.class, Long.class };
+
+    static JSONPath jsonPathMulti = JSONPath.of(paths, types);
+
+    static List<JSONPath> jsonPaths = Arrays.stream(paths).map(JSONPath::of).collect(Collectors.toList());
 
     static {
         try {
@@ -67,39 +42,20 @@ public class JSONPathMultiBenchmark2 {
 
     @Benchmark
     public void extract(Blackhole bh) throws Exception {
-        bh.consume(
-                jsonPathMulti.extract(str)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void eval(Blackhole bh) throws Exception {
-        JSONObject object = JSON.parseObject(str);
-        bh.consume(
-                jsonPathMulti.eval(object)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void evalMulti(Blackhole bh) throws Exception {
-        JSONObject object = JSON.parseObject(str);
-        Object[] values = new Object[jsonPaths.size()];
-        for (int i = 0; i < values.length; i++) {
-            JSONPath jsonPath = jsonPaths.get(i);
-            Object evalResult = jsonPath.eval(object);
-            values[i] = TypeUtils.cast(evalResult, types[i]);
-        }
-        bh.consume(values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(JSONPathMultiBenchmark2.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

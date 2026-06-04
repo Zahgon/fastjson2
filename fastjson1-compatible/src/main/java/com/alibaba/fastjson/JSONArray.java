@@ -9,7 +9,6 @@ import com.alibaba.fastjson2.util.DateUtils;
 import com.alibaba.fastjson2.util.TypeUtils;
 import com.alibaba.fastjson2.writer.ObjectWriter;
 import com.alibaba.fastjson2.writer.ObjectWriterAdapter;
-
 import java.io.Serializable;
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
@@ -18,18 +17,18 @@ import java.sql.Timestamp;
 import java.time.temporal.TemporalAccessor;
 import java.util.*;
 import java.util.function.Function;
-
 import static com.alibaba.fastjson2.util.TypeUtils.toBigDecimal;
 
-public class JSONArray
-        extends JSON
-        implements List<Object>, Serializable, Cloneable {
+public class JSONArray extends JSON implements List<Object>, Serializable, Cloneable {
+
     static ObjectReader<JSONArray> arrayReader;
+
     static ObjectReader<JSONObject> objectReader;
 
     private List list = new com.alibaba.fastjson2.JSONArray();
 
     protected transient Object relatedArray;
+
     protected transient Type componentType;
 
     public JSONArray() {
@@ -44,436 +43,130 @@ public class JSONArray
     }
 
     public Byte getByte(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).byteValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return Byte.parseByte(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to Byte");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Short getShort(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Short) {
-            return (Short) value;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).shortValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return Short.parseShort(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to Short");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Float getFloat(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Float) {
-            return (Float) value;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).floatValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return Float.parseFloat(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to Float");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Double getDouble(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Double) {
-            return (Double) value;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).doubleValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return Double.parseDouble(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to Double");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIntValue(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return 0;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).intValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return 0;
-            }
-
-            return Integer.parseInt(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to int value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BigDecimal getBigDecimal(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Number) {
-            if (value instanceof BigDecimal) {
-                return (BigDecimal) value;
-            }
-
-            if (value instanceof BigInteger) {
-                return new BigDecimal((BigInteger) value);
-            }
-
-            if (value instanceof Float) {
-                float floatValue = (Float) value;
-                return toBigDecimal(floatValue);
-            }
-
-            if (value instanceof Double) {
-                double doubleValue = (Double) value;
-                return toBigDecimal(doubleValue);
-            }
-
-            long longValue = ((Number) value).longValue();
-            return BigDecimal.valueOf(longValue);
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-            return toBigDecimal(str);
-        }
-
-        if (value instanceof Boolean) {
-            return (Boolean) value ? BigDecimal.ONE : BigDecimal.ZERO;
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to BigDecimal");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getLongValue(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return 0;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).longValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return 0;
-            }
-
-            return Long.parseLong(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to long value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer getInteger(int index) {
-        Object value = get(index);
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Integer) {
-            return ((Integer) value);
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).intValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return Integer.parseInt(str);
-        }
-
-        if (value instanceof Boolean) {
-            return (Boolean) value ? Integer.valueOf(1) : Integer.valueOf(0);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to Integer");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long getLong(int index) {
-        Object value = list.get(index);
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Long) {
-            return ((Long) value);
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).longValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return Long.parseLong(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to Long");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getBooleanValue(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return false;
-        }
-
-        if (value instanceof Boolean) {
-            return (Boolean) value;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).intValue() == 1;
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-            return "true".equalsIgnoreCase(str) || "1".equals(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to boolean value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getBoolean(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Boolean) {
-            return (Boolean) value;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).intValue() == 1;
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return "true".equalsIgnoreCase(str) || "1".equals(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to Boolean");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONObject getJSONObject(int index) {
-        Object value = get(index);
-
-        if (value instanceof JSONObject) {
-            return (JSONObject) value;
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            JSONReader reader = JSONReader.of(str);
-            if (objectReader == null) {
-                objectReader = reader.getObjectReader(JSONObject.class);
-            }
-            return objectReader.readObject(reader, null, null, 0);
-        }
-
-        if (value instanceof Map) {
-            return new JSONObject((Map) value);
-        }
-
-        if (value == null) {
-            return null;
-        }
-
-        Class valueClass = value.getClass();
-        ObjectWriter objectWriter = JSONFactory.getDefaultObjectWriterProvider().getObjectWriter(valueClass);
-        if (objectWriter instanceof ObjectWriterAdapter) {
-            ObjectWriterAdapter writerAdapter = (ObjectWriterAdapter) objectWriter;
-            return new JSONObject(
-                    writerAdapter.toJSONObject(value)
-            );
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int size() {
-        return list.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return list.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(Object o) {
-        return list.contains(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator iterator() {
-        return list.iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] toArray() {
-        return list.toArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object[] toArray(Object[] a) {
-        return list.toArray(a);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean add(Object item) {
-        return list.add(item);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean remove(Object o) {
-        return list.remove(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(Collection c) {
-        return list.addAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean addAll(int index, Collection c) {
-        return list.addAll(index, c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void clear() {
-        list.clear();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray fluentClear() {
-        list.clear();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray fluentRemove(int index) {
-        list.remove(index);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray fluentRemove(Object o) {
-        list.remove(o);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray fluentSet(int index, Object element) {
-        set(index, element);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray fluentRemoveAll(Collection<?> c) {
-        list.removeAll(c);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray fluentAddAll(Collection<?> c) {
-        list.addAll(c);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -486,27 +179,7 @@ public class JSONArray
      * @throws IndexOutOfBoundsException if the index is out of range {@code (index < 0 || index >= size())}
      */
     public short getShortValue(int index) {
-        Object value = list.get(index);
-
-        if (value == null) {
-            return 0;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).shortValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return 0;
-            }
-
-            return Short.parseShort(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to short value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -519,27 +192,7 @@ public class JSONArray
      * @throws IndexOutOfBoundsException if the index is out of range {@code (index < 0 || index >= size())}
      */
     public float getFloatValue(int index) {
-        Object value = list.get(index);
-
-        if (value == null) {
-            return 0F;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).floatValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return 0F;
-            }
-
-            return Float.parseFloat(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to float value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -552,47 +205,27 @@ public class JSONArray
      * @throws IndexOutOfBoundsException if the index is out of range {@code (index < 0 || index >= size())}
      */
     public double getDoubleValue(int index) {
-        Object value = list.get(index);
-
-        if (value == null) {
-            return 0D;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).doubleValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return 0D;
-            }
-
-            return Double.parseDouble(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to double value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean retainAll(Collection c) {
-        return list.retainAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean removeAll(Collection c) {
-        return list.removeAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean containsAll(Collection c) {
-        return list.containsAll(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object get(int index) {
-        return adaptResult(list.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -605,319 +238,116 @@ public class JSONArray
      * @throws IndexOutOfBoundsException if the index is out of range {@code (index < 0 || index >= size())}
      */
     public byte getByteValue(int index) {
-        Object value = list.get(index);
-
-        if (value == null) {
-            return 0;
-        }
-
-        if (value instanceof Number) {
-            return ((Number) value).byteValue();
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return 0;
-            }
-
-            return Byte.parseByte(str);
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to byte value");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public BigInteger getBigInteger(int index) {
-        Object value = list.get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Number) {
-            if (value instanceof BigInteger) {
-                return (BigInteger) value;
-            }
-
-            if (value instanceof BigDecimal) {
-                return ((BigDecimal) value).toBigInteger();
-            }
-
-            long longValue = ((Number) value).longValue();
-            return BigInteger.valueOf(longValue);
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            return new BigInteger(str);
-        }
-
-        if (value instanceof Boolean) {
-            return (Boolean) value ? BigInteger.ONE : BigInteger.ZERO;
-        }
-
-        throw new JSONException("Can not cast '" + value.getClass() + "' to BigInteger");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public java.sql.Date getSqlDate(int index) {
-        Object object = get(index);
-        return TypeUtils.cast(object, java.sql.Date.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Timestamp getTimestamp(int index) {
-        Object object = get(index);
-        return TypeUtils.cast(object, java.sql.Timestamp.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Date getDate(int index) {
-        Object value = get(index);
-
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof Date) {
-            return (Date) value;
-        }
-
-        if (value instanceof Number) {
-            long millis = ((Number) value).longValue();
-            if (millis == 0) {
-                return null;
-            }
-            return new Date(millis);
-        }
-
-        return TypeUtils.toDate(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object set(int index, Object element) {
-        if (index == -1) {
-            list.add(element);
-            return null;
-        }
-
-        if (list.size() <= index) {
-            for (int i = list.size(); i < index; ++i) {
-                list.add(null);
-            }
-            list.add(element);
-            return null;
-        }
-
-        return list.set(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void add(int index, Object element) {
-        list.add(index, element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object remove(int index) {
-        return list.remove(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int indexOf(Object o) {
-        return list.indexOf(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int lastIndexOf(Object o) {
-        return list.lastIndexOf(o);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ListIterator listIterator() {
-        return list.listIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ListIterator listIterator(int index) {
-        return list.listIterator(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public List subList(int fromIndex, int toIndex) {
-        return list.subList(fromIndex, toIndex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getString(int index) {
-        Object value = list.get(index);
-        if (value == null) {
-            return null;
-        }
-
-        if (value instanceof String) {
-            return (String) value;
-        }
-
-        if (value instanceof Date) {
-            long timeMillis = ((Date) value).getTime();
-            return DateUtils.toString(timeMillis, false, DateUtils.DEFAULT_ZONE_ID);
-        }
-
-        if (value instanceof Boolean
-                || value instanceof Character
-                || value instanceof Number
-                || value instanceof UUID
-                || value instanceof Enum
-                || value instanceof TemporalAccessor) {
-            return value.toString();
-        }
-
-        return com.alibaba.fastjson2.JSON.toJSONString(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray getJSONArray(int index) {
-        Object value = get(index);
-
-        if (value instanceof JSONArray) {
-            return (JSONArray) value;
-        }
-
-        if (value instanceof String) {
-            String str = (String) value;
-
-            if (str.isEmpty() || "null".equalsIgnoreCase(str)) {
-                return null;
-            }
-
-            JSONReader reader = JSONReader.of(str);
-            if (arrayReader == null) {
-                arrayReader = reader.getObjectReader(JSONArray.class);
-            }
-            return arrayReader.readObject(reader, null, null, 0);
-        }
-
-        if (value instanceof List) {
-            return new JSONArray((List<?>) value);
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getObject(int index, Type type) {
-        Object obj = list.get(index);
-        if (type instanceof Class) {
-            return (T) TypeUtils.cast(obj, (Class) type);
-        } else {
-            String json = JSON.toJSONString(obj);
-            return JSON.parseObject(json, type);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T getObject(int index, Class<T> clazz) {
-        Object obj = list.get(index);
-        if (obj == null) {
-            return null;
-        }
-
-        if (clazz.isInstance(obj)) {
-            return (T) obj;
-        }
-
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        Function typeConvert = provider.getTypeConvert(obj.getClass(), clazz);
-        if (typeConvert != null) {
-            return (T) typeConvert.apply(obj);
-        }
-
-        String json = JSON.toJSONString(obj);
-        ObjectReader objectReader = provider.getObjectReader(clazz);
-        JSONReader jsonReader = JSONReader.of(json);
-
-        String defaultDateFormat = JSON.DEFAULT_DATE_FORMAT;
-        if (!"yyyy-MM-dd HH:mm:ss".equals(defaultDateFormat)) {
-            jsonReader
-                    .getContext()
-                    .setDateFormat(defaultDateFormat);
-        }
-
-        return (T) objectReader.readObject(jsonReader, null, null, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> List<T> toJavaList(Class<T> clazz) {
-        List<T> list = new ArrayList<>(this.size());
-
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        ObjectReader objectReader = provider.getObjectReader(clazz);
-
-        for (Object item : this) {
-            T classItem;
-            if (item instanceof Map) {
-                classItem = (T) objectReader.createInstance((Map) item, JSONReader.Feature.SupportSmartMatch.mask);
-            } else {
-                if (item == null || item.getClass() == clazz) {
-                    list.add((T) item);
-                    continue;
-                }
-
-                Function typeConvert = provider.getTypeConvert(item.getClass(), clazz);
-                if (typeConvert != null) {
-                    Object converted = typeConvert.apply(item);
-                    list.add((T) converted);
-                    continue;
-                }
-                // item is NOT null here
-                throw new com.alibaba.fastjson2.JSONException(item.getClass() + " cannot be converted to " + clazz);
-            }
-            list.add(classItem);
-        }
-
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONArray fluentAdd(Object e) {
-        list.add(e);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T toJavaObject(Class<T> clazz) {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        ObjectReader<T> objectReader = provider.getObjectReader(clazz);
-        return objectReader.createInstance(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return toJSONString(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JSONArray clone() {
-        return new JSONArray(new ArrayList<Object>(list));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return this.list.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (obj instanceof JSONArray) {
-            return this.list.equals(((JSONArray) obj).list);
-        }
-
-        return this.list.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <T> T toJavaObject(Type type) {
-        return com.alibaba.fastjson.util.TypeUtils.cast(this, type, ParserConfig.getGlobalInstance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated

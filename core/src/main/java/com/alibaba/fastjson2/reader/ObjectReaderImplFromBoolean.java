@@ -1,12 +1,11 @@
 package com.alibaba.fastjson2.reader;
 
 import com.alibaba.fastjson2.JSONReader;
-
 import java.lang.reflect.Type;
 import java.util.function.Function;
 
-public final class ObjectReaderImplFromBoolean<T>
-        extends ObjectReaderPrimitive<T> {
+public final class ObjectReaderImplFromBoolean<T> extends ObjectReaderPrimitive<T> {
+
     final Function<Boolean, T> creator;
 
     public ObjectReaderImplFromBoolean(Class<T> objectClass, Function<Boolean, T> creator) {
@@ -16,23 +15,11 @@ public final class ObjectReaderImplFromBoolean<T>
 
     @Override
     public T readJSONBObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.nextIfNull()) {
-            return null;
-        }
-
-        return creator.apply(
-                jsonReader.readBoolValue()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T readObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.nextIfNull()) {
-            return null;
-        }
-
-        return creator.apply(
-                jsonReader.readBoolValue()
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,8 +17,8 @@ import org.springframework.data.redis.serializer.SerializationException;
  * @see RedisSerializer
  * @since 2.0.2
  */
-public class GenericFastJsonRedisSerializer
-        implements RedisSerializer<Object> {
+public class GenericFastJsonRedisSerializer implements RedisSerializer<Object> {
+
     ContextAutoTypeBeforeHandler contextFilter;
 
     public GenericFastJsonRedisSerializer() {
@@ -31,25 +31,11 @@ public class GenericFastJsonRedisSerializer
 
     @Override
     public byte[] serialize(Object object) throws SerializationException {
-        if (object == null) {
-            return new byte[0];
-        }
-        try {
-            return JSON.toJSONBytes(object, SerializerFeature.WriteClassName);
-        } catch (Exception ex) {
-            throw new SerializationException("Could not serialize: " + ex.getMessage(), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object deserialize(byte[] bytes) throws SerializationException {
-        if (bytes == null || bytes.length == 0) {
-            return null;
-        }
-        try {
-            return JSON.parseObject(bytes, Object.class, contextFilter, Feature.SupportAutoType);
-        } catch (Exception ex) {
-            throw new SerializationException("Could not deserialize: " + ex.getMessage(), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

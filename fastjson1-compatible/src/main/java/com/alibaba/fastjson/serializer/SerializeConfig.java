@@ -6,26 +6,25 @@ import com.alibaba.fastjson2.JSONWriter;
 import com.alibaba.fastjson2.util.TypeUtils;
 import com.alibaba.fastjson2.writer.ObjectWriter;
 import com.alibaba.fastjson2.writer.ObjectWriterProvider;
-
 import java.io.IOException;
 import java.lang.reflect.Type;
 
 public class SerializeConfig {
+
     public static final SerializeConfig global = new SerializeConfig(null);
+
     public static final SerializeConfig globalInstance = global;
-    public static final ObjectWriterProvider DEFAULT_PROVIDER = new ObjectWriterProvider(
-            com.alibaba.fastjson.util.TypeUtils.compatibleWithFieldName
-                    ? null
-                    : com.alibaba.fastjson2.PropertyNamingStrategy.CamelCase1x
-    );
+
+    public static final ObjectWriterProvider DEFAULT_PROVIDER = new ObjectWriterProvider(com.alibaba.fastjson.util.TypeUtils.compatibleWithFieldName ? null : com.alibaba.fastjson2.PropertyNamingStrategy.CamelCase1x);
 
     public final boolean fieldBased;
+
     public PropertyNamingStrategy propertyNamingStrategy;
 
     private ObjectWriterProvider provider;
 
     public static SerializeConfig getGlobalInstance() {
-        return global;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SerializeConfig() {
@@ -42,33 +41,19 @@ public class SerializeConfig {
     }
 
     public ObjectWriterProvider getProvider() {
-        ObjectWriterProvider provider = this.provider;
-        if (provider == null) {
-            provider = DEFAULT_PROVIDER;
-        }
-
-        if (com.alibaba.fastjson.util.TypeUtils.compatibleWithFieldName
-                && provider.getNamingStrategy() == com.alibaba.fastjson2.PropertyNamingStrategy.CamelCase1x
-        ) {
-            provider.setNamingStrategy(null);
-        }
-        return provider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean put(Type type, ObjectSerializer value) {
-        ObjectWriterProvider provider = this.provider;
-        if (provider == null) {
-            provider = DEFAULT_PROVIDER;
-        }
-        return provider.register(type, new ObjectSerializerAdapter(value), fieldBased) == null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAsmEnable(boolean value) {
-        // skip
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static final class ObjectSerializerAdapter
-            implements ObjectWriter {
+    static final class ObjectSerializerAdapter implements ObjectWriter {
+
         final ObjectSerializer serializer;
 
         public ObjectSerializerAdapter(ObjectSerializer serializer) {
@@ -77,19 +62,12 @@ public class SerializeConfig {
 
         @Override
         public void write(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
-            JSONSerializer serializer = new JSONSerializer(jsonWriter);
-
-            try {
-                this.serializer.write(serializer, object, fieldName, fieldType, 0);
-            } catch (IOException e) {
-                throw new JSONException("serializer write error", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public void addFilter(Class<?> clazz, SerializeFilter filter) {
-        ObjectWriter objectWriter = getProvider().getObjectWriter(clazz);
-        objectWriter.setFilter(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Deprecated
@@ -98,31 +76,18 @@ public class SerializeConfig {
     }
 
     public ObjectSerializer getObjectWriter(Class<?> clazz) {
-        ObjectWriter objectWriter = getProvider().getObjectWriter(clazz);
-        if (objectWriter instanceof ObjectSerializer) {
-            return (ObjectSerializer) objectWriter;
-        }
-
-        return new JavaBeanSerializer(objectWriter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final ObjectSerializer get(Type type) {
-        ObjectWriter objectWriter = getProvider().getObjectWriter(type, TypeUtils.getClass(type));
-        if (objectWriter instanceof ObjectSerializer) {
-            return (ObjectSerializer) objectWriter;
-        }
-
-        return new JavaBeanSerializer(objectWriter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final ObjectSerializer createJavaBeanSerializer(Class<?> clazz) {
-        ObjectWriter objectWriter = getProvider().getCreator().createObjectWriter(clazz);
-        return new JavaBeanSerializer(objectWriter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void configEnumAsJavaBean(Class<? extends Enum>... enumClasses) {
-        for (Class<? extends Enum> enumClass : enumClasses) {
-            put(enumClass, createJavaBeanSerializer(enumClass));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

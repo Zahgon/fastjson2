@@ -9,7 +9,6 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -17,11 +16,15 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 public class LongTextParseCase {
+
     static ObjectMapper mapper = new ObjectMapper();
 
     private static String simpleResult;
+
     private static String simplePrettyResult;
+
     private static String escapeResult;
+
     private static String escapePrettyResult;
 
     static {
@@ -49,11 +52,9 @@ public class LongTextParseCase {
         map.put("p", value);
         map.put("q", value);
         map.put("r", value);
-
         simpleResult = io.github.wycst.wast.json.JSON.toJsonString(map);
         System.out.println("数据大小：" + (simpleResult.getBytes(StandardCharsets.UTF_8).length >> 10));
         simplePrettyResult = io.github.wycst.wast.json.JSON.toJsonString(map, WriteOption.FormatOut);
-
         // 随机添加转义字符
         for (int j = 1; j < 32; j++) {
             int index = ((int) (Math.random() * 10000)) % length;
@@ -61,7 +62,6 @@ public class LongTextParseCase {
         }
         escapeResult = io.github.wycst.wast.json.JSON.toJsonString(map);
         escapePrettyResult = io.github.wycst.wast.json.JSON.toJsonString(map, WriteOption.FormatOut);
-
         Map map1 = com.alibaba.fastjson2.JSON.parseObject(escapeResult, LinkedHashMap.class);
         Map map2 = io.github.wycst.wast.json.JSON.parseObject(escapeResult, LinkedHashMap.class);
         Map map3 = com.alibaba.fastjson2.JSON.parseObject(escapePrettyResult, LinkedHashMap.class);
@@ -72,92 +72,85 @@ public class LongTextParseCase {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parseObject(simpleResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson2.JSON.parseObject(simpleResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(simpleResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void wastjson(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(simpleResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void prettyFastjson1(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parseObject(simplePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void prettyFastjson2(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson2.JSON.parseObject(simplePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void prettyJackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(simplePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void prettyWastjson(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(simplePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapeFastjson1(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parseObject(escapeResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapeFastjson2(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson2.JSON.parseObject(escapeResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapeJackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(escapeResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapeWastjson(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(escapeResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapePrettyFastjson(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parseObject(escapePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapePrettyFastjson2(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson2.JSON.parseObject(escapePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapePrettyJackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(escapePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void escapePrettyWastjson(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(escapePrettyResult, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(LongTextParseCase.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.SECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

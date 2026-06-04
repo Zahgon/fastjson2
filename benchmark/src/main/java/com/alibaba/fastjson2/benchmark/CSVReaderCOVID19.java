@@ -12,7 +12,6 @@ import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
 import org.openjdk.jmh.runner.options.TimeValue;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -20,8 +19,11 @@ import java.io.InputStreamReader;
 import java.util.concurrent.TimeUnit;
 
 public class CSVReaderCOVID19 {
+
     static final String file = "csv/COVID-19_Public_Therapeutic_Locator.csv";
+
     static byte[] byteArray;
+
     static {
         try (InputStream is = EishayParseBinary.class.getClassLoader().getResourceAsStream(file)) {
             String str = IOUtils.toString(is, "UTF-8");
@@ -33,31 +35,15 @@ public class CSVReaderCOVID19 {
 
     @Benchmark
     public void fastjson2(Blackhole BH) throws IOException {
-        CSVReader.of(new ByteArrayInputStream(byteArray))
-                .readLineObjectAll(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void csvReader(Blackhole BH) throws IOException {
-        CsvReader csvReader = new CsvReader(new InputStreamReader(new ByteArrayInputStream(byteArray)));
-        while (true) {
-            if (!csvReader.readRecord()) {
-                break;
-            }
-            String[] line = csvReader.getValues();
-            BH.consume(line);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(CSVReaderCOVID19.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .measurementTime(TimeValue.seconds(30))
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

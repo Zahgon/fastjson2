@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2.util;
 
 import com.alibaba.fastjson2.JSONObject;
-
 import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
@@ -9,9 +8,10 @@ import java.util.Map;
 /**
  * @since 2.0.34
  */
-public class MapMultiValueType<T extends Map>
-        implements Type {
+public class MapMultiValueType<T extends Map> implements Type {
+
     private final Class<T> mapType;
+
     private final Map<String, Type> valueTypes = new HashMap<>();
 
     MapMultiValueType(Class<T> mapType, String name, Type type) {
@@ -25,33 +25,26 @@ public class MapMultiValueType<T extends Map>
     }
 
     public Class<T> getMapType() {
-        return mapType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getType(String name) {
-        return this.valueTypes.get(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MapMultiValueType<JSONObject> of(String name, Type type) {
-        return new MapMultiValueType<>(JSONObject.class, name, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static MapMultiValueType<JSONObject> of(Map<String, Type> types) {
-        return new MapMultiValueType<>(JSONObject.class, types);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T extends Map> MapMultiValueType<T> of(
-            Class<T> mapType,
-            String name,
-            Type type
-    ) {
-        return new MapMultiValueType<>(mapType, name, type);
+    public static <T extends Map> MapMultiValueType<T> of(Class<T> mapType, String name, Type type) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static <T extends Map> MapMultiValueType<T> of(
-            Class<T> mapType,
-            Map<String, Type> types
-    ) {
-        return new MapMultiValueType<>(mapType, types);
+    public static <T extends Map> MapMultiValueType<T> of(Class<T> mapType, Map<String, Type> types) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

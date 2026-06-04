@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2.introspect;
 
 import com.alibaba.fastjson2.JSONException;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.lang.reflect.Type;
@@ -17,17 +16,31 @@ import java.lang.reflect.Type;
  * deserialization operations.
  * </p>
  */
-public abstract class FieldAccessor
-        implements PropertyAccessor {
-    /** The underlying Field object being accessed */
+public abstract class FieldAccessor implements PropertyAccessor {
+
+    /**
+     * The underlying Field object being accessed
+     */
     protected final Field field;
-    /** The name of the field */
+
+    /**
+     * The name of the field
+     */
     protected final String fieldName;
-    /** The runtime class of the field */
+
+    /**
+     * The runtime class of the field
+     */
     protected final Class<?> propertyClass;
-    /** The generic type of the field */
+
+    /**
+     * The generic type of the field
+     */
     protected final Type propertyType;
-    /** Flag indicating whether the field supports setting values */
+
+    /**
+     * Flag indicating whether the field supports setting values
+     */
     protected final boolean supportSet;
 
     /**
@@ -50,37 +63,37 @@ public abstract class FieldAccessor
      * @return the Field object
      */
     public final Field field() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Class<?> propertyClass() {
-        return propertyClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final Type propertyType() {
-        return propertyType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final String name() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean supportGet() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public final boolean supportSet() {
-        return supportSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return field.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -90,7 +103,7 @@ public abstract class FieldAccessor
      * @return a JSONException with details about the getter error
      */
     final JSONException errorForGet(Throwable e) {
-        return new JSONException(field.toString().concat(" get error"), e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,6 +113,6 @@ public abstract class FieldAccessor
      * @return a JSONException with details about the setter error
      */
     final JSONException errorForSet(Throwable e) {
-        return new JSONException(field.toString().concat(" set error"), e);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

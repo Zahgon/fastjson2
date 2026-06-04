@@ -6,17 +6,18 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.lang.invoke.*;
 import java.lang.reflect.Field;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
-
 import static com.alibaba.fastjson2.util.JDKUtils.UNSAFE;
 
 public class StringCreateBenchmark {
+
     static final BiFunction<char[], Boolean, String> STRING_CREATOR = getStringCreator();
+
     static final char[] chars = new char[128];
+
     static long valueOffset;
 
     static {
@@ -30,80 +31,38 @@ public class StringCreateBenchmark {
     }
 
     public static BiFunction<char[], Boolean, String> getStringCreator() {
-        try {
-            MethodHandles.Lookup caller = MethodHandles.lookup().in(String.class);
-            Field modes = MethodHandles.Lookup.class.getDeclaredField("allowedModes");
-            modes.setAccessible(true);
-            modes.setInt(caller, -1);   // -1 == Lookup.TRUSTED
-            // create handle for shared String constructor
-            MethodHandle handle = caller.findConstructor(
-                    String.class,
-                    MethodType.methodType(void.class, char[].class, boolean.class)
-            );
-
-            CallSite callSite = LambdaMetafactory.metafactory(
-                    caller,
-                    "apply",
-                    MethodType.methodType(BiFunction.class),
-                    handle.type().generic(),
-                    handle,
-                    handle.type()
-            );
-            return (BiFunction) callSite.getTarget().invokeExact();
-        } catch (Throwable e) {
-            throw new RuntimeException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public String creator() {
-        return STRING_CREATOR.apply(chars, Boolean.TRUE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public String newString() {
-        return new String(chars);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public String unsafe() throws Exception {
-        String str = (String) UNSAFE.allocateInstance(String.class);
-        UNSAFE.putObject(str, valueOffset, chars);
-        return str;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void creator_benchmark() {
-        long start = System.currentTimeMillis();
-        for (int i = 0; i < 1000_000_000; i++) {
-            creator();
-        }
-        long millis = System.currentTimeMillis() - start;
-        System.out.println("creator : " + millis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void new_benchmark() throws Exception {
-        long start = System.currentTimeMillis();
-        for (int i = 0; i < 1000_000; i++) {
-            unsafe();
-        }
-        long millis = System.currentTimeMillis() - start;
-        System.out.println("new : " + millis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Test
     public void test_benchmark() throws Exception {
-        for (int i = 0; i < 10; i++) {
-            new_benchmark();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(StringCreateBenchmark.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

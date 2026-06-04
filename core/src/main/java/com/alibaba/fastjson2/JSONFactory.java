@@ -13,7 +13,6 @@ import com.alibaba.fastjson2.util.TypeUtils;
 import com.alibaba.fastjson2.writer.ObjectWriter;
 import com.alibaba.fastjson2.writer.ObjectWriterCreator;
 import com.alibaba.fastjson2.writer.ObjectWriterProvider;
-
 import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.time.ZoneId;
@@ -29,19 +28,16 @@ import java.util.function.Supplier;
  * @since 2.0.59
  */
 public final class JSONFactory {
+
     public static final class Conf {
+
         static final Properties DEFAULT_PROPERTIES;
 
         static {
             Properties properties = new Properties();
-
             ClassLoader cl = Thread.currentThread().getContextClassLoader();
-
             final String resourceFile = "fastjson2.properties";
-
-            InputStream inputStream = cl != null
-                    ? cl.getResourceAsStream(resourceFile)
-                    : ClassLoader.getSystemResourceAsStream(resourceFile);
+            InputStream inputStream = cl != null ? cl.getResourceAsStream(resourceFile) : ClassLoader.getSystemResourceAsStream(resourceFile);
             if (inputStream != null) {
                 try {
                     properties.load(inputStream);
@@ -54,60 +50,84 @@ public final class JSONFactory {
         }
 
         public static String getProperty(String key) {
-            return DEFAULT_PROPERTIES.getProperty(key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
+
     static volatile Throwable initErrorLast;
 
     public static final String CREATOR;
 
     public static final String PROPERTY_DENY_PROPERTY = "fastjson2.parser.deny";
+
     public static final String PROPERTY_AUTO_TYPE_ACCEPT = "fastjson2.autoTypeAccept";
+
     public static final String PROPERTY_AUTO_TYPE_HANDLER = "fastjson2.autoTypeHandler";
+
     public static final String PROPERTY_AUTO_TYPE_BEFORE_HANDLER = "fastjson2.autoTypeBeforeHandler";
 
     static boolean useJacksonAnnotation;
+
     static boolean useGsonAnnotation;
 
     public static String getProperty(String key) {
-        return Conf.getProperty(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static long defaultReaderFeatures;
+
     static String defaultReaderFormat;
+
     static ZoneId defaultReaderZoneId;
 
     static long defaultWriterFeatures;
+
     static String defaultWriterFormat;
+
     static ZoneId defaultWriterZoneId;
+
     static boolean defaultWriterAlphabetic;
+
     static boolean defaultSkipTransient;
+
     static final boolean disableReferenceDetect;
+
     static final boolean disableArrayMapping;
+
     static final boolean disableJSONB;
+
     static final boolean disableAutoType;
+
     static final boolean disableSmartMatch;
 
     static Supplier<Map> defaultObjectSupplier;
+
     static Supplier<List> defaultArraySupplier;
 
     static final NameCacheEntry[] NAME_CACHE = new NameCacheEntry[8192];
+
     static final NameCacheEntry2[] NAME_CACHE2 = new NameCacheEntry2[8192];
 
     static int defaultDecimalMaxScale = 2048;
+
     static int defaultMaxLevel;
+
     public static final PropertyAccessorFactory PROPERTY_ACCESSOR_FACTORY;
 
     interface JSONReaderUTF8Creator {
+
         JSONReader create(JSONReader.Context ctx, String str, byte[] bytes, int offset, int length);
     }
 
     interface JSONReaderUTF16Creator {
+
         JSONReader create(JSONReader.Context ctx, String str, char[] chars, int offset, int length);
     }
 
     static final class NameCacheEntry {
+
         final String name;
+
         final long value;
 
         public NameCacheEntry(String name, long value) {
@@ -117,8 +137,11 @@ public final class JSONFactory {
     }
 
     static final class NameCacheEntry2 {
+
         final String name;
+
         final long value0;
+
         final long value1;
 
         public NameCacheEntry2(String name, long value0, long value1) {
@@ -128,39 +151,13 @@ public final class JSONFactory {
         }
     }
 
-    static final char[] CA = new char[]{
-            'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H',
-            'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P',
-            'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X',
-            'Y', 'Z', 'a', 'b', 'c', 'd', 'e', 'f',
-            'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n',
-            'o', 'p', 'q', 'r', 's', 't', 'u', 'v',
-            'w', 'x', 'y', 'z', '0', '1', '2', '3',
-            '4', '5', '6', '7', '8', '9', '+', '/'
-    };
+    static final char[] CA = new char[] { 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '/' };
 
-    static final int[] DIGITS2 = new int[]{
-            +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0,
-            +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0,
-            +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0,
-            +0, +1, +2, +3, +4, +5, +6, +7, +8, +9, +0, +0, +0, +0, +0, +0,
-            +0, 10, 11, 12, 13, 14, 15, +0, +0, +0, +0, +0, +0, +0, +0, +0,
-            +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0,
-            +0, 10, 11, 12, 13, 14, 15
-    };
+    static final int[] DIGITS2 = new int[] { +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +1, +2, +3, +4, +5, +6, +7, +8, +9, +0, +0, +0, +0, +0, +0, +0, 10, 11, 12, 13, 14, 15, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, +0, 10, 11, 12, 13, 14, 15 };
 
-    static final float[] FLOAT_10_POW = {
-            1.0e0f, 1.0e1f, 1.0e2f, 1.0e3f, 1.0e4f, 1.0e5f,
-            1.0e6f, 1.0e7f, 1.0e8f, 1.0e9f, 1.0e10f
-    };
+    static final float[] FLOAT_10_POW = { 1.0e0f, 1.0e1f, 1.0e2f, 1.0e3f, 1.0e4f, 1.0e5f, 1.0e6f, 1.0e7f, 1.0e8f, 1.0e9f, 1.0e10f };
 
-    static final double[] DOUBLE_10_POW = {
-            1.0e0, 1.0e1, 1.0e2, 1.0e3, 1.0e4,
-            1.0e5, 1.0e6, 1.0e7, 1.0e8, 1.0e9,
-            1.0e10, 1.0e11, 1.0e12, 1.0e13, 1.0e14,
-            1.0e15, 1.0e16, 1.0e17, 1.0e18, 1.0e19,
-            1.0e20, 1.0e21, 1.0e22
-    };
+    static final double[] DOUBLE_10_POW = { 1.0e0, 1.0e1, 1.0e2, 1.0e3, 1.0e4, 1.0e5, 1.0e6, 1.0e7, 1.0e8, 1.0e9, 1.0e10, 1.0e11, 1.0e12, 1.0e13, 1.0e14, 1.0e15, 1.0e16, 1.0e17, 1.0e18, 1.0e19, 1.0e20, 1.0e21, 1.0e22 };
 
     static {
         Properties properties = Conf.DEFAULT_PROPERTIES;
@@ -169,29 +166,23 @@ public final class JSONFactory {
             if (property != null) {
                 property = property.trim();
             }
-
             if (property == null || property.isEmpty()) {
                 property = properties.getProperty("fastjson2.creator");
                 if (property != null) {
                     property = property.trim();
                 }
             }
-
             CREATOR = property == null ? "asm" : property;
         }
         {
-            boolean disableReferenceDetect0 = false,
-                    disableArrayMapping0 = false,
-                    disableJSONB0 = false,
-                    disableAutoType0 = false,
-                    disableSmartMatch0 = false;
+            boolean disableReferenceDetect0 = false, disableArrayMapping0 = false, disableJSONB0 = false, disableAutoType0 = false, disableSmartMatch0 = false;
             String features = System.getProperty("fastjson2.features");
             if (features == null) {
                 features = getProperty("fastjson2.features");
             }
             if (features != null) {
                 for (String feature : features.split(",")) {
-                    switch (feature) {
+                    switch(feature) {
                         case "disableReferenceDetect":
                             disableReferenceDetect0 = true;
                             break;
@@ -212,14 +203,12 @@ public final class JSONFactory {
                     }
                 }
             }
-
             disableReferenceDetect = disableReferenceDetect0;
             disableArrayMapping = disableArrayMapping0;
             disableJSONB = disableJSONB0;
             disableAutoType = disableAutoType0;
             disableSmartMatch = disableSmartMatch0;
         }
-
         useJacksonAnnotation = getPropertyBool(properties, "fastjson2.useJacksonAnnotation", true);
         useGsonAnnotation = getPropertyBool(properties, "fastjson2.useGsonAnnotation", true);
         defaultWriterAlphabetic = getPropertyBool(properties, "fastjson2.writer.alphabetic", true);
@@ -243,7 +232,6 @@ public final class JSONFactory {
 
     private static boolean getPropertyBool(Properties properties, String name, boolean defaultValue) {
         boolean propertyValue = defaultValue;
-
         String property = System.getProperty(name);
         if (property != null) {
             property = property.trim();
@@ -263,13 +251,11 @@ public final class JSONFactory {
                 }
             }
         }
-
         return propertyValue;
     }
 
     private static int getPropertyInt(Properties properties, String name, int defaultValue) {
         int propertyValue = defaultValue;
-
         String property = System.getProperty(name);
         if (property != null) {
             property = property.trim();
@@ -285,45 +271,41 @@ public final class JSONFactory {
         } catch (NumberFormatException ignored) {
             // ignore
         }
-
         return propertyValue;
     }
 
     public static boolean isUseJacksonAnnotation() {
-        return useJacksonAnnotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isUseGsonAnnotation() {
-        return useGsonAnnotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setUseJacksonAnnotation(boolean useJacksonAnnotation) {
-        JSONFactory.useJacksonAnnotation = useJacksonAnnotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setUseGsonAnnotation(boolean useGsonAnnotation) {
-        JSONFactory.useGsonAnnotation = useGsonAnnotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static volatile boolean jsonFieldDefaultValueCompatMode;
 
     public static boolean isJSONFieldDefaultValueCompatMode() {
-        return jsonFieldDefaultValueCompatMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setJSONFieldDefaultValueCompatMode(boolean compatMode) {
-        jsonFieldDefaultValueCompatMode = compatMode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int getDefaultMaxLevel() {
-        return defaultMaxLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void setDefaultMaxLevel(int maxLevel) {
-        if (maxLevel <= 0) {
-            throw new IllegalArgumentException("maxLevel must be positive, maxLevel " + maxLevel);
-        }
-        JSONFactory.defaultMaxLevel = maxLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final CacheItem[] CACHE_ITEMS;
@@ -337,24 +319,27 @@ public final class JSONFactory {
     }
 
     static final int CACHE_THRESHOLD = 1024 * 1024 * 8;
-    static final AtomicReferenceFieldUpdater<CacheItem, char[]> CHARS_UPDATER
-            = AtomicReferenceFieldUpdater.newUpdater(CacheItem.class, char[].class, "chars");
-    static final AtomicReferenceFieldUpdater<CacheItem, byte[]> BYTES_UPDATER
-            = AtomicReferenceFieldUpdater.newUpdater(CacheItem.class, byte[].class, "bytes");
+
+    static final AtomicReferenceFieldUpdater<CacheItem, char[]> CHARS_UPDATER = AtomicReferenceFieldUpdater.newUpdater(CacheItem.class, char[].class, "chars");
+
+    static final AtomicReferenceFieldUpdater<CacheItem, byte[]> BYTES_UPDATER = AtomicReferenceFieldUpdater.newUpdater(CacheItem.class, byte[].class, "bytes");
 
     static final class CacheItem {
+
         volatile char[] chars;
+
         volatile byte[] bytes;
     }
 
     static final ObjectWriterProvider defaultObjectWriterProvider = new ObjectWriterProvider();
+
     static final ObjectReaderProvider defaultObjectReaderProvider = new ObjectReaderProvider();
 
     static final JSONPathCompiler defaultJSONPathCompiler;
 
     static {
         JSONPathCompilerReflect compiler = null;
-        switch (JSONFactory.CREATOR) {
+        switch(JSONFactory.CREATOR) {
             case "reflect":
             case "lambda":
                 compiler = JSONPathCompilerReflect.INSTANCE;
@@ -376,12 +361,15 @@ public final class JSONFactory {
     }
 
     static final ThreadLocal<ObjectReaderCreator> readerCreatorLocal = new ThreadLocal<>();
+
     static final ThreadLocal<ObjectReaderProvider> readerProviderLocal = new ThreadLocal<>();
+
     static final ThreadLocal<ObjectWriterCreator> writerCreatorLocal = new ThreadLocal<>();
 
     static final ThreadLocal<JSONPathCompiler> jsonPathCompilerLocal = new ThreadLocal<>();
 
     static final ObjectReader<JSONArray> ARRAY_READER = JSONFactory.getDefaultObjectReaderProvider().getObjectReader(JSONArray.class);
+
     static final ObjectReader<JSONObject> OBJECT_READER = JSONFactory.getDefaultObjectReaderProvider().getObjectReader(JSONObject.class);
 
     static final byte[] NIBBLES;
@@ -421,7 +409,7 @@ public final class JSONFactory {
      * @since 2.0.15
      */
     public static void setDefaultObjectSupplier(Supplier<Map> objectSupplier) {
-        defaultObjectSupplier = objectSupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -431,7 +419,7 @@ public final class JSONFactory {
      * @since 2.0.15
      */
     public static void setDefaultArraySupplier(Supplier<List> arraySupplier) {
-        defaultArraySupplier = arraySupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -440,7 +428,7 @@ public final class JSONFactory {
      * @return the supplier for creating Map instances
      */
     public static Supplier<Map> getDefaultObjectSupplier() {
-        return defaultObjectSupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -449,7 +437,7 @@ public final class JSONFactory {
      * @return the supplier for creating List instances
      */
     public static Supplier<List> getDefaultArraySupplier() {
-        return defaultArraySupplier;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -458,7 +446,7 @@ public final class JSONFactory {
      * @return a new JSONWriter.Context instance
      */
     public static JSONWriter.Context createWriteContext() {
-        return new JSONWriter.Context(defaultObjectWriterProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -469,9 +457,7 @@ public final class JSONFactory {
      * @return a new JSONWriter.Context instance
      */
     public static JSONWriter.Context createWriteContext(ObjectWriterProvider provider, JSONWriter.Feature... features) {
-        JSONWriter.Context context = new JSONWriter.Context(provider);
-        context.config(features);
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -481,7 +467,7 @@ public final class JSONFactory {
      * @return a new JSONWriter.Context instance
      */
     public static JSONWriter.Context createWriteContext(JSONWriter.Feature... features) {
-        return new JSONWriter.Context(defaultObjectWriterProvider, features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -490,8 +476,7 @@ public final class JSONFactory {
      * @return a new JSONReader.Context instance
      */
     public static JSONReader.Context createReadContext() {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        return new JSONReader.Context(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -501,8 +486,7 @@ public final class JSONFactory {
      * @return a new JSONReader.Context instance
      */
     public static JSONReader.Context createReadContext(long features) {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        return new JSONReader.Context(provider, features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -512,84 +496,39 @@ public final class JSONFactory {
      * @return a new JSONReader.Context instance
      */
     public static JSONReader.Context createReadContext(JSONReader.Feature... features) {
-        JSONReader.Context context = new JSONReader.Context(
-                JSONFactory.getDefaultObjectReaderProvider()
-        );
-        for (int i = 0; i < features.length; i++) {
-            context.features |= features[i].mask;
-        }
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JSONReader.Context createReadContext(Filter filter, JSONReader.Feature... features) {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        JSONReader.Context context = new JSONReader.Context(provider);
-
-        if (filter instanceof JSONReader.AutoTypeBeforeHandler) {
-            context.autoTypeBeforeHandler = (JSONReader.AutoTypeBeforeHandler) filter;
-        }
-
-        if (filter instanceof ExtraProcessor) {
-            context.extraProcessor = (ExtraProcessor) filter;
-        }
-
-        for (int i = 0; i < features.length; i++) {
-            context.features |= features[i].mask;
-        }
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JSONReader.Context createReadContext(ObjectReaderProvider provider, JSONReader.Feature... features) {
-        if (provider == null) {
-            provider = getDefaultObjectReaderProvider();
-        }
-
-        JSONReader.Context context = new JSONReader.Context(provider);
-        context.config(features);
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JSONReader.Context createReadContext(SymbolTable symbolTable) {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        return new JSONReader.Context(provider, symbolTable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JSONReader.Context createReadContext(SymbolTable symbolTable, JSONReader.Feature... features) {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        JSONReader.Context context = new JSONReader.Context(provider, symbolTable);
-        context.config(features);
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static JSONReader.Context createReadContext(Supplier<Map> objectSupplier, JSONReader.Feature... features) {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        JSONReader.Context context = new JSONReader.Context(provider);
-        context.setObjectSupplier(objectSupplier);
-        context.config(features);
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public static JSONReader.Context createReadContext(
-            Supplier<Map> objectSupplier,
-            Supplier<List> arraySupplier,
-            JSONReader.Feature... features
-    ) {
-        ObjectReaderProvider provider = JSONFactory.getDefaultObjectReaderProvider();
-        JSONReader.Context context = new JSONReader.Context(provider);
-        context.setObjectSupplier(objectSupplier);
-        context.setArraySupplier(arraySupplier);
-        context.config(features);
-        return context;
+    public static JSONReader.Context createReadContext(Supplier<Map> objectSupplier, Supplier<List> arraySupplier, JSONReader.Feature... features) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectReader getObjectReader(Type type, long features) {
-        return getDefaultObjectReaderProvider()
-                .getObjectReader(type, JSONReader.Feature.FieldBased.isEnabled(features));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static ObjectWriter getObjectWriter(Type type, long features) {
-        return getDefaultObjectWriterProvider()
-                .getObjectWriter(type, TypeUtils.getClass(type), JSONWriter.Feature.FieldBased.isEnabled(features));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -598,7 +537,7 @@ public final class JSONFactory {
      * @return the default ObjectWriterProvider instance
      */
     public static ObjectWriterProvider getDefaultObjectWriterProvider() {
-        return defaultObjectWriterProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -607,12 +546,7 @@ public final class JSONFactory {
      * @return the default ObjectReaderProvider instance
      */
     public static ObjectReaderProvider getDefaultObjectReaderProvider() {
-        ObjectReaderProvider providerLocal = readerProviderLocal.get();
-        if (providerLocal != null) {
-            return providerLocal;
-        }
-
-        return defaultObjectReaderProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -621,12 +555,7 @@ public final class JSONFactory {
      * @return the default JSONPathCompiler instance
      */
     public static JSONPathCompiler getDefaultJSONPathCompiler() {
-        JSONPathCompiler compilerLocal = jsonPathCompilerLocal.get();
-        if (compilerLocal != null) {
-            return compilerLocal;
-        }
-
-        return defaultJSONPathCompiler;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -635,7 +564,7 @@ public final class JSONFactory {
      * @param creator the ObjectReaderCreator to set
      */
     public static void setContextReaderCreator(ObjectReaderCreator creator) {
-        readerCreatorLocal.set(creator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -644,7 +573,7 @@ public final class JSONFactory {
      * @param creator the ObjectReaderProvider to set
      */
     public static void setContextObjectReaderProvider(ObjectReaderProvider creator) {
-        readerProviderLocal.set(creator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -653,7 +582,7 @@ public final class JSONFactory {
      * @return the ObjectReaderCreator for the current thread, or null if not set
      */
     public static ObjectReaderCreator getContextReaderCreator() {
-        return readerCreatorLocal.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -662,7 +591,7 @@ public final class JSONFactory {
      * @param compiler the JSONPathCompiler to set
      */
     public static void setContextJSONPathCompiler(JSONPathCompiler compiler) {
-        jsonPathCompilerLocal.set(compiler);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -671,7 +600,7 @@ public final class JSONFactory {
      * @param creator the ObjectWriterCreator to set
      */
     public static void setContextWriterCreator(ObjectWriterCreator creator) {
-        writerCreatorLocal.set(creator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -680,10 +609,11 @@ public final class JSONFactory {
      * @return the ObjectWriterCreator for the current thread, or null if not set
      */
     public static ObjectWriterCreator getContextWriterCreator() {
-        return writerCreatorLocal.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public interface JSONPathCompiler {
+
         JSONPath compile(Class objectClass, JSONPath path);
     }
 
@@ -693,7 +623,7 @@ public final class JSONFactory {
      * @return the default reader features as a long value
      */
     public static long getDefaultReaderFeatures() {
-        return defaultReaderFeatures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -702,7 +632,7 @@ public final class JSONFactory {
      * @return the default ZoneId for readers
      */
     public static ZoneId getDefaultReaderZoneId() {
-        return defaultReaderZoneId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -711,7 +641,7 @@ public final class JSONFactory {
      * @return the default format string for readers
      */
     public static String getDefaultReaderFormat() {
-        return defaultReaderFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -720,7 +650,7 @@ public final class JSONFactory {
      * @return the default writer features as a long value
      */
     public static long getDefaultWriterFeatures() {
-        return defaultWriterFeatures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -729,7 +659,7 @@ public final class JSONFactory {
      * @return the default ZoneId for writers
      */
     public static ZoneId getDefaultWriterZoneId() {
-        return defaultWriterZoneId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -738,7 +668,7 @@ public final class JSONFactory {
      * @return the default format string for writers
      */
     public static String getDefaultWriterFormat() {
-        return defaultWriterFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -747,7 +677,7 @@ public final class JSONFactory {
      * @return true if alphabetic ordering is enabled, false otherwise
      */
     public static boolean isDefaultWriterAlphabetic() {
-        return defaultWriterAlphabetic;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -756,8 +686,7 @@ public final class JSONFactory {
      * @param defaultWriterAlphabetic true to enable alphabetic ordering, false to disable
      */
     public static void setDefaultWriterAlphabetic(boolean defaultWriterAlphabetic) {
-        JSONFactory.defaultWriterAlphabetic = defaultWriterAlphabetic;
-        defaultObjectWriterProvider.setAlphabetic(defaultWriterAlphabetic);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -766,7 +695,7 @@ public final class JSONFactory {
      * @return true if reference detection is disabled, false otherwise
      */
     public static boolean isDisableReferenceDetect() {
-        return disableReferenceDetect;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -775,7 +704,7 @@ public final class JSONFactory {
      * @return true if auto type is disabled, false otherwise
      */
     public static boolean isDisableAutoType() {
-        return disableAutoType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -784,7 +713,7 @@ public final class JSONFactory {
      * @return true if JSONB is disabled, false otherwise
      */
     public static boolean isDisableJSONB() {
-        return disableJSONB;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -793,7 +722,7 @@ public final class JSONFactory {
      * @return true if array mapping is disabled, false otherwise
      */
     public static boolean isDisableArrayMapping() {
-        return disableArrayMapping;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -802,8 +731,7 @@ public final class JSONFactory {
      * @param disableReferenceDetect true to disable reference detection, false to enable
      */
     public static void setDisableReferenceDetect(boolean disableReferenceDetect) {
-        defaultObjectWriterProvider.setDisableReferenceDetect(disableReferenceDetect);
-        defaultObjectReaderProvider.setDisableReferenceDetect(disableReferenceDetect);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -812,8 +740,7 @@ public final class JSONFactory {
      * @param disableArrayMapping true to disable array mapping, false to enable
      */
     public static void setDisableArrayMapping(boolean disableArrayMapping) {
-        defaultObjectWriterProvider.setDisableArrayMapping(disableArrayMapping);
-        defaultObjectReaderProvider.setDisableArrayMapping(disableArrayMapping);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -822,8 +749,7 @@ public final class JSONFactory {
      * @param disableJSONB true to disable JSONB, false to enable
      */
     public static void setDisableJSONB(boolean disableJSONB) {
-        defaultObjectWriterProvider.setDisableJSONB(disableJSONB);
-        defaultObjectReaderProvider.setDisableJSONB(disableJSONB);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -832,8 +758,7 @@ public final class JSONFactory {
      * @param disableAutoType true to disable auto type, false to enable
      */
     public static void setDisableAutoType(boolean disableAutoType) {
-        defaultObjectWriterProvider.setDisableAutoType(disableAutoType);
-        defaultObjectReaderProvider.setDisableAutoType(disableAutoType);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -842,7 +767,7 @@ public final class JSONFactory {
      * @return true if smart matching is disabled, false otherwise
      */
     public static boolean isDisableSmartMatch() {
-        return disableSmartMatch;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -851,7 +776,7 @@ public final class JSONFactory {
      * @param disableSmartMatch true to disable smart matching, false to enable
      */
     public static void setDisableSmartMatch(boolean disableSmartMatch) {
-        defaultObjectReaderProvider.setDisableSmartMatch(disableSmartMatch);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -860,7 +785,7 @@ public final class JSONFactory {
      * @return true if transient fields are skipped, false otherwise
      */
     public static boolean isDefaultSkipTransient() {
-        return defaultSkipTransient;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -869,7 +794,6 @@ public final class JSONFactory {
      * @param skipTransient true to skip transient fields, false to include them
      */
     public static void setDefaultSkipTransient(boolean skipTransient) {
-        JSONFactory.defaultSkipTransient = skipTransient;
-        defaultObjectWriterProvider.setSkipTransient(skipTransient);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

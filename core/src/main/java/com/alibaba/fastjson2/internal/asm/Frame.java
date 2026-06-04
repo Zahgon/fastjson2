@@ -31,52 +31,74 @@ package com.alibaba.fastjson2.internal.asm;
  * @author Eric Bruneton
  */
 class Frame {
+
     // Constants used in the StackMapTable attribute.
     // See https://docs.oracle.com/javase/specs/jvms/se9/html/jvms-4.html#jvms-4.7.4.
-
     static final int SAME_FRAME = 0;
+
     static final int SAME_LOCALS_1_STACK_ITEM_FRAME = 64;
-//    static final int RESERVED = 128;
+
+    //    static final int RESERVED = 128;
     static final int SAME_LOCALS_1_STACK_ITEM_FRAME_EXTENDED = 247;
+
     static final int CHOP_FRAME = 248;
+
     static final int SAME_FRAME_EXTENDED = 251;
+
     static final int APPEND_FRAME = 252;
+
     static final int FULL_FRAME = 255;
 
     static final int ITEM_TOP = 0;
+
     static final int ITEM_INTEGER = 1;
+
     static final int ITEM_FLOAT = 2;
+
     static final int ITEM_DOUBLE = 3;
+
     static final int ITEM_LONG = 4;
+
     static final int ITEM_NULL = 5;
+
     static final int ITEM_UNINITIALIZED_THIS = 6;
+
     static final int ITEM_OBJECT = 7;
+
     static final int ITEM_UNINITIALIZED = 8;
+
     // Additional, ASM specific constants used in abstract types below.
     static final int ITEM_ASM_BOOLEAN = 9;
+
     static final int ITEM_ASM_BYTE = 10;
+
     static final int ITEM_ASM_CHAR = 11;
+
     static final int ITEM_ASM_SHORT = 12;
 
     // The size and offset in bits of each field of an abstract type.
-
     static final int DIM_SIZE = 6;
+
     static final int KIND_SIZE = 4;
+
     static final int FLAGS_SIZE = 2;
+
     static final int VALUE_SIZE = 32 - DIM_SIZE - KIND_SIZE - FLAGS_SIZE;
 
     static final int DIM_SHIFT = KIND_SIZE + FLAGS_SIZE + VALUE_SIZE;
+
     static final int KIND_SHIFT = FLAGS_SIZE + VALUE_SIZE;
+
     static final int FLAGS_SHIFT = VALUE_SIZE;
 
     // Bitmasks to get each field of an abstract type.
-
     static final int DIM_MASK = ((1 << DIM_SIZE) - 1) << DIM_SHIFT;
+
     static final int KIND_MASK = ((1 << KIND_SIZE) - 1) << KIND_SHIFT;
+
     static final int VALUE_MASK = (1 << VALUE_SIZE) - 1;
 
     // Constants to manipulate the DIM field of an abstract type.
-
     private static final int ARRAY_OF = +1 << DIM_SHIFT;
 
     /**
@@ -85,15 +107,17 @@ class Frame {
     static final int ELEMENT_OF = -1 << DIM_SHIFT;
 
     // Possible values for the KIND field of an abstract type.
-
     static final int CONSTANT_KIND = 1 << KIND_SHIFT;
+
     static final int REFERENCE_KIND = 2 << KIND_SHIFT;
+
     static final int UNINITIALIZED_KIND = 3 << KIND_SHIFT;
+
     static final int LOCAL_KIND = 4 << KIND_SHIFT;
+
     static final int STACK_KIND = 5 << KIND_SHIFT;
 
     // Possible flags for the FLAGS field of an abstract type.
-
     /**
      * A flag used for LOCAL_KIND and STACK_KIND abstract types, indicating that if the resolved,
      * concrete type is LONG or DOUBLE, TOP should be used instead (because the value has been
@@ -102,23 +126,31 @@ class Frame {
     private static final int TOP_IF_LONG_OR_DOUBLE_FLAG = 1 << FLAGS_SHIFT;
 
     // Useful predefined abstract types (all the possible CONSTANT_KIND types).
-
     private static final int TOP = CONSTANT_KIND | ITEM_TOP;
+
     private static final int BOOLEAN = CONSTANT_KIND | ITEM_ASM_BOOLEAN;
+
     private static final int BYTE = CONSTANT_KIND | ITEM_ASM_BYTE;
+
     private static final int CHAR = CONSTANT_KIND | ITEM_ASM_CHAR;
+
     private static final int SHORT = CONSTANT_KIND | ITEM_ASM_SHORT;
+
     private static final int INTEGER = CONSTANT_KIND | ITEM_INTEGER;
+
     private static final int FLOAT = CONSTANT_KIND | ITEM_FLOAT;
+
     private static final int LONG = CONSTANT_KIND | ITEM_LONG;
+
     private static final int DOUBLE = CONSTANT_KIND | ITEM_DOUBLE;
+
     private static final int NULL = CONSTANT_KIND | ITEM_NULL;
+
     private static final int UNINITIALIZED_THIS = CONSTANT_KIND | ITEM_UNINITIALIZED_THIS;
 
     // -----------------------------------------------------------------------------------------------
     // Instance fields
     // -----------------------------------------------------------------------------------------------
-
     /**
      * The basic block to which these input and output stack map frames correspond.
      */
@@ -177,7 +209,6 @@ class Frame {
     // -----------------------------------------------------------------------------------------------
     // Constructor
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Constructs a new Frame.
      *
@@ -186,20 +217,20 @@ class Frame {
     Frame(final Label owner) {
         this.owner = owner;
     }
-//
-//    /**
-//     * Returns the abstract type corresponding to the internal name of a class.
-//     *
-//     * @param symbolTable  the type table to use to lookup and store type {@link Symbol}.
-//     * @param internalName the internal name of a class. This must <i>not</i> be an array type
-//     *                     descriptor.
-//     * @return the abstract type value corresponding to the given internal name.
-//     */
-//    static int getAbstractTypeFromInternalName(
-//            final SymbolTable symbolTable, final String internalName) {
-//        return REFERENCE_KIND | symbolTable.addType(internalName);
-//    }
 
+    //
+    //    /**
+    //     * Returns the abstract type corresponding to the internal name of a class.
+    //     *
+    //     * @param symbolTable  the type table to use to lookup and store type {@link Symbol}.
+    //     * @param internalName the internal name of a class. This must <i>not</i> be an array type
+    //     *                     descriptor.
+    //     * @return the abstract type value corresponding to the given internal name.
+    //     */
+    //    static int getAbstractTypeFromInternalName(
+    //            final SymbolTable symbolTable, final String internalName) {
+    //        return REFERENCE_KIND | symbolTable.addType(internalName);
+    //    }
     /**
      * Returns the abstract type corresponding to the given type descriptor.
      *
@@ -208,10 +239,9 @@ class Frame {
      * @param offset      the start offset of the type descriptor in buffer.
      * @return the abstract type corresponding to the given type descriptor.
      */
-    private static int getAbstractTypeFromDescriptor(
-            final SymbolTable symbolTable, final String buffer, final int offset) {
+    private static int getAbstractTypeFromDescriptor(final SymbolTable symbolTable, final String buffer, final int offset) {
         String internalName = null;
-        switch (buffer.charAt(offset)) {
+        switch(buffer.charAt(offset)) {
             case 'V':
                 return 0;
             case 'Z':
@@ -228,7 +258,7 @@ class Frame {
                 return DOUBLE;
             case 'L':
                 if (offset == 0) {
-                    switch (buffer) {
+                    switch(buffer) {
                         case "Ljava/lang/Object;":
                             internalName = "java/lang/Object";
                             break;
@@ -269,7 +299,7 @@ class Frame {
                             break;
                     }
                 } else if (offset == 2) {
-                    switch (buffer) {
+                    switch(buffer) {
                         case "()Ljava/lang/Class;":
                             internalName = "java/lang/Class";
                             break;
@@ -280,7 +310,7 @@ class Frame {
                             break;
                     }
                 } else if (offset == 3) {
-                    switch (buffer) {
+                    switch(buffer) {
                         case "(J)Lcom/alibaba/fastjson2/reader/FieldReader;":
                             internalName = "com/alibaba/fastjson2/reader/FieldReader";
                             break;
@@ -294,7 +324,7 @@ class Frame {
                             break;
                     }
                 } else if (offset == 36) {
-                    switch (buffer) {
+                    switch(buffer) {
                         case "(Lcom/alibaba/fastjson2/JSONReader;)Lcom/alibaba/fastjson2/reader/ObjectReader;":
                             internalName = "com/alibaba/fastjson2/reader/ObjectReader";
                             break;
@@ -305,7 +335,7 @@ class Frame {
                             break;
                     }
                 } else if (offset == 54) {
-                    switch (buffer) {
+                    switch(buffer) {
                         case "(Lcom/alibaba/fastjson2/JSONReader;Ljava/lang/Class;J)Lcom/alibaba/fastjson2/reader/ObjectReader;":
                             internalName = "com/alibaba/fastjson2/reader/ObjectReader";
                             break;
@@ -316,7 +346,7 @@ class Frame {
                             break;
                     }
                 } else {
-                    switch (buffer) {
+                    switch(buffer) {
                         case "(Lcom/alibaba/fastjson2/JSONWriter;Ljava/lang/Class;)Lcom/alibaba/fastjson2/writer/ObjectWriter;":
                             if (offset == 53) {
                                 internalName = "com/alibaba/fastjson2/writer/ObjectWriter";
@@ -341,7 +371,6 @@ class Frame {
                             break;
                     }
                 }
-
                 if (internalName == null) {
                     internalName = buffer.substring(offset + 1, buffer.length() - 1);
                 }
@@ -352,7 +381,7 @@ class Frame {
                     ++elementDescriptorOffset;
                 }
                 int typeValue;
-                switch (buffer.charAt(elementDescriptorOffset)) {
+                switch(buffer.charAt(elementDescriptorOffset)) {
                     case 'Z':
                         typeValue = BOOLEAN;
                         break;
@@ -379,7 +408,7 @@ class Frame {
                         break;
                     case 'L':
                         if (offset == 0) {
-                            switch (buffer) {
+                            switch(buffer) {
                                 case "[Lcom/alibaba/fastjson2/writer/FieldWriter;":
                                     internalName = "com/alibaba/fastjson2/reader/FieldReader";
                                     break;
@@ -407,7 +436,6 @@ class Frame {
     // -----------------------------------------------------------------------------------------------
     // Methods related to the input frame
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Sets the input frame from the given method description. This method is used to initialize the
      * first frame of a method, which is implicit (i.e. not stored explicitly in the StackMapTable
@@ -418,39 +446,13 @@ class Frame {
      * @param descriptor  the method descriptor.
      * @param maxLocals   the maximum number of local variables of the method.
      */
-    final void setInputFrameFromDescriptor(
-            final SymbolTable symbolTable,
-            final int access,
-            final String descriptor,
-            final int maxLocals) {
-        inputLocals = new int[maxLocals];
-        inputStack = new int[0];
-        int inputLocalIndex = 0;
-        if ((access & Opcodes.ACC_STATIC) == 0) {
-            if ((access & Constants.ACC_CONSTRUCTOR) == 0) {
-                inputLocals[inputLocalIndex++] =
-                        REFERENCE_KIND | symbolTable.addType(symbolTable.className);
-            } else {
-                inputLocals[inputLocalIndex++] = UNINITIALIZED_THIS;
-            }
-        }
-        for (Type argumentType : Type.getArgumentTypes(descriptor)) {
-            int abstractType =
-                    getAbstractTypeFromDescriptor(symbolTable, argumentType.getDescriptor(), 0);
-            inputLocals[inputLocalIndex++] = abstractType;
-            if (abstractType == LONG || abstractType == DOUBLE) {
-                inputLocals[inputLocalIndex++] = TOP;
-            }
-        }
-        while (inputLocalIndex < maxLocals) {
-            inputLocals[inputLocalIndex++] = TOP;
-        }
+    final void setInputFrameFromDescriptor(final SymbolTable symbolTable, final int access, final String descriptor, final int maxLocals) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -----------------------------------------------------------------------------------------------
     // Methods related to the output frame
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Returns the abstract type stored at the given local variable index in the output frame.
      *
@@ -528,7 +530,7 @@ class Frame {
      */
     private void push(final SymbolTable symbolTable, final String descriptor) {
         final int typeDescriptorOffset;
-        switch (descriptor) {
+        switch(descriptor) {
             case "()J":
             case "()V":
             case "()Z":
@@ -601,7 +603,6 @@ class Frame {
                 }
                 break;
         }
-
         int abstractType = getAbstractTypeFromDescriptor(symbolTable, descriptor, typeDescriptorOffset);
         if (abstractType != 0) {
             push(abstractType);
@@ -660,7 +661,6 @@ class Frame {
     // -----------------------------------------------------------------------------------------------
     // Methods to handle uninitialized types
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Adds an abstract type to the list of types on which a constructor is invoked in the basic
      * block.
@@ -674,8 +674,7 @@ class Frame {
         }
         int initializationsLength = initializations.length;
         if (initializationCount >= initializationsLength) {
-            int[] newInitializations =
-                    new int[Math.max(initializationCount + 1, 2 * initializationsLength)];
+            int[] newInitializations = new int[Math.max(initializationCount + 1, 2 * initializationsLength)];
             System.arraycopy(initializations, 0, newInitializations, 0, initializationsLength);
             initializations = newInitializations;
         }
@@ -693,8 +692,7 @@ class Frame {
      * constructor is invoked in the basic block. Otherwise returns abstractType.
      */
     private int getInitializedType(final SymbolTable symbolTable, final int abstractType) {
-        if (abstractType == UNINITIALIZED_THIS
-                || (abstractType & (DIM_MASK | KIND_MASK)) == UNINITIALIZED_KIND) {
+        if (abstractType == UNINITIALIZED_THIS || (abstractType & (DIM_MASK | KIND_MASK)) == UNINITIALIZED_KIND) {
             for (int i = 0; i < initializationCount; ++i) {
                 int initializedType = initializations[i];
                 int dim = initializedType & DIM_MASK;
@@ -709,8 +707,7 @@ class Frame {
                     if (abstractType == UNINITIALIZED_THIS) {
                         return REFERENCE_KIND | symbolTable.addType(symbolTable.className);
                     } else {
-                        return REFERENCE_KIND
-                                | symbolTable.addType(symbolTable.typeTable[abstractType & VALUE_MASK].value);
+                        return REFERENCE_KIND | symbolTable.addType(symbolTable.typeTable[abstractType & VALUE_MASK].value);
                     }
                 }
             }
@@ -721,7 +718,6 @@ class Frame {
     // -----------------------------------------------------------------------------------------------
     // Main method, to simulate the execution of each instruction on the output frame
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Simulates the action of the given instruction on the output stack frame.
      *
@@ -730,337 +726,13 @@ class Frame {
      * @param argSymbol   the Symbol operand of the instruction, if any.
      * @param symbolTable the type table to use to lookup and store type {@link Symbol}.
      */
-    void execute(
-            final int opcode, final int arg, final Symbol argSymbol, final SymbolTable symbolTable) {
-        final int CONSTANT_INTEGER_TAG = 3;
-        final int CONSTANT_FLOAT_TAG = 4;
-        final int CONSTANT_LONG_TAG = 5;
-        final int CONSTANT_DOUBLE_TAG = 6;
-        final int CONSTANT_CLASS_TAG = 7;
-        final int CONSTANT_STRING_TAG = 8;
-        final int CONSTANT_METHOD_HANDLE_TAG = 15;
-        final int CONSTANT_METHOD_TYPE_TAG = 16;
-        final int CONSTANT_DYNAMIC_TAG = 17;
-
-        // Abstract types popped from the stack or read from local variables.
-        int abstractType1;
-        int abstractType2;
-        int abstractType3;
-        int abstractType4;
-        switch (opcode) {
-            case Opcodes.NOP:
-            case Opcodes.INEG:
-            case Opcodes.LNEG:
-            case Opcodes.FNEG:
-            case Opcodes.DNEG:
-            case Opcodes.I2B:
-            case Opcodes.I2C:
-            case Opcodes.I2S:
-            case Opcodes.GOTO:
-            case Opcodes.RETURN:
-                break;
-            case Opcodes.ACONST_NULL:
-                push(NULL);
-                break;
-            case Opcodes.ICONST_M1:
-            case Opcodes.ICONST_0:
-            case Opcodes.ICONST_1:
-            case Opcodes.ICONST_2:
-            case Opcodes.ICONST_3:
-            case Opcodes.ICONST_4:
-            case Opcodes.ICONST_5:
-            case Opcodes.BIPUSH:
-            case Opcodes.SIPUSH:
-            case Opcodes.ILOAD:
-                push(INTEGER);
-                break;
-            case Opcodes.LCONST_0:
-            case Opcodes.LCONST_1:
-            case Opcodes.LLOAD:
-                push(LONG);
-                push(TOP);
-                break;
-            case Opcodes.FCONST_0:
-            case Opcodes.FCONST_1:
-            case Opcodes.FCONST_2:
-            case Opcodes.FLOAD:
-                push(FLOAT);
-                break;
-            case Opcodes.DCONST_0:
-            case Opcodes.DCONST_1:
-            case Opcodes.DLOAD:
-                push(DOUBLE);
-                push(TOP);
-                break;
-            case Opcodes.LDC:
-                switch (argSymbol.tag) {
-                    case CONSTANT_INTEGER_TAG:
-                        push(INTEGER);
-                        break;
-                    case CONSTANT_LONG_TAG:
-                        push(LONG);
-                        push(TOP);
-                        break;
-                    case CONSTANT_FLOAT_TAG:
-                        push(FLOAT);
-                        break;
-                    case CONSTANT_DOUBLE_TAG:
-                        push(DOUBLE);
-                        push(TOP);
-                        break;
-                    case CONSTANT_CLASS_TAG:
-                        push(REFERENCE_KIND | symbolTable.addType("java/lang/Class"));
-                        break;
-                    case CONSTANT_STRING_TAG:
-                        push(REFERENCE_KIND | symbolTable.addType("java/lang/String"));
-                        break;
-                    case CONSTANT_METHOD_TYPE_TAG:
-                        push(REFERENCE_KIND | symbolTable.addType("java/lang/invoke/MethodType"));
-                        break;
-                    case CONSTANT_METHOD_HANDLE_TAG:
-                        push(REFERENCE_KIND | symbolTable.addType("java/lang/invoke/MethodHandle"));
-                        break;
-                    case CONSTANT_DYNAMIC_TAG:
-                        push(symbolTable, argSymbol.value);
-                        break;
-                    default:
-                        throw new AssertionError();
-                }
-                break;
-            case Opcodes.ALOAD:
-                push(getLocal(arg));
-                break;
-            case Opcodes.LALOAD:
-            case Opcodes.D2L:
-                pop(2);
-                push(LONG);
-                push(TOP);
-                break;
-            case Opcodes.AALOAD:
-                pop(1);
-                abstractType1 = pop();
-                push(abstractType1 == NULL ? abstractType1 : ELEMENT_OF + abstractType1);
-                break;
-            case Opcodes.ISTORE:
-            case Opcodes.FSTORE:
-            case Opcodes.ASTORE:
-                abstractType1 = pop();
-                setLocal(arg, abstractType1);
-                if (arg > 0) {
-                    int previousLocalType = getLocal(arg - 1);
-                    if (previousLocalType == LONG || previousLocalType == DOUBLE) {
-                        setLocal(arg - 1, TOP);
-                    } else if ((previousLocalType & KIND_MASK) == LOCAL_KIND
-                            || (previousLocalType & KIND_MASK) == STACK_KIND) {
-                        // The type of the previous local variable is not known yet, but if it later appears
-                        // to be LONG or DOUBLE, we should then use TOP instead.
-                        setLocal(arg - 1, previousLocalType | TOP_IF_LONG_OR_DOUBLE_FLAG);
-                    }
-                }
-                break;
-            case Opcodes.LSTORE:
-            case Opcodes.DSTORE:
-                pop(1);
-                abstractType1 = pop();
-                setLocal(arg, abstractType1);
-                setLocal(arg + 1, TOP);
-                if (arg > 0) {
-                    int previousLocalType = getLocal(arg - 1);
-                    if (previousLocalType == LONG || previousLocalType == DOUBLE) {
-                        setLocal(arg - 1, TOP);
-                    } else if ((previousLocalType & KIND_MASK) == LOCAL_KIND
-                            || (previousLocalType & KIND_MASK) == STACK_KIND) {
-                        // The type of the previous local variable is not known yet, but if it later appears
-                        // to be LONG or DOUBLE, we should then use TOP instead.
-                        setLocal(arg - 1, previousLocalType | TOP_IF_LONG_OR_DOUBLE_FLAG);
-                    }
-                }
-                break;
-            case Opcodes.IASTORE:
-            case Opcodes.BASTORE:
-            case Opcodes.CASTORE:
-            case Opcodes.AASTORE:
-                pop(3);
-                break;
-            case Opcodes.POP:
-            case Opcodes.IFEQ:
-            case Opcodes.IFNE:
-            case Opcodes.IFLT:
-            case Opcodes.IFGE:
-            case Opcodes.IFGT:
-            case Opcodes.IFLE:
-            case Opcodes.IRETURN:
-            case Opcodes.FRETURN:
-            case Opcodes.ARETURN:
-            case Opcodes.TABLESWITCH:
-            case Opcodes.LOOKUPSWITCH:
-            case Opcodes.ATHROW:
-            case Opcodes.MONITORENTER:
-            case Opcodes.MONITOREXIT:
-            case Opcodes.IFNULL:
-            case Opcodes.IFNONNULL:
-                pop(1);
-                break;
-            case Opcodes.POP2:
-            case Opcodes.IF_ICMPEQ:
-            case Opcodes.IF_ICMPNE:
-            case Opcodes.IF_ICMPLT:
-            case Opcodes.IF_ICMPGE:
-            case Opcodes.IF_ICMPGT:
-            case Opcodes.IF_ICMPLE:
-            case Opcodes.IF_ACMPEQ:
-            case Opcodes.IF_ACMPNE:
-            case Opcodes.LRETURN:
-            case Opcodes.DRETURN:
-                pop(2);
-                break;
-            case Opcodes.DUP:
-                abstractType1 = pop();
-                push(abstractType1);
-                push(abstractType1);
-                break;
-            case Opcodes.DUP2:
-                abstractType1 = pop();
-                abstractType2 = pop();
-                push(abstractType2);
-                push(abstractType1);
-                push(abstractType2);
-                push(abstractType1);
-                break;
-            case Opcodes.SWAP:
-                abstractType1 = pop();
-                abstractType2 = pop();
-                push(abstractType1);
-                push(abstractType2);
-                break;
-            case Opcodes.IALOAD:
-            case Opcodes.BALOAD:
-            case Opcodes.CALOAD:
-            case Opcodes.SALOAD:
-            case Opcodes.IADD:
-            case Opcodes.ISUB:
-            case Opcodes.IMUL:
-            case Opcodes.IDIV:
-            case Opcodes.IREM:
-            case Opcodes.IAND:
-            case Opcodes.IOR:
-            case Opcodes.IXOR:
-            case Opcodes.ISHL:
-            case Opcodes.ISHR:
-            case Opcodes.IUSHR:
-            case Opcodes.L2I:
-            case Opcodes.D2I:
-            case Opcodes.FCMPL:
-            case Opcodes.FCMPG:
-                pop(2);
-                push(INTEGER);
-                break;
-            case Opcodes.LADD:
-            case Opcodes.LSUB:
-            case Opcodes.LMUL:
-            case Opcodes.LDIV:
-            case Opcodes.LREM:
-            case Opcodes.LAND:
-            case Opcodes.LOR:
-            case Opcodes.LXOR:
-                pop(4);
-                push(LONG);
-                push(TOP);
-                break;
-            case Opcodes.LSHL:
-            case Opcodes.LSHR:
-            case Opcodes.LUSHR:
-                pop(3);
-                push(LONG);
-                push(TOP);
-                break;
-            case Opcodes.IINC:
-                setLocal(arg, INTEGER);
-                break;
-            case Opcodes.I2L:
-            case Opcodes.F2L:
-                pop(1);
-                push(LONG);
-                push(TOP);
-                break;
-            case Opcodes.I2F:
-                pop(1);
-                push(FLOAT);
-                break;
-            case Opcodes.I2D:
-                pop(1);
-                push(DOUBLE);
-                push(TOP);
-                break;
-            case Opcodes.F2I:
-            case Opcodes.ARRAYLENGTH:
-            case Opcodes.INSTANCEOF:
-                pop(1);
-                push(INTEGER);
-                break;
-            case Opcodes.LCMP:
-            case Opcodes.DCMPL:
-            case Opcodes.DCMPG:
-                pop(4);
-                push(INTEGER);
-                break;
-            case Opcodes.GETSTATIC:
-                push(symbolTable, argSymbol.value);
-                break;
-            case Opcodes.PUTSTATIC:
-                pop(argSymbol.value);
-                break;
-            case Opcodes.GETFIELD:
-                pop(1);
-                push(symbolTable, argSymbol.value);
-                break;
-            case Opcodes.PUTFIELD:
-                pop(argSymbol.value);
-                pop();
-                break;
-            case Opcodes.INVOKEVIRTUAL:
-            case Opcodes.INVOKESPECIAL:
-            case Opcodes.INVOKESTATIC:
-            case Opcodes.INVOKEINTERFACE:
-                pop(argSymbol.value);
-                if (opcode != Opcodes.INVOKESTATIC) {
-                    abstractType1 = pop();
-                    if (opcode == Opcodes.INVOKESPECIAL && argSymbol.name.charAt(0) == '<') {
-                        addInitializedType(abstractType1);
-                    }
-                }
-                push(symbolTable, argSymbol.value);
-                break;
-            case Opcodes.NEW:
-                push(UNINITIALIZED_KIND | symbolTable.addUninitializedType(argSymbol.value, arg));
-                break;
-            case Opcodes.ANEWARRAY:
-                String arrayElementType = argSymbol.value;
-                pop();
-                if (arrayElementType.charAt(0) == '[') {
-                    push(symbolTable, '[' + arrayElementType);
-                } else {
-                    push(ARRAY_OF | REFERENCE_KIND | symbolTable.addType(arrayElementType));
-                }
-                break;
-            case Opcodes.CHECKCAST:
-                String castType = argSymbol.value;
-                pop();
-                if (castType.charAt(0) == '[') {
-                    push(symbolTable, castType);
-                } else {
-                    push(REFERENCE_KIND | symbolTable.addType(castType));
-                }
-                break;
-            default:
-                throw new IllegalArgumentException();
-        }
+    void execute(final int opcode, final int arg, final Symbol argSymbol, final SymbolTable symbolTable) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -----------------------------------------------------------------------------------------------
     // Frame merging methods, used in the second step of the stack map frame computation algorithm
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Computes the concrete output type corresponding to a given abstract output type.
      *
@@ -1077,8 +749,7 @@ class Frame {
             // the beginning of the basic block corresponding to this frame (which is known when
             // this method is called, but was not when the abstract type was computed).
             int concreteOutputType = dim + inputLocals[abstractOutputType & VALUE_MASK];
-            if ((abstractOutputType & TOP_IF_LONG_OR_DOUBLE_FLAG) != 0
-                    && (concreteOutputType == LONG || concreteOutputType == DOUBLE)) {
+            if ((abstractOutputType & TOP_IF_LONG_OR_DOUBLE_FLAG) != 0 && (concreteOutputType == LONG || concreteOutputType == DOUBLE)) {
                 concreteOutputType = TOP;
             }
             return concreteOutputType;
@@ -1087,8 +758,7 @@ class Frame {
             // the beginning of the basic block corresponding to this frame (which is known when
             // this method is called, but was not when the abstract type was computed).
             int concreteOutputType = dim + inputStack[numStack - (abstractOutputType & VALUE_MASK)];
-            if ((abstractOutputType & TOP_IF_LONG_OR_DOUBLE_FLAG) != 0
-                    && (concreteOutputType == LONG || concreteOutputType == DOUBLE)) {
+            if ((abstractOutputType & TOP_IF_LONG_OR_DOUBLE_FLAG) != 0 && (concreteOutputType == LONG || concreteOutputType == DOUBLE)) {
                 concreteOutputType = TOP;
             }
             return concreteOutputType;
@@ -1098,70 +768,7 @@ class Frame {
     }
 
     final boolean merge(final SymbolTable symbolTable, final Frame dstFrame) {
-        // Compute the concrete types of the local variables at the end of the basic block corresponding
-        // to this frame, by resolving its abstract output types, and merge these concrete types with
-        // those of the local variables in the input frame of dstFrame.
-        int numLocal = inputLocals.length;
-        int numStack = inputStack.length;
-        boolean frameChanged;
-        if (frameChanged = (dstFrame.inputLocals == null)) {
-            dstFrame.inputLocals = new int[numLocal];
-        }
-        for (int i = 0; i < numLocal; ++i) {
-            int concreteOutputType;
-            if (outputLocals != null && i < outputLocals.length) {
-                int abstractOutputType = outputLocals[i];
-                if (abstractOutputType == 0) {
-                    // If the local variable has never been assigned in this basic block, it is equal to its
-                    // value at the beginning of the block.
-                    concreteOutputType = inputLocals[i];
-                } else {
-                    concreteOutputType = getConcreteOutputType(abstractOutputType, numStack);
-                }
-            } else {
-                // If the local variable has never been assigned in this basic block, it is equal to its
-                // value at the beginning of the block.
-                concreteOutputType = inputLocals[i];
-            }
-            // concreteOutputType might be an uninitialized type from the input locals or from the input
-            // stack. However, if a constructor has been called for this class type in the basic block,
-            // then this type is no longer uninitialized at the end of basic block.
-            if (initializations != null) {
-                concreteOutputType = getInitializedType(symbolTable, concreteOutputType);
-            }
-            frameChanged |= merge(symbolTable, concreteOutputType, dstFrame.inputLocals, i);
-        }
-
-        // Compute the concrete types of the stack operands at the end of the basic block corresponding
-        // to this frame, by resolving its abstract output types, and merge these concrete types with
-        // those of the stack operands in the input frame of dstFrame.
-        int numInputStack = inputStack.length + outputStackStart;
-        if (dstFrame.inputStack == null) {
-            dstFrame.inputStack = new int[numInputStack + outputStackTop];
-            frameChanged = true;
-        }
-        // First, do this for the stack operands that have not been popped in the basic block
-        // corresponding to this frame, and which are therefore equal to their value in the input
-        // frame (except for uninitialized types, which may have been initialized).
-        for (int i = 0; i < numInputStack; ++i) {
-            int concreteOutputType = inputStack[i];
-            if (initializations != null) {
-                concreteOutputType = getInitializedType(symbolTable, concreteOutputType);
-            }
-            frameChanged |= merge(symbolTable, concreteOutputType, dstFrame.inputStack, i);
-        }
-        // Then, do this for the stack operands that have pushed in the basic block (this code is the
-        // same as the one above for local variables).
-        for (int i = 0; i < outputStackTop; ++i) {
-            int abstractOutputType = outputStack[i];
-            int concreteOutputType = getConcreteOutputType(abstractOutputType, numStack);
-            if (initializations != null) {
-                concreteOutputType = getInitializedType(symbolTable, concreteOutputType);
-            }
-            frameChanged |=
-                    merge(symbolTable, concreteOutputType, dstFrame.inputStack, numInputStack + i);
-        }
-        return frameChanged;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1178,12 +785,7 @@ class Frame {
      * @param dstIndex    the index of the type that must be merged in dstTypes.
      * @return {@literal true} if the type array has been modified by this operation.
      */
-    private static boolean merge(
-            final SymbolTable symbolTable,
-            final int sourceType,
-            final int[] dstTypes,
-            final int dstIndex
-    ) {
+    private static boolean merge(final SymbolTable symbolTable, final int sourceType, final int[] dstTypes, final int dstIndex) {
         int dstType = dstTypes[dstIndex];
         if (dstType == sourceType) {
             // If the types are equal, merge(sourceType, dstType) = dstType, so there is no change.
@@ -1201,9 +803,7 @@ class Frame {
             dstTypes[dstIndex] = srcType;
             return true;
         }
-
         final String TYPE_JAVA_OBJECT = "java/lang/Object";
-
         int mergedType;
         if ((dstType & DIM_MASK) != 0 || (dstType & KIND_MASK) == REFERENCE_KIND) {
             // If dstType is a reference type of any array dimension.
@@ -1211,16 +811,12 @@ class Frame {
                 // If srcType is the NULL type, merge(srcType, dstType) = dstType, so there is no change.
                 return false;
             }
-
             if ((srcType & (DIM_MASK | KIND_MASK)) == (dstType & (DIM_MASK | KIND_MASK))) {
                 // If srcType has the same array dimension and the same kind as dstType.
                 if ((dstType & KIND_MASK) == REFERENCE_KIND) {
                     // If srcType and dstType are reference types with the same array dimension,
                     // merge(srcType, dstType) = dim(srcType) | common super class of srcType and dstType.
-                    mergedType =
-                            (srcType & DIM_MASK)
-                                    | REFERENCE_KIND
-                                    | symbolTable.addMergedType(srcType & VALUE_MASK, dstType & VALUE_MASK);
+                    mergedType = (srcType & DIM_MASK) | REFERENCE_KIND | symbolTable.addMergedType(srcType & VALUE_MASK, dstType & VALUE_MASK);
                 } else {
                     // If srcType and dstType are array types of equal dimension but different element types,
                     // merge(srcType, dstType) = dim(srcType) - 1 | java/lang/Object.
@@ -1240,17 +836,14 @@ class Frame {
                 if (dstDim != 0 && (dstType & KIND_MASK) != REFERENCE_KIND) {
                     dstDim = ELEMENT_OF + dstDim;
                 }
-                mergedType =
-                        Math.min(srcDim, dstDim) | REFERENCE_KIND | symbolTable.addType(TYPE_JAVA_OBJECT);
+                mergedType = Math.min(srcDim, dstDim) | REFERENCE_KIND | symbolTable.addType(TYPE_JAVA_OBJECT);
             } else {
                 // If srcType is any other type, merge(srcType, dstType) = TOP.
                 mergedType = TOP;
             }
         } else {
-            mergedType = dstType == NULL && ((srcType & DIM_MASK) != 0 || (srcType & KIND_MASK) == REFERENCE_KIND)
-                    ? srcType : TOP;
+            mergedType = dstType == NULL && ((srcType & DIM_MASK) != 0 || (srcType & KIND_MASK) == REFERENCE_KIND) ? srcType : TOP;
         }
-
         if (mergedType != dstType) {
             dstTypes[dstIndex] = mergedType;
             return true;
@@ -1261,7 +854,6 @@ class Frame {
     // -----------------------------------------------------------------------------------------------
     // Frame output methods, to generate StackMapFrame attributes
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Makes the given {@link MethodWriter} visit the input frame of this {@link Frame}. The visit is
      * done with the {@link MethodWriter#visitFrameStart}, {@link MethodWriter#visitAbstractType} and
@@ -1271,123 +863,84 @@ class Frame {
      *                     Frame}.
      */
     final void accept(final MethodWriter methodWriter) {
-        // Compute the number of locals, ignoring TOP types that are just after a LONG or a DOUBLE, and
-        // all trailing TOP types.
-        int[] localTypes = inputLocals;
-        int numLocal = 0;
-        int numTrailingTop = 0;
-        int i = 0;
-        while (i < localTypes.length) {
-            int localType = localTypes[i];
-            i += (localType == LONG || localType == DOUBLE) ? 2 : 1;
-            if (localType == TOP) {
-                numTrailingTop++;
-            } else {
-                numLocal += numTrailingTop + 1;
-                numTrailingTop = 0;
-            }
-        }
-        // Compute the stack size, ignoring TOP types that are just after a LONG or a DOUBLE.
-        int[] stackTypes = inputStack;
-        int numStack = 0;
-        i = 0;
-        while (i < stackTypes.length) {
-            int stackType = stackTypes[i];
-            i += (stackType == LONG || stackType == DOUBLE) ? 2 : 1;
-            numStack++;
-        }
-        // Visit the frame and its content.
-        int frameIndex = methodWriter.visitFrameStart(owner.bytecodeOffset, numLocal, numStack);
-        i = 0;
-        while (numLocal-- > 0) {
-            int localType = localTypes[i];
-            i += (localType == LONG || localType == DOUBLE) ? 2 : 1;
-            methodWriter.visitAbstractType(frameIndex++, localType);
-        }
-        i = 0;
-        while (numStack-- > 0) {
-            int stackType = stackTypes[i];
-            i += (stackType == LONG || stackType == DOUBLE) ? 2 : 1;
-            methodWriter.visitAbstractType(frameIndex++, stackType);
-        }
-        methodWriter.visitFrameEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-//
-//    /**
-//     * Put the given abstract type in the given ByteVector, using the JVMS verification_type_info
-//     * format used in StackMapTable attributes.
-//     *
-//     * @param symbolTable  the type table to use to lookup and store type {@link Symbol}.
-//     * @param abstractType an abstract type, restricted to {@link Frame#CONSTANT_KIND}, {@link
-//     *                     Frame#REFERENCE_KIND} or {@link Frame#UNINITIALIZED_KIND} types.
-//     * @param output       where the abstract type must be put.
-//     * @see <a href="https://docs.oracle.com/javase/specs/jvms/se9/html/jvms-4.html#jvms-4.7.4">JVMS
-//     * 4.7.4</a>
-//     */
-//    static void putAbstractType(
-//            final SymbolTable symbolTable, final int abstractType, final ByteVector output) {
-//        int arrayDimensions = (abstractType & Frame.DIM_MASK) >> DIM_SHIFT;
-//        if (arrayDimensions == 0) {
-//            int typeValue = abstractType & VALUE_MASK;
-//            switch (abstractType & KIND_MASK) {
-//                case CONSTANT_KIND:
-//                    output.putByte(typeValue);
-//                    break;
-//                case REFERENCE_KIND:
-//                    output
-//                            .putByte(ITEM_OBJECT)
-//                            .putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, symbolTable.typeTable[typeValue].value).index);
-//                    break;
-//                case UNINITIALIZED_KIND:
-//                    output.putByte(ITEM_UNINITIALIZED).putShort((int) symbolTable.typeTable[typeValue].data);
-//                    break;
-//                default:
-//                    throw new AssertionError();
-//            }
-//        } else {
-//            // Case of an array type, we need to build its descriptor first.
-//            StringBuilder typeDescriptor = new StringBuilder();
-//            while (arrayDimensions-- > 0) {
-//                typeDescriptor.append('[');
-//            }
-//            if ((abstractType & KIND_MASK) == REFERENCE_KIND) {
-//                typeDescriptor
-//                        .append('L')
-//                        .append(symbolTable.typeTable[abstractType & VALUE_MASK].value)
-//                        .append(';');
-//            } else {
-//                switch (abstractType & VALUE_MASK) {
-//                    case Frame.ITEM_ASM_BOOLEAN:
-//                        typeDescriptor.append('Z');
-//                        break;
-//                    case Frame.ITEM_ASM_BYTE:
-//                        typeDescriptor.append('B');
-//                        break;
-//                    case Frame.ITEM_ASM_CHAR:
-//                        typeDescriptor.append('C');
-//                        break;
-//                    case Frame.ITEM_ASM_SHORT:
-//                        typeDescriptor.append('S');
-//                        break;
-//                    case Frame.ITEM_INTEGER:
-//                        typeDescriptor.append('I');
-//                        break;
-//                    case Frame.ITEM_FLOAT:
-//                        typeDescriptor.append('F');
-//                        break;
-//                    case Frame.ITEM_LONG:
-//                        typeDescriptor.append('J');
-//                        break;
-//                    case Frame.ITEM_DOUBLE:
-//                        typeDescriptor.append('D');
-//                        break;
-//                    default:
-//                        throw new AssertionError();
-//                }
-//            }
-//            output
-//                    .putByte(ITEM_OBJECT)
-//                    .putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, typeDescriptor.toString()).index);
-//        }
-//    }
+    //
+    //    /**
+    //     * Put the given abstract type in the given ByteVector, using the JVMS verification_type_info
+    //     * format used in StackMapTable attributes.
+    //     *
+    //     * @param symbolTable  the type table to use to lookup and store type {@link Symbol}.
+    //     * @param abstractType an abstract type, restricted to {@link Frame#CONSTANT_KIND}, {@link
+    //     *                     Frame#REFERENCE_KIND} or {@link Frame#UNINITIALIZED_KIND} types.
+    //     * @param output       where the abstract type must be put.
+    //     * @see <a href="https://docs.oracle.com/javase/specs/jvms/se9/html/jvms-4.html#jvms-4.7.4">JVMS
+    //     * 4.7.4</a>
+    //     */
+    //    static void putAbstractType(
+    //            final SymbolTable symbolTable, final int abstractType, final ByteVector output) {
+    //        int arrayDimensions = (abstractType & Frame.DIM_MASK) >> DIM_SHIFT;
+    //        if (arrayDimensions == 0) {
+    //            int typeValue = abstractType & VALUE_MASK;
+    //            switch (abstractType & KIND_MASK) {
+    //                case CONSTANT_KIND:
+    //                    output.putByte(typeValue);
+    //                    break;
+    //                case REFERENCE_KIND:
+    //                    output
+    //                            .putByte(ITEM_OBJECT)
+    //                            .putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, symbolTable.typeTable[typeValue].value).index);
+    //                    break;
+    //                case UNINITIALIZED_KIND:
+    //                    output.putByte(ITEM_UNINITIALIZED).putShort((int) symbolTable.typeTable[typeValue].data);
+    //                    break;
+    //                default:
+    //                    throw new AssertionError();
+    //            }
+    //        } else {
+    //            // Case of an array type, we need to build its descriptor first.
+    //            StringBuilder typeDescriptor = new StringBuilder();
+    //            while (arrayDimensions-- > 0) {
+    //                typeDescriptor.append('[');
+    //            }
+    //            if ((abstractType & KIND_MASK) == REFERENCE_KIND) {
+    //                typeDescriptor
+    //                        .append('L')
+    //                        .append(symbolTable.typeTable[abstractType & VALUE_MASK].value)
+    //                        .append(';');
+    //            } else {
+    //                switch (abstractType & VALUE_MASK) {
+    //                    case Frame.ITEM_ASM_BOOLEAN:
+    //                        typeDescriptor.append('Z');
+    //                        break;
+    //                    case Frame.ITEM_ASM_BYTE:
+    //                        typeDescriptor.append('B');
+    //                        break;
+    //                    case Frame.ITEM_ASM_CHAR:
+    //                        typeDescriptor.append('C');
+    //                        break;
+    //                    case Frame.ITEM_ASM_SHORT:
+    //                        typeDescriptor.append('S');
+    //                        break;
+    //                    case Frame.ITEM_INTEGER:
+    //                        typeDescriptor.append('I');
+    //                        break;
+    //                    case Frame.ITEM_FLOAT:
+    //                        typeDescriptor.append('F');
+    //                        break;
+    //                    case Frame.ITEM_LONG:
+    //                        typeDescriptor.append('J');
+    //                        break;
+    //                    case Frame.ITEM_DOUBLE:
+    //                        typeDescriptor.append('D');
+    //                        break;
+    //                    default:
+    //                        throw new AssertionError();
+    //                }
+    //            }
+    //            output
+    //                    .putByte(ITEM_OBJECT)
+    //                    .putShort(symbolTable.addConstantUtf8Reference(/*CONSTANT_CLASS_TAG*/ 7, typeDescriptor.toString()).index);
+    //        }
+    //    }
 }

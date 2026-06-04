@@ -4,8 +4,8 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONException;
 import com.alibaba.fastjson2.JSONObject;
 
-final class AnyOf
-        extends JSONSchema {
+final class AnyOf extends JSONSchema {
+
     final JSONSchema[] items;
 
     public AnyOf(JSONSchema[] items) {
@@ -19,7 +19,6 @@ final class AnyOf
         if (items == null || items.isEmpty()) {
             throw new JSONException("anyOf not found");
         }
-
         this.items = new JSONSchema[items.size()];
         for (int i = 0; i < this.items.length; i++) {
             Object item = items.get(i);
@@ -33,21 +32,15 @@ final class AnyOf
 
     @Override
     public Type getType() {
-        return Type.AnyOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ValidateResult validateInternal(Object value) {
-        for (JSONSchema item : items) {
-            ValidateResult result = item.validate(value);
-            if (result == SUCCESS) {
-                return SUCCESS;
-            }
-        }
-        return FAIL_ANY_OF;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONObject toJSONObject() {
-        return JSONObject.of("anyOf", this.items);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

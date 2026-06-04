@@ -4,6 +4,7 @@ package com.alibaba.fastjson2.internal.asm;
  * Created by wenshao on 05/08/2017.
  */
 public class MethodCollector {
+
     private final int paramCount;
 
     private final int ignoreCount;
@@ -24,17 +25,10 @@ public class MethodCollector {
     }
 
     protected void visitLocalVariable(String name, int index) {
-        if (index >= ignoreCount && index < ignoreCount + paramCount) {
-            if (!("arg" + currentParameter).equals(name)) {
-                debugInfoPresent = true;
-            }
-            result.append(',');
-            result.append(name);
-            currentParameter++;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getResult() {
-        return result.length() != 0 ? result.substring(1) : "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

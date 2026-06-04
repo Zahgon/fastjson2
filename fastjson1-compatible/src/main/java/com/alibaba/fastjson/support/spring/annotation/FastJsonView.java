@@ -6,11 +6,9 @@ import org.springframework.http.MediaType;
 import org.springframework.util.CollectionUtils;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.servlet.view.AbstractView;
-
 import javax.servlet.ServletOutputStream;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-
 import java.io.ByteArrayOutputStream;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,9 +24,8 @@ import java.util.Set;
  * @see AbstractView
  * @since 2.0.2
  */
+public class FastJsonView extends AbstractView {
 
-public class FastJsonView
-        extends AbstractView {
     /**
      * renderedAttributes
      */
@@ -61,14 +58,14 @@ public class FastJsonView
      * @return the fastJsonConfig.
      */
     public FastJsonConfig getFastJsonConfig() {
-        return fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param fastJsonConfig the fastJsonConfig to set.
      */
     public void setFastJsonConfig(FastJsonConfig fastJsonConfig) {
-        this.fastJsonConfig = fastJsonConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -77,7 +74,7 @@ public class FastJsonView
      * @param renderedAttributes renderedAttributes
      */
     public void setRenderedAttributes(Set<String> renderedAttributes) {
-        this.renderedAttributes = renderedAttributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -86,48 +83,31 @@ public class FastJsonView
      * @return extractValueFromSingleKeyModel
      */
     public boolean isExtractValueFromSingleKeyModel() {
-        return extractValueFromSingleKeyModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Set extractValueFromSingleKeyModel.
      */
     public void setExtractValueFromSingleKeyModel(boolean extractValueFromSingleKeyModel) {
-        this.extractValueFromSingleKeyModel = extractValueFromSingleKeyModel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void renderMergedOutputModel(Map<String, Object> model, //
-                                           HttpServletRequest request, //
-                                           HttpServletResponse response) throws Exception {
-        Object value = filterModel(model);
-
-        ByteArrayOutputStream outnew = new ByteArrayOutputStream();
-
-        int len = JSON.writeJSONString(outnew, value, fastJsonConfig.getSerializeFilters(), fastJsonConfig.getSerializerFeatures());
-
-        if (fastJsonConfig.isWriteContentLength()) {
-            // Write content length (determined via byte array).
-            response.setContentLength(len);
-        }
-
-        // Flush byte array to servlet output stream.
-        ServletOutputStream out = response.getOutputStream();
-        outnew.writeTo(out);
-        outnew.close();
-        out.flush();
+    protected //
+    void //
+    renderMergedOutputModel(//
+    Map<String, Object> model, //
+    HttpServletRequest request, HttpServletResponse response) throws Exception {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    protected void prepareResponse(HttpServletRequest request, //
-                                   HttpServletResponse response) {
-        setResponseContentType(request, response);
-        response.setCharacterEncoding(fastJsonConfig.getCharset().name());
-        if (this.disableCaching) {
-            response.addHeader("Pragma", "no-cache");
-            response.addHeader("Cache-Control", "no-cache, no-store, max-age=0");
-            response.addDateHeader("Expires", 1L);
-        }
+    protected //
+    void //
+    prepareResponse(//
+    HttpServletRequest request, HttpServletResponse response) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,7 +117,7 @@ public class FastJsonView
      * generated JSON.
      */
     public void setDisableCaching(boolean disableCaching) {
-        this.disableCaching = disableCaching;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,7 +128,7 @@ public class FastJsonView
      * The default setting is {@code false}.
      */
     public void setUpdateContentLength(boolean updateContentLength) {
-        this.fastJsonConfig.setWriteContentLength(updateContentLength);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -163,29 +143,11 @@ public class FastJsonView
      * @return the object to be rendered
      */
     protected Object filterModel(Map<String, Object> model) {
-        Map<String, Object> result = new HashMap<>(model.size());
-        Set<String> renderedAttributes = !CollectionUtils.isEmpty(this.renderedAttributes) ? //
-                this.renderedAttributes //
-                : model.keySet();
-
-        for (Map.Entry<String, Object> entry : model.entrySet()) {
-            if (!(entry.getValue() instanceof BindingResult)
-                    && renderedAttributes.contains(entry.getKey())) {
-                result.put(entry.getKey(), entry.getValue());
-            }
-        }
-        if (extractValueFromSingleKeyModel) {
-            if (result.size() == 1) {
-                for (Map.Entry<String, Object> entry : result.entrySet()) {
-                    return entry.getValue();
-                }
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void setResponseContentType(HttpServletRequest request, HttpServletResponse response) {
-        super.setResponseContentType(request, response);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

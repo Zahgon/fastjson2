@@ -17,8 +17,8 @@ import org.springframework.data.redis.serializer.SerializationException;
  * @see RedisSerializer
  * @since 2.0.23
  */
-public class GenericFastJsonRedisSerializer
-        implements RedisSerializer<Object> {
+public class GenericFastJsonRedisSerializer implements RedisSerializer<Object> {
+
     private final FastJsonConfig config = new FastJsonConfig();
 
     public GenericFastJsonRedisSerializer() {
@@ -42,33 +42,11 @@ public class GenericFastJsonRedisSerializer
 
     @Override
     public byte[] serialize(Object object) throws SerializationException {
-        if (object == null) {
-            return new byte[0];
-        }
-        try {
-            if (config.isJSONB()) {
-                return JSONB.toBytes(object, config.getWriterFeatures());
-            } else {
-                return JSON.toJSONBytes(object, config.getWriterFeatures());
-            }
-        } catch (Exception ex) {
-            throw new SerializationException("Could not serialize: " + ex.getMessage(), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object deserialize(byte[] bytes) throws SerializationException {
-        if (bytes == null || bytes.length == 0) {
-            return null;
-        }
-        try {
-            if (config.isJSONB()) {
-                return JSONB.parseObject(bytes, Object.class, null, config.getReaderFilters(), config.getReaderFeatures());
-            } else {
-                return JSON.parseObject(bytes, Object.class, null, config.getReaderFilters(), config.getReaderFeatures());
-            }
-        } catch (Exception ex) {
-            throw new SerializationException("Could not deserialize: " + ex.getMessage(), ex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

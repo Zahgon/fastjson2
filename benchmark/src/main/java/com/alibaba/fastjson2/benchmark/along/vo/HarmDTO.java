@@ -1,68 +1,74 @@
 package com.alibaba.fastjson2.benchmark.along.vo;
 
 public class HarmDTO {
+
     private Long targetId;
+
     private int type;
 
     private float value;
+
     private boolean dead;
+
     private long real;
+
     private float maxHp;
+
     private float curHp;
 
     public Long getTargetId() {
-        return targetId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTargetId(Long targetId) {
-        this.targetId = targetId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getType() {
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setType(int type) {
-        this.type = type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setValue(float value) {
-        this.value = value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDead() {
-        return dead;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDead(boolean dead) {
-        this.dead = dead;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getReal() {
-        return real;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setReal(long real) {
-        this.real = real;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float getMaxHp() {
-        return maxHp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMaxHp(float maxHp) {
-        this.maxHp = maxHp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public float getCurHp() {
-        return curHp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCurHp(float curHp) {
-        this.curHp = curHp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

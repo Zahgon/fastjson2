@@ -13,15 +13,17 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class CSVBank {
+
     static final String file = "csv/banklist.csv";
+
     static byte[] byteArray;
+
     static {
         try (InputStream is = EishayParseBinary.class.getClassLoader().getResourceAsStream(file)) {
             String str = IOUtils.toString(is, "UTF-8");
@@ -33,29 +35,20 @@ public class CSVBank {
 
     @Benchmark
     public void fastjson2(Blackhole BH) {
-        CSVReader
-                .of(new ByteArrayInputStream(byteArray), Bank.class)
-                .readLineObjectAll(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void univocity(Blackhole BH) {
-        CsvParserSettings settings = new CsvParserSettings();
-        CsvRoutines processor = new CsvRoutines(settings);
-        settings.getFormat().setLineSeparator("\n");
-        settings.setNumberOfRowsToSkip(1);
-        processor.iterate(Bank.class, new ByteArrayInputStream(byteArray))
-                .forEach(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void cainiao(Blackhole BH) {
-//        com.cainiao.ai.seq.csv.CsvType.of(Bank.class, false)
-//                .csvReader(',')
-//                .read(com.cainiao.ai.seq.InputSource.of(byteArray), 1)
-//                .supply(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static class Bank {
+
         @Parsed(index = 0)
         public String bankName;
 
@@ -79,13 +72,6 @@ public class CSVBank {
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(CSVBank.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

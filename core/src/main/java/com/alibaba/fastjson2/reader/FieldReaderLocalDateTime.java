@@ -3,7 +3,6 @@ package com.alibaba.fastjson2.reader;
 import com.alibaba.fastjson2.JSONReader;
 import com.alibaba.fastjson2.schema.JSONSchema;
 import com.alibaba.fastjson2.util.DateUtils;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
@@ -14,125 +13,72 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.function.BiConsumer;
 
-public final class FieldReaderLocalDateTime<T>
-        extends FieldReaderDateTimeCodec<T> {
-    FieldReaderLocalDateTime(
-            String fieldName,
-            Type fieldType,
-            Class fieldClass,
-            int ordinal,
-            long features,
-            String format,
-            Locale locale,
-            Object defaultValue,
-            JSONSchema schema,
-            Field field,
-            Method method,
-            BiConsumer<T, ZonedDateTime> function
-    ) {
-        super(
-                fieldName,
-                fieldType,
-                fieldClass,
-                ordinal,
-                features,
-                format,
-                locale,
-                defaultValue,
-                schema,
-                method,
-                field,
-                function,
-                format != null ? new ObjectReaderImplLocalDateTime(format, locale) : ObjectReaderImplLocalDateTime.INSTANCE
-        );
+public final class FieldReaderLocalDateTime<T> extends FieldReaderDateTimeCodec<T> {
+
+    FieldReaderLocalDateTime(String fieldName, Type fieldType, Class fieldClass, int ordinal, long features, String format, Locale locale, Object defaultValue, JSONSchema schema, Field field, Method method, BiConsumer<T, ZonedDateTime> function) {
+        super(fieldName, fieldType, fieldClass, ordinal, features, format, locale, defaultValue, schema, method, field, function, format != null ? new ObjectReaderImplLocalDateTime(format, locale) : ObjectReaderImplLocalDateTime.INSTANCE);
     }
 
     public boolean supportAcceptType(Class valueClass) {
-        return fieldClass == Instant.class || fieldClass == Long.class;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void readFieldValue(JSONReader jsonReader, Object object) {
-        // 若使用的是JSONReaderJSONB则使用JSONReaderJSONB定义的时间反序列化方法
-        LocalDateTime date;
-        if (jsonReader.jsonb) {
-            date = (LocalDateTime) dateReader.readJSONBObject(jsonReader, fieldType, fieldName, features);
-        } else {
-            date = (LocalDateTime) dateReader.readObject(jsonReader, fieldType, fieldName, features);
-        }
-        // LocalDateTime date = (LocalDateTime) dateReader.readObject(jsonReader, fieldType, fieldName, features);
-        accept(object, date);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(Object object, long value) {
-        Instant instant = Instant.ofEpochMilli(value);
-        ZonedDateTime zdt = instant.atZone(DateUtils.DEFAULT_ZONE_ID);
-        LocalDateTime ldt = zdt.toLocalDateTime();
-        accept(object, ldt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void accept(Object object, Date value) {
-        Instant instant = value.toInstant();
-        ZonedDateTime zdt = instant.atZone(DateUtils.DEFAULT_ZONE_ID);
-        LocalDateTime ldt = zdt.toLocalDateTime();
-        accept(object, ldt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void acceptNull(Object object) {
-        accept(object, (LocalDateTime) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void accept(Object object, Instant instant) {
-        ZonedDateTime zdt = instant.atZone(DateUtils.DEFAULT_ZONE_ID);
-        LocalDateTime ldt = zdt.toLocalDateTime();
-        accept(object, ldt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void accept(Object object, ZonedDateTime zdt) {
-        LocalDateTime ldt = zdt.toLocalDateTime();
-        accept(object, ldt);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(Date value) {
-        Instant instant = value.toInstant();
-        ZonedDateTime zdt = instant.atZone(DateUtils.DEFAULT_ZONE_ID);
-        return zdt.toLocalDateTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(Instant instant) {
-        ZonedDateTime zdt = instant.atZone(DateUtils.DEFAULT_ZONE_ID);
-        return zdt.toLocalDateTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(ZonedDateTime zdt) {
-        return zdt.toLocalDateTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(LocalDateTime ldt) {
-        return ldt;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(long millis) {
-        Instant instant = Instant.ofEpochMilli(millis);
-        ZonedDateTime zdt = instant.atZone(DateUtils.DEFAULT_ZONE_ID);
-        return zdt.toLocalDateTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void accept(Object object, LocalDateTime value) {
-        if (value == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
-            return;
-        }
-
-        propertyAccessor.setObject(object, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -1,105 +1,132 @@
 package com.alibaba.fastjson2.benchmark.vo;
 
 import com.alibaba.fastjson2.annotation.JSONField;
-
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CartItemDO2
-        implements Serializable {
+public class CartItemDO2 implements Serializable {
+
     private static final long serialVersionUID = -3291877592429392571L;
+
     private String id = "myId";
+
     private long cartId;
+
     @JSONField(format = "symbol")
     public String getId() {
-        return id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setId(String id) {
-        this.id = id;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public long getCartId() {
-        return cartId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setCartId(long cartId) {
-        this.cartId = cartId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public long getUserId() {
-        return userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setUserId(long userId) {
-        this.userId = userId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public String getTrackId() {
-        return trackId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setTrackId(String trackId) {
-        this.trackId = trackId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public long getItemId() {
-        return itemId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setItemId(long itemId) {
-        this.itemId = itemId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public long getSkuId() {
-        return skuId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setSkuId(long skuId) {
-        this.skuId = skuId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public int getQuantity() {
-        return quantity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setQuantity(int quantity) {
-        this.quantity = quantity;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public int getMainType() {
-        return mainType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setMainType(int mainType) {
-        this.mainType = mainType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public long getTpId() {
-        return tpId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTpId(long tpId) {
-        this.tpId = tpId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getSubType() {
-        return subType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSubType(long subType) {
-        this.subType = subType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getCityCode() {
-        return cityCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCityCode(long cityCode) {
-        this.cityCode = cityCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getAttributes() {
-        return attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttributes(Map<String, String> attributes) {
-        this.attributes = attributes;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private long userId;
+
     private String trackId = "myTrackId";
+
     private long itemId;
+
     private long skuId;
+
     private int quantity;
+
     private int mainType;
+
     private long tpId;
+
     private long subType;
+
     public long cityCode;
+
     private Map<String, String> attributes = new HashMap();
 }

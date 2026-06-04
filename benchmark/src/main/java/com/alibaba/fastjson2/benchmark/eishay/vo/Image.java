@@ -4,18 +4,24 @@ import java.util.Objects;
 
 //@com.alibaba.fastjson2.annotation.JSONCompiled
 //@com.alibaba.fastjson2.annotation.JSONType(disableReferenceDetect = true, disableArrayMapping = true, disableSmartMatch = true, disableAutoType = true, disableJSONB = true)
-public class Image
-        implements java.io.Serializable {
+public class Image implements java.io.Serializable {
+
     private static final long serialVersionUID = 1L;
 
     public enum Size {
+
         SMALL, LARGE
     }
 
     private int height;
+
     private Size size;
-    private String title; // Can be null
+
+    // Can be null
+    private String title;
+
     private String uri;
+
     private int width;
 
     public Image() {
@@ -30,59 +36,52 @@ public class Image
     }
 
     public void setUri(String uri) {
-        this.uri = uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTitle(String title) {
-        this.title = title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWidth(int width) {
-        this.width = width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHeight(int height) {
-        this.height = height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSize(Size size) {
-        this.size = size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getUri() {
-        return uri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTitle() {
-        return title;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getWidth() {
-        return width;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getHeight() {
-        return height;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Size getSize() {
-        return size;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        Image image = (Image) o;
-        return height == image.height && width == image.width && size == image.size && Objects.equals(title, image.title) && Objects.equals(uri, image.uri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(height, size, title, uri, width);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

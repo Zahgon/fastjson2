@@ -4,12 +4,14 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson2.JSONException;
 import com.alibaba.fastjson2.JSONWriter;
 import com.alibaba.fastjson2.writer.ObjectWriter;
-
 import java.util.List;
 
 public class JSONSerializer {
+
     public final SerializeWriter out;
+
     final JSONWriter raw;
+
     SerialContext context;
 
     public JSONSerializer() {
@@ -35,181 +37,115 @@ public class JSONSerializer {
     }
 
     public static JSONSerializer getJSONSerializer(JSONWriter writer) {
-        JSONSerializer serializer = null;
-        Object attachment = writer.getAttachment();
-        if (attachment == null) {
-            attachment = serializer = new JSONSerializer(writer);
-            writer.setAttachment(attachment);
-        } else if (attachment instanceof JSONSerializer) {
-            serializer = (JSONSerializer) attachment;
-        } else {
-            serializer = new JSONSerializer(writer);
-        }
-        return serializer;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void config(SerializerFeature feature, boolean state) {
-        if (!state) {
-            throw new JSONException("not support");
-        }
-
-        JSONWriter.Context ctx = raw.getContext();
-
-        switch (feature) {
-            case UseISO8601DateFormat:
-                ctx.setDateFormat("iso8601");
-                break;
-            case WriteMapNullValue:
-                ctx.config(JSONWriter.Feature.WriteNulls);
-                break;
-            case WriteNullListAsEmpty:
-                ctx.config(JSONWriter.Feature.WriteNullListAsEmpty);
-                break;
-            case WriteNullStringAsEmpty:
-                ctx.config(JSONWriter.Feature.WriteNullStringAsEmpty);
-                break;
-            case WriteNullNumberAsZero:
-                ctx.config(JSONWriter.Feature.WriteNullNumberAsZero);
-                break;
-            case WriteNullBooleanAsFalse:
-                ctx.config(JSONWriter.Feature.WriteNullBooleanAsFalse);
-                break;
-            case BrowserCompatible:
-                ctx.config(JSONWriter.Feature.BrowserCompatible);
-                break;
-            case BrowserSecure:
-                ctx.config(JSONWriter.Feature.BrowserSecure);
-                break;
-            case WriteClassName:
-                ctx.config(JSONWriter.Feature.WriteClassName);
-                break;
-            case WriteNonStringValueAsString:
-                ctx.config(JSONWriter.Feature.WriteNonStringValueAsString);
-                break;
-            case WriteEnumUsingToString:
-                ctx.config(JSONWriter.Feature.WriteEnumUsingToString);
-                break;
-            case NotWriteRootClassName:
-                ctx.config(JSONWriter.Feature.NotWriteRootClassName);
-                break;
-            case IgnoreErrorGetter:
-                ctx.config(JSONWriter.Feature.IgnoreErrorGetter);
-                break;
-            case WriteDateUseDateFormat:
-                ctx.setDateFormat(JSON.DEFAULT_DATE_FORMAT);
-                break;
-            case BeanToArray:
-                ctx.config(JSONWriter.Feature.BeanToArray);
-                break;
-            case UseSingleQuotes:
-                ctx.config(JSONWriter.Feature.UseSingleQuotes);
-                break;
-            default:
-                break;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void write(boolean value) {
-        raw.writeBool(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeInt(int i) {
-        raw.writeInt32(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void write(String text) {
-        raw.writeString(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeLong(long i) {
-        raw.writeInt64(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeNull() {
-        raw.writeNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void write(Object object) {
-        raw.writeAny(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void writeAs(Object object, Class type) {
-        ObjectWriter objectWriter = raw.getObjectWriter(type);
-        objectWriter.write(raw, object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return this.raw.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<PropertyFilter> getPropertyFilters() {
-        return this.out.getPropertyFilters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ValueFilter> getValueFilters() {
-        return this.out.getValueFilters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public List<NameFilter> getNameFilters() {
-        return this.out.getNameFilters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<BeforeFilter> getBeforeFilters() {
-        return this.out.getBeforeFilters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<AfterFilter> getAfterFilters() {
-        return this.out.getAfterFilters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SerializeConfig getMapping() {
-        return out.config;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SerializeWriter getWriter() {
-        return out;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectSerializer getObjectWriter(Class<?> clazz) {
-        return out.config.getObjectWriter(clazz);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void write(SerializeWriter out, Object object) {
-        out.raw.writeAny(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SerialContext getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContext(SerialContext context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final boolean containsReference(Object value) {
-        return out.raw.containsReference(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void writeReference(Object object) {
-        out.raw.writeReference(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void incrementIndent() {
-        out.raw.incrementIndent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final void decrementIdent() {
-        out.raw.decrementIdent();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void println() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContext(SerialContext parent, Object object, Object fieldName, int features) {
-        this.setContext(parent, object, fieldName, features, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContext(SerialContext parent, Object object, Object fieldName, int features, int fieldFeatures) {
-        this.setContext(new SerialContext(parent, object, fieldName, features, fieldFeatures));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

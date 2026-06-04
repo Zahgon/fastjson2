@@ -1,11 +1,10 @@
 package com.alibaba.fastjson2.function.impl;
 
 import com.alibaba.fastjson2.JSONException;
-
 import java.util.function.Function;
 
-public final class ToNumber
-        implements Function {
+public final class ToNumber implements Function {
+
     final Number defaultValue;
 
     public ToNumber(Number defaultValue) {
@@ -14,18 +13,6 @@ public final class ToNumber
 
     @Override
     public Object apply(Object o) {
-        if (o == null) {
-            return defaultValue;
-        }
-
-        if (o instanceof Boolean) {
-            return (Boolean) o ? 1 : 0;
-        }
-
-        if (o instanceof Number) {
-            return o;
-        }
-
-        throw new JSONException("can not cast to Number " + o.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

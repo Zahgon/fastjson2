@@ -3,7 +3,6 @@ package com.alibaba.fastjson2.benchmark.jjb;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.dslplatform.json.CompiledJson;
 import com.dslplatform.json.JsonAttribute;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -11,250 +10,267 @@ import java.util.List;
 import java.util.UUID;
 
 @CompiledJson
-//@com.alibaba.fastjson2.annotation.JSONCompiled
-public class Clients {
+public class //@com.alibaba.fastjson2.annotation.JSONCompiled
+Clients {
+
     private List<Client> clients;
 
     public List<Client> getClients() {
-        return clients;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClients(List<Client> clients) {
-        this.clients = clients;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @CompiledJson
-//    @com.alibaba.fastjson2.annotation.JSONCompiled
-    public static final class Client {
+    public static final class //    @com.alibaba.fastjson2.annotation.JSONCompiled
+    Client {
+
         private long id;
+
         private int index;
+
         private UUID guid;
+
         @JSONField(name = "isActive")
         private boolean isActive;
+
         private BigDecimal balance;
+
         private String picture;
+
         private int age;
+
         private EyeColor eyeColor;
+
         private String name;
+
         private String gender;
+
         private String company;
+
         private String[] emails;
+
         private long[] phones;
+
         private String address;
+
         private String about;
+
         private LocalDate registered;
+
         private double latitude;
+
         private double longitude;
+
         @JsonAttribute(nullable = false)
         private List<String> tags;
+
         @JsonAttribute(nullable = false)
         private List<Partner> partners;
 
         public long getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setId(long id) {
-            this.id = id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getIndex() {
-            return index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setIndex(int index) {
-            this.index = index;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public UUID getGuid() {
-            return guid;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setGuid(UUID guid) {
-            this.guid = guid;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean getIsActive() {
-            return isActive;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setIsActive(boolean active) {
-            isActive = active;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public BigDecimal getBalance() {
-            return balance;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setBalance(BigDecimal balance) {
-            this.balance = balance;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getPicture() {
-            return picture;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPicture(String picture) {
-            this.picture = picture;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getAge() {
-            return age;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setAge(int age) {
-            this.age = age;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public EyeColor getEyeColor() {
-            return eyeColor;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setEyeColor(EyeColor eyeColor) {
-            this.eyeColor = eyeColor;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setName(String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getGender() {
-            return gender;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setGender(String gender) {
-            this.gender = gender;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getCompany() {
-            return company;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setCompany(String company) {
-            this.company = company;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String[] getEmails() {
-            return emails;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setEmails(String[] emails) {
-            this.emails = emails;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long[] getPhones() {
-            return phones;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPhones(long[] phones) {
-            this.phones = phones;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getAddress() {
-            return address;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setAddress(String address) {
-            this.address = address;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getAbout() {
-            return about;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setAbout(String about) {
-            this.about = about;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public LocalDate getRegistered() {
-            return registered;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setRegistered(LocalDate registered) {
-            this.registered = registered;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public double getLatitude() {
-            return latitude;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setLatitude(double latitude) {
-            this.latitude = latitude;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public double getLongitude() {
-            return longitude;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setLongitude(double longitude) {
-            this.longitude = longitude;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<String> getTags() {
-            return tags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setTags(List<String> tags) {
-            this.tags = tags;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public List<Partner> getPartners() {
-            return partners;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setPartners(List<Partner> partners) {
-            this.partners = partners;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public enum EyeColor {
-        BROWN,
-        BLUE,
-        GREEN;
+
+        BROWN, BLUE, GREEN;
 
         public static EyeColor fromNumber(int i) {
-            if (i == 0) {
-                return BROWN;
-            }
-            if (i == 1) {
-                return BLUE;
-            }
-            return GREEN;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @CompiledJson
     public static final class Partner {
+
         private long id;
+
         private String name;
+
         private OffsetDateTime since;
 
         public long getId() {
-            return id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setId(long id) {
-            this.id = id;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public String getName() {
-            return name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setName(String name) {
-            this.name = name;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public OffsetDateTime getSince() {
-            return since;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public void setSince(OffsetDateTime since) {
-            this.since = since;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

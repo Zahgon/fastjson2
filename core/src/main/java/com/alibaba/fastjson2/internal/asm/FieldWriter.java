@@ -31,16 +31,15 @@ package com.alibaba.fastjson2.internal.asm;
  * @author Eric Bruneton
  */
 public final class FieldWriter {
+
     FieldWriter fv;
 
     /**
      * Where the constants used in this FieldWriter must be stored.
      */
-//    private final SymbolTable symbolTable;
-
+    //    private final SymbolTable symbolTable;
     // Note: fields are ordered as in the field_info structure, and those related to attributes are
     // ordered as in Section 4.7 of the JVMS.
-
     private final int accessFlags;
 
     /**
@@ -61,12 +60,8 @@ public final class FieldWriter {
      * @param name        the field's name.
      * @param descriptor  the field's descriptor (see {@link Type}).
      */
-    FieldWriter(
-            final SymbolTable symbolTable,
-            final int access,
-            final String name,
-            final String descriptor) {
-//        this.symbolTable = symbolTable;
+    FieldWriter(final SymbolTable symbolTable, final int access, final String name, final String descriptor) {
+        //        this.symbolTable = symbolTable;
         this.accessFlags = access;
         this.nameIndex = symbolTable.addConstantUtf8(name);
         this.descriptorIndex = symbolTable.addConstantUtf8(descriptor);
@@ -79,12 +74,6 @@ public final class FieldWriter {
      * @param output where the field_info structure must be put.
      */
     void putFieldInfo(final ByteVector output) {
-        // Put the access_flags, name_index and descriptor_index fields.
-        int mask = 0;
-        output.putShort(accessFlags & ~mask).putShort(nameIndex).putShort(descriptorIndex);
-        // Compute and put the attributes_count field.
-        // For ease of reference, we use here the same attribute order as in Section 4.7 of the JVMS.
-        int attributesCount = 0;
-        output.putShort(attributesCount);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

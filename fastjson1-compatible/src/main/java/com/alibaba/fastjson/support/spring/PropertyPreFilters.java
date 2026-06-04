@@ -1,7 +1,6 @@
 package com.alibaba.fastjson.support.spring;
 
 import com.alibaba.fastjson.serializer.SimplePropertyPreFilter;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -12,40 +11,35 @@ import java.util.List;
  * @author liuming
  */
 public class PropertyPreFilters {
+
     private List<MySimplePropertyPreFilter> filters = new ArrayList<>();
 
     public MySimplePropertyPreFilter addFilter() {
-        MySimplePropertyPreFilter filter = new MySimplePropertyPreFilter();
-        filters.add(filter);
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MySimplePropertyPreFilter addFilter(String... properties) {
-        MySimplePropertyPreFilter filter = new MySimplePropertyPreFilter(properties);
-        filters.add(filter);
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MySimplePropertyPreFilter addFilter(Class<?> clazz, String... properties) {
-        MySimplePropertyPreFilter filter = new MySimplePropertyPreFilter(clazz, properties);
-        filters.add(filter);
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<MySimplePropertyPreFilter> getFilters() {
-        return filters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFilters(List<MySimplePropertyPreFilter> filters) {
-        this.filters = filters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MySimplePropertyPreFilter[] toFilters() {
-        return filters.toArray(new MySimplePropertyPreFilter[]{});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public class MySimplePropertyPreFilter
-            extends SimplePropertyPreFilter {
+    public class MySimplePropertyPreFilter extends SimplePropertyPreFilter {
+
         public MySimplePropertyPreFilter() {
         }
 
@@ -58,17 +52,11 @@ public class PropertyPreFilters {
         }
 
         public MySimplePropertyPreFilter addExcludes(String... filters) {
-            for (int i = 0; i < filters.length; i++) {
-                this.getExcludes().add(filters[i]);
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public MySimplePropertyPreFilter addIncludes(String... filters) {
-            for (int i = 0; i < filters.length; i++) {
-                this.getIncludes().add(filters[i]);
-            }
-            return this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

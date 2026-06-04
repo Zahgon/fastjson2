@@ -5,7 +5,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class TypeCollector {
-//    static final String JSON_TYPE = ASMUtils.desc(JSONType.class);
+
+    //    static final String JSON_TYPE = ASMUtils.desc(JSONType.class);
     static final Map<String, String> PRIMITIVES;
 
     static {
@@ -27,8 +28,7 @@ public class TypeCollector {
 
     protected MethodCollector collector;
 
-//    protected boolean jsonType;
-
+    //    protected boolean jsonType;
     public TypeCollector(String methodName, Class<?>[] parameterTypes) {
         this.methodName = methodName;
         this.parameterTypes = parameterTypes;
@@ -36,44 +36,15 @@ public class TypeCollector {
     }
 
     protected MethodCollector visitMethod(int access, String name, String desc) {
-        if (collector != null) {
-            return null;
-        }
-
-        if (!name.equals(methodName)) {
-            return null;
-        }
-
-        Type[] argTypes = Type.getArgumentTypes(desc);
-        int longOrDoubleQuantity = 0;
-        for (int i = 0; i < argTypes.length; i++) {
-            Type t = argTypes[i];
-            String className = t.getClassName();
-            if ("long".equals(className) || "double".equals(className)) {
-                longOrDoubleQuantity++;
-            }
-        }
-
-        if (argTypes.length != this.parameterTypes.length) {
-            return null;
-        }
-        for (int i = 0; i < argTypes.length; i++) {
-            if (!correctTypeName(argTypes[i], this.parameterTypes[i].getName())) {
-                return null;
-            }
-        }
-
-        return collector = new MethodCollector(
-                Modifier.isStatic(access) ? 0 : 1,
-                argTypes.length + longOrDoubleQuantity);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-//
-//    public void visitAnnotation(String desc) {
-//        if (JSON_TYPE.equals(desc)) {
-//            jsonType = true;
-//        }
-//    }
 
+    //
+    //    public void visitAnnotation(String desc) {
+    //        if (JSON_TYPE.equals(desc)) {
+    //            jsonType = true;
+    //        }
+    //    }
     private boolean correctTypeName(Type type, String paramTypeName) {
         String typeName = type.getClassName();
         // array notation needs cleanup.
@@ -94,9 +65,6 @@ public class TypeCollector {
     }
 
     public String[] getParameterNamesForMethod() {
-        if (collector == null || !collector.debugInfoPresent) {
-            return new String[0];
-        }
-        return collector.getResult().split(",");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

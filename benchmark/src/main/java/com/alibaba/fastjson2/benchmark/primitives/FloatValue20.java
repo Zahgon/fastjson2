@@ -11,12 +11,13 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class FloatValue20 {
+
     static String str;
+
     static ObjectMapper mapper = new ObjectMapper();
 
     public FloatValue20() {
@@ -30,33 +31,20 @@ public class FloatValue20 {
 
     @Benchmark
     public void fastjson1(Blackhole bh) {
-        bh.consume(
-                com.alibaba.fastjson.JSON.parseObject(str, FloatValue20Field.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(
-                JSON.parseObject(str, FloatValue20Field.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(
-                mapper.readValue(str, FloatValue20Field.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(FloatValue20.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -10,11 +10,12 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.util.concurrent.TimeUnit;
 
 public class NumberValueBeanCase {
+
     static String result;
+
     static ObjectMapper mapper = new ObjectMapper();
 
     static {
@@ -29,34 +30,25 @@ public class NumberValueBeanCase {
         numberValueBean.setValue8(0.18867346119788797);
         numberValueBean.setValue9(1.23456789E107);
         numberValueBean.setValue10(1.23456789E-97);
-
         result = io.github.wycst.wast.json.JSON.toJsonString(numberValueBean);
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws JsonProcessingException {
-        bh.consume(mapper.readValue(result, NumberValueBean.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(JSON.parseObject(result, NumberValueBean.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void wastjson(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(result, NumberValueBean.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-//        io.github.wycst.wast.json.JSON.parseObject(result, NumberValueBean.class);
-        Options options = new OptionsBuilder()
-                .include(NumberValueBeanCase.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

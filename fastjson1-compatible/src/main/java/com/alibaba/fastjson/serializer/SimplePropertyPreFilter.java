@@ -2,9 +2,8 @@ package com.alibaba.fastjson.serializer;
 
 import java.util.Set;
 
-public class SimplePropertyPreFilter
-        extends com.alibaba.fastjson2.filter.SimplePropertyPreFilter
-        implements SerializeFilter {
+public class SimplePropertyPreFilter extends com.alibaba.fastjson2.filter.SimplePropertyPreFilter implements SerializeFilter {
+
     public SimplePropertyPreFilter(String... properties) {
         super(properties);
     }
@@ -15,11 +14,11 @@ public class SimplePropertyPreFilter
 
     @Override
     public Set<String> getIncludes() {
-        return super.getIncludes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Set<String> getExcludes() {
-        return super.getExcludes();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

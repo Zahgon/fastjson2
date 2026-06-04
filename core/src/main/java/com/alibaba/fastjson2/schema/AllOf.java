@@ -4,8 +4,8 @@ import com.alibaba.fastjson2.JSONArray;
 import com.alibaba.fastjson2.JSONException;
 import com.alibaba.fastjson2.JSONObject;
 
-final class AllOf
-        extends JSONSchema {
+final class AllOf extends JSONSchema {
+
     final JSONSchema[] items;
 
     public AllOf(JSONSchema[] items) {
@@ -19,19 +19,17 @@ final class AllOf
         if (items == null || items.isEmpty()) {
             throw new JSONException("allOf not found");
         }
-
         this.items = new JSONSchema[items.size()];
         Type type = null;
         for (int i = 0; i < this.items.length; i++) {
             JSONSchema itemSchema = null;
-
             Object item = items.get(i);
             if (item instanceof Boolean) {
                 itemSchema = (Boolean) item ? Any.INSTANCE : Any.NOT_ANY;
             } else {
                 JSONObject itemObject = (JSONObject) item;
                 if (!itemObject.containsKey("$ref") && !itemObject.containsKey("type") && type != null) {
-                    switch (type) {
+                    switch(type) {
                         case String:
                             itemSchema = new StringSchema(itemObject);
                             break;
@@ -58,7 +56,6 @@ final class AllOf
                     itemSchema = JSONSchema.of(itemObject, parent);
                 }
             }
-
             type = itemSchema.getType();
             this.items[i] = itemSchema;
         }
@@ -66,17 +63,11 @@ final class AllOf
 
     @Override
     public Type getType() {
-        return Type.AllOf;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ValidateResult validateInternal(Object value) {
-        for (JSONSchema item : items) {
-            ValidateResult result = item.validate(value);
-            if (!result.isSuccess()) {
-                return result;
-            }
-        }
-        return SUCCESS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

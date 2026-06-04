@@ -38,25 +38,26 @@ package com.alibaba.fastjson2.internal.asm;
  * 4.7.23</a>
  */
 final class Symbol {
+
     final int index;
+
     final int tag;
+
     final String owner;
+
     final String name;
+
     final String value;
+
     final long data;
+
     int info;
+
     final int hashCode;
+
     Symbol next;
 
-    Symbol(
-            int index,
-            int tag,
-            String owner,
-            String name,
-            String value,
-            long data,
-            int hashCode
-    ) {
+    Symbol(int index, int tag, String owner, String name, String value, long data, int hashCode) {
         this.index = index;
         this.tag = tag;
         this.owner = owner;
@@ -67,9 +68,6 @@ final class Symbol {
     }
 
     int getArgumentsAndReturnSizes() {
-        if (info == 0) {
-            info = Type.getArgumentsAndReturnSizes(value);
-        }
-        return info;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -8,7 +8,6 @@ import com.alibaba.fastjson.serializer.SerializeConfig;
 import com.alibaba.fastjson.serializer.SerializeFilter;
 import com.alibaba.fastjson.serializer.SerializerFeature;
 import com.alibaba.fastjson.util.IOUtils;
-
 import java.nio.charset.Charset;
 import java.util.Map;
 
@@ -26,8 +25,8 @@ import java.util.Map;
  * @see Feature
  * @since 2.0.2
  */
-
 public class FastJsonConfig {
+
     /**
      * default charset
      */
@@ -83,17 +82,11 @@ public class FastJsonConfig {
      */
     public FastJsonConfig() {
         this.charset = IOUtils.UTF8;
-
         this.serializeConfig = SerializeConfig.getGlobalInstance();
         this.parserConfig = ParserConfig.getGlobalInstance();
-
-        this.serializerFeatures = new SerializerFeature[]{
-                SerializerFeature.BrowserSecure
-        };
-
+        this.serializerFeatures = new SerializerFeature[] { SerializerFeature.BrowserSecure };
         this.serializeFilters = new SerializeFilter[0];
         this.features = new Feature[0];
-
         this.writeContentLength = true;
     }
 
@@ -101,115 +94,112 @@ public class FastJsonConfig {
      * @return the serializeConfig
      */
     public SerializeConfig getSerializeConfig() {
-        return serializeConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param serializeConfig the serializeConfig to set
      */
     public void setSerializeConfig(SerializeConfig serializeConfig) {
-        this.serializeConfig = serializeConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the parserConfig
      */
     public ParserConfig getParserConfig() {
-        return parserConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param parserConfig the parserConfig to set
      */
     public void setParserConfig(ParserConfig parserConfig) {
-        this.parserConfig = parserConfig;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the serializerFeatures
      */
     public SerializerFeature[] getSerializerFeatures() {
-        return serializerFeatures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param serializerFeatures the serializerFeatures to set
      */
     public void setSerializerFeatures(SerializerFeature... serializerFeatures) {
-        this.serializerFeatures = serializerFeatures;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the serializeFilters
      */
     public SerializeFilter[] getSerializeFilters() {
-        return serializeFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param serializeFilters the serializeFilters to set
      */
     public void setSerializeFilters(SerializeFilter... serializeFilters) {
-        this.serializeFilters = serializeFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the features
      */
     public Feature[] getFeatures() {
-        return features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param features the features to set
      */
     public void setFeatures(Feature... features) {
-        this.features = features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the classSerializeFilters
      */
     public Map<Class<?>, SerializeFilter> getClassSerializeFilters() {
-        return classSerializeFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param classSerializeFilters the classSerializeFilters to set
      */
-    public void setClassSerializeFilters(
-            Map<Class<?>, SerializeFilter> classSerializeFilters) {
-        this.classSerializeFilters = classSerializeFilters;
+    public void setClassSerializeFilters(Map<Class<?>, SerializeFilter> classSerializeFilters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the dateFormat
      */
     public String getDateFormat() {
-        dateFormat = JSON.DEFAULT_DATE_FORMAT;
-        return dateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param dateFormat the dateFormat to set
      */
     public void setDateFormat(String dateFormat) {
-        JSON.DEFAULT_DATE_FORMAT = dateFormat;
-        this.dateFormat = dateFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @return the charset
      */
     public Charset getCharset() {
-        return charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * @param charset the charset to set
      */
     public void setCharset(Charset charset) {
-        this.charset = charset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -218,7 +208,7 @@ public class FastJsonConfig {
      * @return the boolean
      */
     public boolean isWriteContentLength() {
-        return writeContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -227,7 +217,7 @@ public class FastJsonConfig {
      * @param writeContentLength the write content length
      */
     public void setWriteContentLength(boolean writeContentLength) {
-        this.writeContentLength = writeContentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +226,7 @@ public class FastJsonConfig {
      * @return the parse process
      */
     public ParseProcess getParseProcess() {
-        return parseProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -245,6 +235,6 @@ public class FastJsonConfig {
      * @param parseProcess the parse process
      */
     public void setParseProcess(ParseProcess parseProcess) {
-        this.parseProcess = parseProcess;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

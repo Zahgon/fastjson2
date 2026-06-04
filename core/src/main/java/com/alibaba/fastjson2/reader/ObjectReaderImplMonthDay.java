@@ -2,13 +2,12 @@ package com.alibaba.fastjson2.reader;
 
 import com.alibaba.fastjson2.JSONException;
 import com.alibaba.fastjson2.JSONReader;
-
 import java.lang.reflect.Type;
 import java.time.DateTimeException;
 import java.time.MonthDay;
 
-final class ObjectReaderImplMonthDay
-        extends ObjectReaderPrimitive<MonthDay> {
+final class ObjectReaderImplMonthDay extends ObjectReaderPrimitive<MonthDay> {
+
     static final ObjectReaderImplMonthDay INSTANCE = new ObjectReaderImplMonthDay();
 
     ObjectReaderImplMonthDay() {
@@ -17,32 +16,12 @@ final class ObjectReaderImplMonthDay
 
     @Override
     public MonthDay readJSONBObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.isInt()) {
-            return readMonthDayFromNumber(jsonReader);
-        }
-
-        String str = jsonReader.readString();
-        if (str == null || str.isEmpty()) {
-            return null;
-        }
-        return parseMonthDayString(jsonReader, str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MonthDay readObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.readIfNull()) {
-            return null;
-        }
-
-        if (jsonReader.isInt()) {
-            return readMonthDayFromNumber(jsonReader);
-        }
-
-        String str = jsonReader.readString();
-        if (str == null) {
-            return null;
-        }
-        return parseMonthDayString(jsonReader, str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static MonthDay readMonthDayFromNumber(JSONReader jsonReader) {
@@ -50,13 +29,11 @@ final class ObjectReaderImplMonthDay
         if (value <= 0) {
             throw new JSONException(jsonReader.info("read MonthDay error"));
         }
-
         int month = (int) (value / 100);
         int day = (int) (value % 100);
         if (month == 0 || day == 0) {
             throw new JSONException(jsonReader.info("read MonthDay error"));
         }
-
         try {
             return MonthDay.of(month, day);
         } catch (DateTimeException ex) {
@@ -69,7 +46,6 @@ final class ObjectReaderImplMonthDay
         if (len == 0) {
             throw new JSONException(jsonReader.info("read MonthDay error"));
         }
-
         int month;
         int day;
         if (len == 7 && str.charAt(0) == '-' && str.charAt(1) == '-' && str.charAt(4) == '-') {
@@ -81,11 +57,9 @@ final class ObjectReaderImplMonthDay
         } else {
             throw new JSONException(jsonReader.info("read MonthDay error"));
         }
-
         if (month < 0 || day < 0) {
             throw new JSONException(jsonReader.info("read MonthDay error"));
         }
-
         try {
             return MonthDay.of(month, day);
         } catch (DateTimeException ex) {

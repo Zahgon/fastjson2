@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2;
 
 import com.alibaba.fastjson2.util.Fnv;
-
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.Set;
@@ -18,11 +17,15 @@ import java.util.TreeSet;
  * @since 2.0.58
  */
 public final class SymbolTable {
+
     private final String[] names;
+
     private final long hashCode64;
+
     private final short[] mapping;
 
     private final long[] hashCodes;
+
     private final long[] hashCodesOrigin;
 
     /**
@@ -61,30 +64,25 @@ public final class SymbolTable {
         Set<String> set = new TreeSet<>(Arrays.asList(input));
         names = new String[set.size()];
         Iterator<String> it = set.iterator();
-
         for (int i = 0; i < names.length; i++) {
             if (it.hasNext()) {
                 names[i] = it.next();
             }
         }
-
         long[] hashCodes = new long[names.length];
         for (int i = 0; i < names.length; i++) {
             long hashCode = Fnv.hashCode64(names[i]);
             hashCodes[i] = hashCode;
         }
         this.hashCodesOrigin = hashCodes;
-
         this.hashCodes = Arrays.copyOf(hashCodes, hashCodes.length);
         Arrays.sort(this.hashCodes);
-
         mapping = new short[this.hashCodes.length];
         for (int i = 0; i < hashCodes.length; i++) {
             long hashCode = hashCodes[i];
             int index = Arrays.binarySearch(this.hashCodes, hashCode);
             mapping[index] = (short) i;
         }
-
         long hashCode64 = Fnv.MAGIC_HASH_CODE;
         for (long hashCode : hashCodes) {
             hashCode64 ^= hashCode;
@@ -99,7 +97,7 @@ public final class SymbolTable {
      * @return the number of names
      */
     public int size() {
-        return names.length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -111,7 +109,7 @@ public final class SymbolTable {
      * @return the 64-bit hash code of this symbol table
      */
     public long hashCode64() {
-        return hashCode64;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -121,13 +119,7 @@ public final class SymbolTable {
      * @return the name if found, {@code null} otherwise
      */
     public String getNameByHashCode(long hashCode) {
-        int m = Arrays.binarySearch(hashCodes, hashCode);
-        if (m < 0) {
-            return null;
-        }
-
-        int index = this.mapping[m];
-        return names[index];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -137,12 +129,7 @@ public final class SymbolTable {
      * @return the ordinal (1-based) if found, -1 otherwise
      */
     public int getOrdinalByHashCode(long hashCode) {
-        int m = Arrays.binarySearch(hashCodes, hashCode);
-        if (m < 0) {
-            return -1;
-        }
-
-        return this.mapping[m] + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -152,12 +139,7 @@ public final class SymbolTable {
      * @return the ordinal (1-based) if found, -1 otherwise
      */
     public int getOrdinal(String name) {
-        int m = Arrays.binarySearch(hashCodes, Fnv.hashCode64(name));
-        if (m < 0) {
-            return -1;
-        }
-
-        return this.mapping[m] + 1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -168,7 +150,7 @@ public final class SymbolTable {
      * @throws ArrayIndexOutOfBoundsException if the ordinal is invalid
      */
     public String getName(int ordinal) {
-        return names[ordinal - 1];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -179,6 +161,6 @@ public final class SymbolTable {
      * @throws ArrayIndexOutOfBoundsException if the ordinal is invalid
      */
     public long getHashCode(int ordinal) {
-        return hashCodesOrigin[ordinal - 1];
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

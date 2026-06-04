@@ -9,12 +9,13 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class StringField20 {
+
     static String str;
+
     static ObjectMapper mapper = new ObjectMapper();
 
     public StringField20() {
@@ -28,64 +29,38 @@ public class StringField20 {
 
     @Benchmark
     public com.alibaba.fastjson2.benchmark.primitives.vo.StringField20 fastjson1() {
-        return com.alibaba.fastjson.JSON.parseObject(str, com.alibaba.fastjson2.benchmark.primitives.vo.StringField20.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public com.alibaba.fastjson2.benchmark.primitives.vo.StringField20 fastjson2() {
-        return JSON.parseObject(str, com.alibaba.fastjson2.benchmark.primitives.vo.StringField20.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public com.alibaba.fastjson2.benchmark.primitives.vo.StringField20 jackson() throws Exception {
-        return mapper.readValue(str, com.alibaba.fastjson2.benchmark.primitives.vo.StringField20.class);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Test
     public void fastjson2_perf_test() {
-        for (int i = 0; i < 10; i++) {
-            fastjson2_perf();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fastjson2_perf() {
-        long start = System.currentTimeMillis();
-        for (int i = 0; i < 1000 * 1000; ++i) {
-            JSON.parseObject(str, com.alibaba.fastjson2.benchmark.primitives.vo.StringField20.class);
-        }
-        long millis = System.currentTimeMillis() - start;
-        System.out.println(com.alibaba.fastjson2.benchmark.primitives.vo.StringField20.class.getSimpleName() + " : " + millis);
-        // zulu17.32.13 : 418
-        // zulu11.52.13 :
-        // zulu8.58.0.13 : 598
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     //    @Test
     public void fastjson1_perf_test() {
-        for (int i = 0; i < 10; i++) {
-            fastjson1_perf();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void fastjson1_perf() {
-        long start = System.currentTimeMillis();
-        for (int i = 0; i < 1000 * 1000; ++i) {
-            com.alibaba.fastjson.JSON.parseObject(str, com.alibaba.fastjson2.benchmark.primitives.vo.StringField20.class);
-        }
-        long millis = System.currentTimeMillis() - start;
-        System.out.println(com.alibaba.fastjson2.benchmark.primitives.vo.StringField20.class.getSimpleName() + " : " + millis);
-        // zulu17.32.13 : 365
-        // zulu11.52.13 :
-        // zulu8.58.0.13 : 605
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(StringField20.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

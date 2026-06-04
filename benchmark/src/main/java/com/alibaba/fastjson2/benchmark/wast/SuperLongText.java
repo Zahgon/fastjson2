@@ -11,7 +11,6 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.*;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -25,15 +24,15 @@ import java.util.zip.ZipInputStream;
  * 2022/6/3 8:56
  */
 public class SuperLongText {
+
     private static String result;
+
     static ObjectMapper mapper = new ObjectMapper();
 
     static {
-        try (
-                InputStream fis = LargeFile26MTest.class.getClassLoader().getResourceAsStream("data/citylots.json.zip");
-                BufferedInputStream bis = new BufferedInputStream(fis);
-                ZipInputStream zipIn = new ZipInputStream(bis)
-        ) {
+        try (InputStream fis = LargeFile26MTest.class.getClassLoader().getResourceAsStream("data/citylots.json.zip");
+            BufferedInputStream bis = new BufferedInputStream(fis);
+            ZipInputStream zipIn = new ZipInputStream(bis)) {
             zipIn.getNextEntry();
             result = IOUtils.toString(zipIn, "UTF-8");
         } catch (Throwable ex) {
@@ -43,31 +42,25 @@ public class SuperLongText {
 
     //    @Benchmark
     public void fastjson(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson.JSON.parseObject(result, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(com.alibaba.fastjson2.JSON.parseObject(result, Map.class, JSONReader.Feature.UseBigDecimalForDoubles));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(result, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void wastjson(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(result, Map.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(SuperLongText.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MINUTES)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

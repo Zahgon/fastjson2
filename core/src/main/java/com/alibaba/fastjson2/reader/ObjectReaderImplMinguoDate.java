@@ -1,7 +1,6 @@
 package com.alibaba.fastjson2.reader;
 
 import com.alibaba.fastjson2.JSONReader;
-
 import java.lang.reflect.Type;
 import java.time.DateTimeException;
 import java.time.LocalDate;
@@ -11,8 +10,8 @@ import java.time.chrono.Era;
 import java.time.chrono.MinguoChronology;
 import java.time.chrono.MinguoDate;
 
-final class ObjectReaderImplMinguoDate
-        extends ObjectReaderPrimitive<MinguoDate> {
+final class ObjectReaderImplMinguoDate extends ObjectReaderPrimitive<MinguoDate> {
+
     static final ObjectReaderImplMinguoDate INSTANCE = new ObjectReaderImplMinguoDate();
 
     ObjectReaderImplMinguoDate() {
@@ -21,20 +20,12 @@ final class ObjectReaderImplMinguoDate
 
     @Override
     public MinguoDate readJSONBObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        String str = jsonReader.readString();
-        if (str == null || str.isEmpty()) {
-            return null;
-        }
-        return (MinguoDate) parseChronoLocalDate(str, MinguoChronology.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public MinguoDate readObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        String str = jsonReader.readString();
-        if (str == null) {
-            return null;
-        }
-        return (MinguoDate) parseChronoLocalDate(str, MinguoChronology.INSTANCE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static ChronoLocalDate parseChronoLocalDate(String str, Chronology chronology) {
@@ -45,17 +36,14 @@ final class ObjectReaderImplMinguoDate
             if (!chronology.getId().equals(chronologyId)) {
                 throw new DateTimeException("Invalid chronology: " + chronologyId);
             }
-
             String eraText = str.substring(firstSpace + 1, secondSpace);
             Era era = findEra(chronology, eraText);
             if (era == null) {
                 throw new DateTimeException("Invalid era: " + eraText);
             }
-
             int[] ymd = parseChronoDatePart(str.substring(secondSpace + 1));
             return chronology.date(era, ymd[0], ymd[1], ymd[2]);
         }
-
         LocalDate isoDate = LocalDate.parse(str);
         return chronology.date(isoDate);
     }
@@ -78,11 +66,10 @@ final class ObjectReaderImplMinguoDate
         if (firstDash <= 0 || secondDash <= firstDash + 1 || secondDash + 1 >= text.length()) {
             throw new DateTimeException("Invalid date: " + text);
         }
-
         int year = parseChronoInt(text, 0, firstDash);
         int month = parseChronoInt(text, firstDash + 1, secondDash);
         int day = parseChronoInt(text, secondDash + 1, text.length());
-        return new int[]{year, month, day};
+        return new int[] { year, month, day };
     }
 
     private static int parseChronoInt(String text, int start, int end) {

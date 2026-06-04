@@ -3,7 +3,6 @@ package com.alibaba.fastjson2.writer;
 import com.alibaba.fastjson2.JSONWriter;
 import com.alibaba.fastjson2.filter.*;
 import com.alibaba.fastjson2.util.Fnv;
-
 import java.lang.reflect.Type;
 import java.util.Collections;
 import java.util.List;
@@ -43,13 +42,14 @@ import java.util.List;
  * @since 2.0.0
  */
 public interface ObjectWriter<T> {
+
     /**
      * Gets the features enabled by this ObjectWriter.
      *
      * @return the enabled features as a bit mask
      */
     default long getFeatures() {
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -58,7 +58,7 @@ public interface ObjectWriter<T> {
      * @return the list of FieldWriters, or an empty list if none are available
      */
     default List<FieldWriter> getFieldWriters() {
-        return Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -68,7 +68,7 @@ public interface ObjectWriter<T> {
      * @return the FieldWriter for the field, or null if not found
      */
     default FieldWriter getFieldWriter(long hashCode) {
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -79,11 +79,7 @@ public interface ObjectWriter<T> {
      * @return the value of the field, or null if the field is not found
      */
     default Object getFieldValue(Object object, String fieldName) {
-        FieldWriter fieldWriter = getFieldWriter(fieldName);
-        if (fieldWriter == null) {
-            return null;
-        }
-        return fieldWriter.getFieldValue(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,15 +89,7 @@ public interface ObjectWriter<T> {
      * @return the FieldWriter for the field, or null if not found
      */
     default FieldWriter getFieldWriter(String name) {
-        long nameHash = Fnv.hashCode64(name);
-        FieldWriter fieldWriter = getFieldWriter(nameHash);
-        if (fieldWriter == null) {
-            long nameHashLCase = Fnv.hashCode64LCase(name);
-            if (nameHashLCase != nameHash) {
-                fieldWriter = getFieldWriter(nameHashLCase);
-            }
-        }
-        return fieldWriter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -112,7 +100,7 @@ public interface ObjectWriter<T> {
      * @return true if type information was written, false otherwise
      */
     default boolean writeTypeInfo(JSONWriter jsonWriter) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -125,7 +113,7 @@ public interface ObjectWriter<T> {
      * @param features the features to use for writing
      */
     default void writeJSONB(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
-        write(jsonWriter, object, fieldName, fieldType, features);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -135,7 +123,7 @@ public interface ObjectWriter<T> {
      * @param object the object to write
      */
     default void writeArrayMappingJSONB(JSONWriter jsonWriter, Object object) {
-        writeArrayMappingJSONB(jsonWriter, object, null, null, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -148,13 +136,7 @@ public interface ObjectWriter<T> {
      * @param features the features to use for writing
      */
     default void writeArrayMappingJSONB(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
-        List<FieldWriter> fieldWriters = getFieldWriters();
-        int size = fieldWriters.size();
-        jsonWriter.startArray(size);
-        for (int i = 0; i < size; ++i) {
-            FieldWriter fieldWriter = fieldWriters.get(i);
-            fieldWriter.writeValue(jsonWriter, object);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -167,66 +149,7 @@ public interface ObjectWriter<T> {
      * @param features the features to use for writing
      */
     default void writeArrayMapping(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
-        if (jsonWriter.jsonb) {
-            writeArrayMappingJSONB(jsonWriter, object, fieldName, fieldType, features);
-            return;
-        }
-
-        List<FieldWriter> fieldWriters = getFieldWriters();
-        jsonWriter.startArray();
-        boolean hasFilter = hasFilter(jsonWriter);
-        if (!hasFilter) {
-            for (int i = 0, size = fieldWriters.size(); i < size; ++i) {
-                if (i != 0) {
-                    jsonWriter.writeComma();
-                }
-                FieldWriter fieldWriter = fieldWriters.get(i);
-                fieldWriter.writeValue(jsonWriter, object);
-            }
-        } else {
-            JSONWriter.Context ctx = jsonWriter.context;
-            PropertyPreFilter propertyPreFilter = ctx.getPropertyPreFilter();
-            ValueFilter valueFilter = ctx.getValueFilter();
-            PropertyFilter propertyFilter = ctx.getPropertyFilter();
-
-            for (int i = 0, size = fieldWriters.size(); i < size; ++i) {
-                if (i != 0) {
-                    jsonWriter.writeComma();
-                }
-                FieldWriter fieldWriter = fieldWriters.get(i);
-                if (propertyPreFilter != null && !propertyPreFilter.process(jsonWriter, object, fieldWriter.fieldName)) {
-                    jsonWriter.writeNull();
-                    continue;
-                }
-
-                Object fieldValue = fieldWriter.getFieldValue(object);
-                if (propertyFilter != null && !propertyFilter.apply(object, fieldWriter.fieldName, fieldValue)) {
-                    jsonWriter.writeNull();
-                    continue;
-                }
-
-                if (valueFilter != null) {
-                    Object processValue = valueFilter.apply(object, fieldWriter.fieldName, fieldValue);
-                    if (processValue == null) {
-                        jsonWriter.writeNull();
-                        continue;
-                    }
-
-                    ObjectWriter processValueWriter = fieldWriter.getObjectWriter(jsonWriter, processValue.getClass());
-                    processValueWriter.write(jsonWriter, fieldValue);
-                } else {
-                    if (fieldValue == null) {
-                        jsonWriter.writeNull();
-                        continue;
-                    }
-
-                    ObjectWriter fieldValueWriter = fieldWriter.getObjectWriter(jsonWriter, fieldValue.getClass());
-                    fieldValueWriter.write(jsonWriter, fieldValue);
-                }
-            }
-        }
-
-        jsonWriter.endArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -236,7 +159,7 @@ public interface ObjectWriter<T> {
      * @return true if filters are enabled, false otherwise
      */
     default boolean hasFilter(JSONWriter jsonWriter) {
-        return jsonWriter.hasFilter(JSONWriter.Feature.IgnoreNonFieldGetter.mask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -246,7 +169,7 @@ public interface ObjectWriter<T> {
      * @param object the object to write
      */
     default void write(JSONWriter jsonWriter, Object object) {
-        write(jsonWriter, object, null, null, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -257,10 +180,7 @@ public interface ObjectWriter<T> {
      * @return the JSON string representation of the object
      */
     default String toJSONString(T object, JSONWriter.Feature... features) {
-        try (JSONWriter jsonWriter = JSONWriter.of(features)) {
-            write(jsonWriter, object, null, null, 0);
-            return jsonWriter.toString();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -281,7 +201,7 @@ public interface ObjectWriter<T> {
      * @param object the object to write
      */
     default void writeWithFilter(JSONWriter jsonWriter, Object object) {
-        writeWithFilter(jsonWriter, object, null, null, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -295,7 +215,7 @@ public interface ObjectWriter<T> {
      * @throws UnsupportedOperationException if the method is not implemented
      */
     default void writeWithFilter(JSONWriter jsonWriter, Object object, Object fieldName, Type fieldType, long features) {
-        throw new UnsupportedOperationException();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -304,6 +224,7 @@ public interface ObjectWriter<T> {
      * @param propertyFilter the property filter to set
      */
     default void setPropertyFilter(PropertyFilter propertyFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -312,6 +233,7 @@ public interface ObjectWriter<T> {
      * @param valueFilter the value filter to set
      */
     default void setValueFilter(ValueFilter valueFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -320,6 +242,7 @@ public interface ObjectWriter<T> {
      * @param nameFilter the name filter to set
      */
     default void setNameFilter(NameFilter nameFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -328,6 +251,7 @@ public interface ObjectWriter<T> {
      * @param propertyPreFilter the property pre-filter to set
      */
     default void setPropertyPreFilter(PropertyPreFilter propertyPreFilter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -337,19 +261,6 @@ public interface ObjectWriter<T> {
      * @param filter the filter to set
      */
     default void setFilter(Filter filter) {
-        if (filter instanceof PropertyFilter) {
-            setPropertyFilter((PropertyFilter) filter);
-        }
-
-        if (filter instanceof ValueFilter) {
-            setValueFilter((ValueFilter) filter);
-        }
-
-        if (filter instanceof NameFilter) {
-            setNameFilter((NameFilter) filter);
-        }
-        if (filter instanceof PropertyPreFilter) {
-            setPropertyPreFilter((PropertyPreFilter) filter);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -6,7 +6,6 @@ import com.alibaba.fastjson2.codec.FieldInfo;
 import com.alibaba.fastjson2.internal.asm.*;
 import com.alibaba.fastjson2.modules.ObjectWriterModule;
 import com.alibaba.fastjson2.util.*;
-
 import java.io.Serializable;
 import java.lang.reflect.*;
 import java.lang.reflect.Type;
@@ -19,7 +18,6 @@ import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicLongArray;
 import java.util.function.Function;
-
 import static com.alibaba.fastjson2.JSONB.Constants.*;
 import static com.alibaba.fastjson2.JSONWriter.Feature.*;
 import static com.alibaba.fastjson2.internal.asm.ASMUtils.*;
@@ -27,101 +25,94 @@ import static com.alibaba.fastjson2.util.JDKUtils.*;
 import static com.alibaba.fastjson2.util.TypeUtils.isFunction;
 import static com.alibaba.fastjson2.writer.ObjectWriterProvider.TYPE_INT64_MASK;
 
-public class ObjectWriterCreatorASM
-        extends ObjectWriterCreator {
+public class ObjectWriterCreatorASM extends ObjectWriterCreator {
+
     // GraalVM not support
     // Android not support
-    public static final ObjectWriterCreatorASM INSTANCE = new ObjectWriterCreatorASM(
-            DynamicClassLoader.getInstance()
-    );
+    public static final ObjectWriterCreatorASM INSTANCE = new ObjectWriterCreatorASM(DynamicClassLoader.getInstance());
 
     protected static final AtomicLong seed = new AtomicLong();
+
     protected final DynamicClassLoader classLoader;
 
-    static final String[] INTERFACES = {TYPE_OBJECT_WRITER};
+    static final String[] INTERFACES = { TYPE_OBJECT_WRITER };
 
     static final String DESC_SYMBOL = desc(SymbolTable.class);
 
     static final String METHOD_DESC_WRITE_VALUE = "(" + DESC_JSON_WRITER + "Ljava/lang/Object;)V";
+
     static final String METHOD_DESC_WRITE = "(" + DESC_JSON_WRITER + "Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/reflect/Type;J)V";
+
     static final String METHOD_DESC_WRITE_FIELD_NAME = "(" + DESC_JSON_WRITER + ")V";
+
     static final String METHOD_DESC_WRITE_OBJECT = "(" + DESC_JSON_WRITER + "Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/reflect/Type;J)V";
+
     static final String METHOD_DESC_WRITE_J = "(" + DESC_JSON_WRITER + "J)V";
+
     static final String METHOD_DESC_WRITE_D = "(" + DESC_JSON_WRITER + "D)V";
+
     static final String METHOD_DESC_WRITE_F = "(" + DESC_JSON_WRITER + "F)V";
+
     static final String METHOD_DESC_WRITE_DATE_WITH_FIELD_NAME = "(" + DESC_JSON_WRITER + "ZLjava/util/Date;)V";
+
     static final String METHOD_DESC_WRITE_Z = "(" + DESC_JSON_WRITER + "Z)V";
+
     static final String METHOD_DESC_WRITE_ZARRAY = "(" + DESC_JSON_WRITER + "[Z)V";
+
     static final String METHOD_DESC_WRITE_FARRAY = "(" + DESC_JSON_WRITER + "[F)V";
+
     static final String METHOD_DESC_WRITE_DARRAY = "(" + DESC_JSON_WRITER + "[D)V";
+
     static final String METHOD_DESC_WRITE_I = "(" + DESC_JSON_WRITER + "I)V";
+
     static final String METHOD_DESC_WRITE_SArray = "(" + DESC_JSON_WRITER + "[S)V";
+
     static final String METHOD_DESC_WRITE_BArray = "(" + DESC_JSON_WRITER + "[B)V";
+
     static final String METHOD_DESC_WRITE_CArray = "(" + DESC_JSON_WRITER + "[C)V";
+
     static final String METHOD_DESC_WRITE_ENUM = "(" + DESC_JSON_WRITER + "Ljava/lang/Enum;)V";
+
     static final String METHOD_DESC_WRITE_LIST = "(" + DESC_JSON_WRITER + "Ljava/util/List;)V";
+
     static final String METHOD_DESC_FIELD_WRITE_OBJECT = "(" + DESC_JSON_WRITER + "Ljava/lang/Object;)Z";
+
     static final String METHOD_DESC_GET_OBJECT_WRITER = "(" + DESC_JSON_WRITER + "Ljava/lang/Class;)" + DESC_OBJECT_WRITER;
+
     static final String METHOD_DESC_GET_ITEM_WRITER = "(" + DESC_JSON_WRITER + "Ljava/lang/reflect/Type;)" + DESC_OBJECT_WRITER;
+
     static final String METHOD_DESC_WRITE_TYPE_INFO = "(" + DESC_JSON_WRITER + ")Z";
+
     static final String METHOD_DESC_HAS_FILTER = "(" + DESC_JSON_WRITER + ")Z";
+
     static final String METHOD_DESC_SET_PATH2 = "(" + DESC_FIELD_WRITER + "Ljava/lang/Object;)Ljava/lang/String;";
+
     static final String METHOD_DESC_WRITE_REFERENCE = "(Ljava/lang/String;)V";
+
     static final String METHOD_DESC_IO_WRITE_REFERENCE = "([BILjava/lang/String;" + DESC_JSON_WRITER + ")I";
+
     static final String METHOD_DESC_WRITE_CLASS_INFO = "(" + DESC_JSON_WRITER + ")V";
+
     static final String METHOD_DESC_WRITE_FIELD_NAME_JSONB = "([BI" + DESC_JSON_WRITER + ")I";
+
     static final String METHOD_DESC_WRITE_NAME_SYMBOL = "(" + DESC_SYMBOL + ")I";
+
     static final String METHOD_DESC_WRITE_LIST_VALUE_JSONB = "(" + DESC_JSON_WRITER + "Ljava/util/List;)V";
 
     static final int THIS = 0;
+
     static final int JSON_WRITER = 1;
+
     static final String NOT_WRITE_DEFAULT_VALUE = "WRITE_DEFAULT_VALUE";
+
     static final String WRITE_NULLS = "WRITE_NULLS";
+
     static final String CONTEXT_FEATURES = "CONTEXT_FEATURES";
+
     static final String NAME_DIRECT = "NAME_DIRECT";
 
     static String fieldWriter(int i) {
-        switch (i) {
-            case 0:
-                return "fieldWriter0";
-            case 1:
-                return "fieldWriter1";
-            case 2:
-                return "fieldWriter2";
-            case 3:
-                return "fieldWriter3";
-            case 4:
-                return "fieldWriter4";
-            case 5:
-                return "fieldWriter5";
-            case 6:
-                return "fieldWriter6";
-            case 7:
-                return "fieldWriter7";
-            case 8:
-                return "fieldWriter8";
-            case 9:
-                return "fieldWriter9";
-            case 10:
-                return "fieldWriter10";
-            case 11:
-                return "fieldWriter11";
-            case 12:
-                return "fieldWriter12";
-            case 13:
-                return "fieldWriter13";
-            case 14:
-                return "fieldWriter14";
-            case 15:
-                return "fieldWriter15";
-            default:
-                String base = "fieldWriter";
-                int size = IOUtils.stringSize(i);
-                char[] chars = new char[base.length() + size];
-                base.getChars(0, base.length(), chars, 0);
-                IOUtils.getChars(i, chars.length, chars);
-                return new String(chars);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ObjectWriterCreatorASM() {
@@ -129,352 +120,25 @@ public class ObjectWriterCreatorASM
     }
 
     public ObjectWriterCreatorASM(ClassLoader classLoader) {
-        this.classLoader = classLoader instanceof DynamicClassLoader
-                ? (DynamicClassLoader) classLoader
-                : new DynamicClassLoader(classLoader);
+        this.classLoader = classLoader instanceof DynamicClassLoader ? (DynamicClassLoader) classLoader : new DynamicClassLoader(classLoader);
     }
 
     @Override
-    public ObjectWriter createObjectWriter(
-            List<FieldWriter> fieldWriters
-    ) {
-        boolean allFunction = true;
-        for (int i = 0; i < fieldWriters.size(); i++) {
-            if (fieldWriters.get(i).getFunction() == null) {
-                allFunction = false;
-                break;
-            }
-        }
-
-        if (!allFunction) {
-            return super.createObjectWriter(fieldWriters);
-        }
-
-        ObjectWriterProvider provider = JSONFactory.getDefaultObjectWriterProvider();
-        BeanInfo beanInfo = provider.createBeanInfo();
-        return jitWriter(null, provider, beanInfo, fieldWriters, 0);
+    public ObjectWriter createObjectWriter(List<FieldWriter> fieldWriters) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public ObjectWriter createObjectWriter(
-            Class objectClass,
-            long features,
-            ObjectWriterProvider provider
-    ) {
-        int modifiers = objectClass.getModifiers();
-        boolean externalClass = classLoader.isExternalClass(objectClass);
-        boolean publicClass = Modifier.isPublic(modifiers);
-
-        BeanInfo beanInfo = provider.createBeanInfo();
-        provider.getBeanInfo(beanInfo, objectClass);
-
-        if (beanInfo.serializer != null && ObjectWriter.class.isAssignableFrom(beanInfo.serializer)) {
-            try {
-                Constructor constructor = beanInfo.serializer.getDeclaredConstructor();
-                constructor.setAccessible(true);
-                return (ObjectWriter) constructor.newInstance();
-            } catch (InstantiationException | IllegalAccessException | NoSuchMethodException |
-                     InvocationTargetException e) {
-                throw new JSONException("create serializer error", e);
-            }
-        }
-
-        long beanFeatures = beanInfo.writerFeatures;
-        if (beanInfo.seeAlso != null) {
-            beanFeatures &= ~JSONWriter.Feature.WriteClassName.mask;
-        }
-
-        boolean record = BeanUtils.isRecord(objectClass);
-        long writerFieldFeatures = features | beanFeatures | (record ? FieldInfo.RECORD : 0);
-        final boolean fieldBased = ((writerFieldFeatures & JSONWriter.Feature.FieldBased.mask) != 0 && !objectClass.isInterface())
-                || !beanInfo.alphabetic;
-
-        if (Throwable.class.isAssignableFrom(objectClass)
-                || BeanUtils.isExtendedMap(objectClass)
-                || beanInfo.rootName != null
-        ) {
-            return super.createObjectWriter(objectClass, features, provider);
-        }
-
-        List<FieldWriter> fieldWriters;
-        Map<String, FieldWriter> fieldWriterMap = new LinkedHashMap<>();
-        if (!fieldBased || record) {
-            List<FieldWriter> fieldWriterList = new ArrayList<>();
-            boolean fieldWritersCreated = false;
-            for (ObjectWriterModule module : provider.modules) {
-                if (module.createFieldWriters(this, objectClass, fieldWriterList)) {
-                    fieldWritersCreated = true;
-                    break;
-                }
-            }
-
-            if (fieldWritersCreated) {
-                for (FieldWriter fieldWriter : fieldWriterList) {
-                    Method method = fieldWriter.method;
-                    if (method == null) {
-                        return super.createObjectWriter(objectClass, writerFieldFeatures, provider);
-                    }
-                    fieldWriterMap.putIfAbsent(fieldWriter.fieldName, fieldWriter);
-                }
-            } else {
-                final FieldInfo fieldInfo = new FieldInfo();
-
-                if (!record) {
-                    BeanUtils.declaredFields(objectClass, field -> {
-                        fieldInfo.init();
-                        fieldInfo.ignore = fieldInfo.isPrivate = (field.getModifiers() & Modifier.PUBLIC) == 0;
-
-                        FieldWriter fieldWriter = createFieldWriter(objectClass, writerFieldFeatures, provider, beanInfo, fieldInfo, field);
-                        if (fieldWriter != null) {
-                            if (fieldInfo.writeUsing != null && fieldWriter instanceof FieldWriterObject) {
-                                ((FieldWriterObject) fieldWriter).writeUsing = true;
-                            }
-                            FieldWriter origin = fieldWriterMap.putIfAbsent(fieldWriter.fieldName, fieldWriter);
-                            if (origin != null) {
-                                int cmp = origin.compareTo(fieldWriter);
-                                if (cmp > 0) {
-                                    fieldWriterMap.put(fieldWriter.fieldName, fieldWriter);
-                                }
-                            }
-                        }
-                    });
-                }
-
-                Class mixIn = provider.getMixIn(objectClass);
-                BeanUtils.getters(objectClass, mixIn, beanInfo.kotlin, method -> {
-                    fieldInfo.init();
-                    fieldInfo.features |= writerFieldFeatures;
-                    fieldInfo.format = beanInfo.format;
-
-                    provider.getFieldInfo(beanInfo, fieldInfo, objectClass, method);
-                    if (fieldInfo.ignore) {
-                        return;
-                    }
-
-                    String fieldName = getFieldName(objectClass, provider, beanInfo, record, fieldInfo, method);
-
-                    if (beanInfo.orders != null) {
-                        boolean match = false;
-                        for (int i = 0; i < beanInfo.orders.length; i++) {
-                            if (fieldName.equals(beanInfo.orders[i])) {
-                                fieldInfo.ordinal = i;
-                                match = true;
-                            }
-                        }
-                        if (!match) {
-                            if (fieldInfo.ordinal == 0) {
-                                fieldInfo.ordinal = beanInfo.orders.length;
-                            }
-                        }
-                    }
-
-                    if (beanInfo.includes != null && beanInfo.includes.length > 0) {
-                        boolean match = false;
-                        for (String include : beanInfo.includes) {
-                            if (include.equals(fieldName)) {
-                                match = true;
-                                break;
-                            }
-                        }
-                        if (!match) {
-                            return;
-                        }
-                    }
-
-                    // skip typeKey field
-                    if ((beanInfo.writerFeatures & WriteClassName.mask) != 0
-                            && fieldName.equals(beanInfo.typeKey)) {
-                        return;
-                    }
-
-                    Class<?> returnType = method.getReturnType();
-                    // skip function
-                    if (isFunction(returnType) || returnType == Void.TYPE) {
-                        return;
-                    }
-
-                    method.setAccessible(true);
-
-                    ObjectWriter writeUsingWriter = null;
-                    if (fieldInfo.writeUsing != null) {
-                        try {
-                            Constructor<?> constructor = fieldInfo.writeUsing.getDeclaredConstructor();
-                            constructor.setAccessible(true);
-                            writeUsingWriter = (ObjectWriter) constructor.newInstance();
-                        } catch (Exception e) {
-                            throw new JSONException("create writeUsing Writer error, method " + method.getName()
-                                    + ", serializer "
-                                    + fieldInfo.writeUsing.getName(), e
-                            );
-                        }
-                    }
-
-                    if (writeUsingWriter == null && fieldInfo.fieldClassMixIn) {
-                        writeUsingWriter = ObjectWriterBaseModule.VoidObjectWriter.INSTANCE;
-                    }
-
-                    FieldWriter fieldWriter = null;
-                    boolean jit = (fieldInfo.features & FieldInfo.JIT) != 0;
-                    if (jit) {
-                        try {
-                            fieldWriter = createFieldWriterLambda(
-                                    provider,
-                                    objectClass,
-                                    fieldName,
-                                    fieldInfo.ordinal,
-                                    fieldInfo.features,
-                                    fieldInfo.format,
-                                    fieldInfo.label,
-                                    method,
-                                    writeUsingWriter,
-                                    fieldInfo.contentAs
-                            );
-                        } catch (Throwable e) {
-                            jitErrorCount.incrementAndGet();
-                            jitErrorLast = e;
-                        }
-                    }
-                    if (fieldWriter == null) {
-                        fieldWriter = createFieldWriter(
-                                provider,
-                                objectClass,
-                                fieldName,
-                                fieldInfo.ordinal,
-                                fieldInfo.features,
-                                fieldInfo.format,
-                                fieldInfo.locale,
-                                fieldInfo.label,
-                                method,
-                                writeUsingWriter,
-                                fieldInfo.contentAs
-                        );
-                    }
-
-                    if (fieldInfo.writeUsing != null && fieldWriter instanceof FieldWriterObject) {
-                        ((FieldWriterObject) fieldWriter).writeUsing = true;
-                    }
-                    FieldWriter origin = fieldWriterMap.putIfAbsent(fieldName, fieldWriter);
-
-                    if (origin != null && origin.compareTo(fieldWriter) > 0) {
-                        fieldWriterMap.put(fieldName, fieldWriter);
-                    }
-
-                    // the sameFieldName means only differ in first character that one is upper case the other is lower case
-                    if (origin == null) {
-                        String sameFieldName = null;
-                        char firstChar = fieldName.charAt(0);
-                        if (firstChar >= 'A' && firstChar <= 'Z') {
-                            sameFieldName = (char) (firstChar + 32) + fieldName.substring(1);
-                        } else if (firstChar >= 'a' && firstChar <= 'z') {
-                            sameFieldName = (char) (firstChar - 32) + fieldName.substring(1);
-                        }
-                        if (sameFieldName != null) {
-                            FieldWriter sameNameFieldWriter = fieldWriterMap.get(sameFieldName);
-                            if (sameNameFieldWriter != null
-                                    && (sameNameFieldWriter.method == null || sameNameFieldWriter.method.equals(method))) {
-                                fieldWriterMap.remove(sameFieldName);
-                            }
-                        }
-                    }
-                });
-            }
-        } else {
-            final FieldInfo fieldInfo = new FieldInfo();
-            BeanUtils.declaredFields(objectClass, field -> {
-                fieldInfo.init();
-                FieldWriter fieldWriter = createFieldWriter(objectClass, writerFieldFeatures, provider, beanInfo, fieldInfo, field);
-                if (fieldWriter != null) {
-                    if (fieldInfo.writeUsing != null && fieldWriter instanceof FieldWriterObject) {
-                        ((FieldWriterObject) fieldWriter).writeUsing = true;
-                    }
-                    fieldWriterMap.put(fieldWriter.fieldName, fieldWriter);
-                }
-            });
-        }
-        fieldWriters = new ArrayList<>(fieldWriterMap.values());
-
-        handleIgnores(beanInfo, fieldWriters);
-        if (beanInfo.alphabetic) {
-            try {
-                Collections.sort(fieldWriters);
-            } catch (Exception e) {
-                StringBuilder msg = new StringBuilder("fieldWriters sort error, objectClass ")
-                        .append(objectClass.getName())
-                        .append(", fields ");
-
-                JSONArray array = new JSONArray();
-                for (FieldWriter fieldWriter : fieldWriters) {
-                    array.add(
-                            JSONObject.of(
-                                    "name", fieldWriter.fieldName,
-                                    "type", fieldWriter.fieldClass,
-                                    "ordinal", fieldWriter.ordinal,
-                                    "field", fieldWriter.field,
-                                    "method", fieldWriter.method
-                            )
-                    );
-                }
-                msg.append(array);
-                throw new JSONException(msg.toString(), e);
-            }
-        }
-
-        boolean match = fieldWriters.size() < 100 && !Throwable.class.isAssignableFrom(objectClass);
-
-        if (!publicClass || externalClass) {
-            for (FieldWriter fieldWriter : fieldWriters) {
-                if (fieldWriter.method != null) {
-                    match = false;
-                    break;
-                }
-            }
-        }
-
-        for (FieldWriter fieldWriter : fieldWriters) {
-            if (fieldWriter.getInitWriter() != null
-                    || (fieldWriter.features & FieldInfo.VALUE_MASK) != 0
-                    || (fieldWriter.features & FieldInfo.RAW_VALUE_MASK) != 0
-            ) {
-                match = false;
-                break;
-            }
-        }
-
-        if (objectClass.getSuperclass() == Object.class) {
-            String simpleName = objectClass.getSimpleName();
-            if (simpleName.indexOf('$') != -1 && simpleName.contains("$$")) {
-                match = false;
-            }
-        }
-        if (fieldWriters.size() > 64) {
-            match = false;
-        }
-
-        long writerFeatures = features | beanInfo.writerFeatures;
-        if (!match) {
-            return super.createObjectWriter(objectClass, features, provider);
-        }
-
-        setDefaultValue(fieldWriters, objectClass);
-
-        return jitWriter(objectClass, provider, beanInfo, fieldWriters, writerFeatures);
+    public ObjectWriter createObjectWriter(Class objectClass, long features, ObjectWriterProvider provider) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private ObjectWriterAdapter jitWriter(
-            Class objectClass,
-            ObjectWriterProvider provider,
-            BeanInfo beanInfo,
-            List<FieldWriter> fieldWriters,
-            long writerFeatures
-    ) {
+    private ObjectWriterAdapter jitWriter(Class objectClass, ObjectWriterProvider provider, BeanInfo beanInfo, List<FieldWriter> fieldWriters, long writerFeatures) {
         List<FieldWriterGroup> fieldWriterGroups = buildGroups(beanInfo.writerFeatures, fieldWriters);
-
         ClassWriter cw = new ClassWriter(null);
-
         String className = "OWG_" + seed.incrementAndGet() + "_" + fieldWriters.size() + (objectClass == null ? "" : ("_" + objectClass.getSimpleName()));
         String classNameType;
         String classNameFull;
-
         Package pkg = ObjectWriterCreatorASM.class.getPackage();
         if (pkg != null) {
             String packageName = pkg.getName();
@@ -485,7 +149,6 @@ public class ObjectWriterCreatorASM
             chars[packageNameLength] = '.';
             className.getChars(0, className.length(), chars, packageNameLength + 1);
             classNameFull = new String(chars);
-
             chars[packageNameLength] = '/';
             for (int i = 0; i < packageNameLength; ++i) {
                 if (chars[i] == '.') {
@@ -497,9 +160,8 @@ public class ObjectWriterCreatorASM
             classNameType = className;
             classNameFull = className;
         }
-
         String objectWriterSupper;
-        switch (fieldWriters.size()) {
+        switch(fieldWriters.size()) {
             case 1:
                 objectWriterSupper = TYPE_OBJECT_WRITER_1;
                 break;
@@ -540,63 +202,41 @@ public class ObjectWriterCreatorASM
                 objectWriterSupper = TYPE_OBJECT_WRITER_ADAPTER;
                 break;
         }
-
-        cw.visit(Opcodes.V1_8,
-                Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL + Opcodes.ACC_SUPER,
-                classNameType,
-                objectWriterSupper,
-                INTERFACES
-        );
-
+        cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL + Opcodes.ACC_SUPER, classNameType, objectWriterSupper, INTERFACES);
         // // define fieldWriter
         genFields(fieldWriters, cw, objectWriterSupper);
-
         // init fieldWriter
         genMethodInit(fieldWriters, cw, classNameType, objectWriterSupper);
-//
-//        if (objectWriterSupper == TYPE_OBJECT_WRITER_ADAPTER) {
-//            genGetFieldReader(
-//                    fieldWriters,
-//                    cw,
-//                    classNameType,
-//                    new ObjectWriterAdapter(objectClass, null, null, features, fieldWriters)
-//            );
-//        }
-
+        //
+        //        if (objectWriterSupper == TYPE_OBJECT_WRITER_ADAPTER) {
+        //            genGetFieldReader(
+        //                    fieldWriters,
+        //                    cw,
+        //                    classNameType,
+        //                    new ObjectWriterAdapter(objectClass, null, null, features, fieldWriters)
+        //            );
+        //        }
         boolean disableJSONB = (writerFeatures & FieldInfo.DISABLE_JSONB) != 0;
         boolean disableArrayMapping = (writerFeatures & FieldInfo.DISABLE_ARRAY_MAPPING) != 0;
-
         if (!disableJSONB) {
             genMethodWriteJSONB(provider, objectClass, fieldWriterGroups, fieldWriters, cw, classNameType, writerFeatures);
         }
-
         if ((writerFeatures & JSONWriter.Feature.BeanToArray.mask) != 0 && !disableJSONB) {
             genMethodWriteArrayMapping(provider, "write", objectClass, writerFeatures, fieldWriters, cw, classNameType);
         } else {
             genMethodWrite(provider, objectClass, fieldWriters, cw, classNameType, writerFeatures);
         }
-
         if (!disableJSONB) {
             genMethodWriteArrayMappingJSONB(provider, objectClass, writerFeatures, fieldWriterGroups, fieldWriters, cw, classNameType, writerFeatures);
         }
-
         if (!disableArrayMapping) {
             genMethodWriteArrayMapping(provider, "writeArrayMapping", objectClass, writerFeatures, fieldWriters, cw, classNameType);
         }
-
         byte[] code = cw.toByteArray();
-
         Class<?> deserClass = classLoader.defineClassPublic(classNameFull, code, 0, code.length);
-
         try {
             Constructor<?> constructor = deserClass.getConstructor(Class.class, String.class, String.class, long.class, List.class);
-            ObjectWriterAdapter objectWriter = (ObjectWriterAdapter) constructor.newInstance(
-                    objectClass,
-                    beanInfo.typeKey,
-                    beanInfo.typeName,
-                    writerFeatures,
-                    fieldWriters
-            );
+            ObjectWriterAdapter objectWriter = (ObjectWriterAdapter) constructor.newInstance(objectClass, beanInfo.typeKey, beanInfo.typeName, writerFeatures, fieldWriters);
             if (beanInfo.serializeFilters != null) {
                 configSerializeFilters(beanInfo, objectWriter);
             }
@@ -606,38 +246,20 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void genMethodWrite(
-            ObjectWriterProvider provider,
-            Class objectType,
-            List<FieldWriter> fieldWriters,
-            ClassWriter cw,
-            String classNameType,
-            long objectFeatures
-    ) {
+    private void genMethodWrite(ObjectWriterProvider provider, Class objectType, List<FieldWriter> fieldWriters, ClassWriter cw, String classNameType, long objectFeatures) {
         boolean disableJSONB = (objectFeatures & FieldInfo.DISABLE_JSONB) != 0;
         boolean disableArrayMapping = (objectFeatures & FieldInfo.DISABLE_ARRAY_MAPPING) != 0;
         boolean disableAutoType = (objectFeatures & FieldInfo.DISABLE_AUTO_TYPE) != 0;
-
-        MethodWriter mw = cw.visitMethod(
-                Opcodes.ACC_PUBLIC,
-                "write",
-                METHOD_DESC_WRITE,
-                fieldWriters.size() < 6 ? 512 : 1024
-        );
-
+        MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC, "write", METHOD_DESC_WRITE, fieldWriters.size() < 6 ? 512 : 1024);
         final int OBJECT = 2;
         final int FIELD_NAME = 3;
         final int FIELD_TYPE = 4;
         final int FIELD_FEATURES = 5;
         final int COMMA = 7;
-
         Label notSuper_ = new Label();
-
         MethodWriterContext mwc = new MethodWriterContext(provider, objectType, objectFeatures, classNameType, mw, 8, false);
         mwc.genVariantsMethodBefore(false);
-
         mwc.genIsEnabled(JSONWriter.Feature.IgnoreErrorGetter.mask | UnquoteFieldName.mask, notSuper_);
-
         mw.aload(THIS);
         mw.aload(JSON_WRITER);
         mw.aload(OBJECT);
@@ -646,19 +268,15 @@ public class ObjectWriterCreatorASM
         mw.lload(FIELD_FEATURES);
         mw.invokespecial(TYPE_OBJECT_WRITER_ADAPTER, "write", METHOD_DESC_WRITE_OBJECT);
         mw.return_();
-
         mw.visitLabel(notSuper_);
-
         if (!disableJSONB) {
             Label json_ = new Label();
             mw.aload(JSON_WRITER);
             mw.getfield(TYPE_JSON_WRITER, "jsonb", "Z");
             mw.ifeq(json_);
-
             if (!disableArrayMapping) {
                 Label jsonb_ = new Label();
                 mwc.genIsEnabled(JSONWriter.Feature.BeanToArray.mask, jsonb_);
-
                 mw.aload(THIS);
                 mw.aload(JSON_WRITER);
                 mw.aload(OBJECT);
@@ -667,10 +285,8 @@ public class ObjectWriterCreatorASM
                 mw.lload(FIELD_FEATURES);
                 mw.invokevirtual(classNameType, "writeArrayMappingJSONB", METHOD_DESC_WRITE_OBJECT);
                 mw.return_();
-
                 mw.visitLabel(jsonb_);
             }
-
             mw.aload(THIS);
             mw.aload(JSON_WRITER);
             mw.aload(OBJECT);
@@ -679,15 +295,11 @@ public class ObjectWriterCreatorASM
             mw.lload(FIELD_FEATURES);
             mw.invokevirtual(classNameType, "writeJSONB", METHOD_DESC_WRITE_OBJECT);
             mw.return_();
-
             mw.visitLabel(json_);
         }
-
         if (!disableArrayMapping) {
             Label checkFilter_ = new Label();
-
             mwc.genIsEnabled(JSONWriter.Feature.BeanToArray.mask, checkFilter_);
-
             mw.aload(THIS);
             mw.aload(JSON_WRITER);
             mw.aload(OBJECT);
@@ -696,13 +308,10 @@ public class ObjectWriterCreatorASM
             mw.lload(FIELD_FEATURES);
             mw.invokevirtual(classNameType, "writeArrayMapping", METHOD_DESC_WRITE_OBJECT);
             mw.return_();
-
             mw.visitLabel(checkFilter_);
         }
-
         Label object_ = new Label();
         hashFilter(mw, fieldWriters, object_);
-
         mw.aload(THIS);
         mw.aload(JSON_WRITER);
         mw.aload(OBJECT);
@@ -711,80 +320,57 @@ public class ObjectWriterCreatorASM
         mw.lload(FIELD_FEATURES);
         mw.invokevirtual(classNameType, "writeWithFilter", METHOD_DESC_WRITE_OBJECT);
         mw.return_();
-
         mw.visitLabel(object_);
-
         Label LReturn = new Label();
         if (objectType == null || !java.io.Serializable.class.isAssignableFrom(objectType)) {
             Label endIgnoreNoneSerializable_ = new Label();
             mwc.genIsEnabled(JSONWriter.Feature.IgnoreNoneSerializable.mask, endIgnoreNoneSerializable_);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
             mw.goto_(LReturn);
-
             mw.visitLabel(endIgnoreNoneSerializable_);
-
             Label endErrorOnNoneSerializable_ = new Label();
-
             mwc.genIsEnabled(JSONWriter.Feature.ErrorOnNoneSerializable.mask, endErrorOnNoneSerializable_);
             mw.aload(THIS);
             mw.invokevirtual(mwc.classNameType, "errorOnNoneSerializable", "()V");
             mw.goto_(LReturn);
-
             mw.visitLabel(endErrorOnNoneSerializable_);
         }
-
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "startObject", "()V");
-
         if (!disableAutoType) {
             mw.iconst_1();
-            mw.istore(COMMA); // comma = false
-
+            // comma = false
+            mw.istore(COMMA);
             Label writeFields_ = new Label();
             isWriteTypeInfo(objectFeatures, mw, OBJECT, FIELD_TYPE, FIELD_FEATURES, writeFields_);
-
             mw.aload(THIS);
             mw.aload(JSON_WRITER);
             mw.invokeinterface(TYPE_OBJECT_WRITER, "writeTypeInfo", METHOD_DESC_WRITE_TYPE_INFO);
             mw.iconst_1();
             mw.ixor();
             mw.istore(COMMA);
-
             mw.visitLabel(writeFields_);
         }
-
         for (int i = 0; i < fieldWriters.size(); i++) {
             FieldWriter fieldWriter = fieldWriters.get(i);
             gwFieldValue(mwc, fieldWriter, OBJECT, i);
         }
-
         mw.aload(1);
         mw.invokevirtual(TYPE_JSON_WRITER, "endObject", "()V");
-
         mw.visitLabel(LReturn);
         mw.return_();
         mw.visitMaxs(mwc.maxVariant + 1, mwc.maxVariant + 1);
     }
 
-    private static void isWriteTypeInfo(
-            long objectFeatures,
-            MethodWriter mw,
-            int OBJECT,
-            int FIELD_TYPE,
-            int FEILD_FEATURE,
-            Label notWriteType
-    ) {
+    private static void isWriteTypeInfo(long objectFeatures, MethodWriter mw, int OBJECT, int FIELD_TYPE, int FEILD_FEATURE, Label notWriteType) {
         if ((objectFeatures & JSONWriter.Feature.WriteClassName.mask) == 0 || (objectFeatures & NotWriteRootClassName.mask) != 0) {
             mw.aload(OBJECT);
             mw.ifnull(notWriteType);
-
             mw.aload(OBJECT);
             mw.invokevirtual("java/lang/Object", "getClass", "()Ljava/lang/Class;");
             mw.aload(FIELD_TYPE);
             mw.if_acmpeq(notWriteType);
-
             mw.aload(JSON_WRITER);
             mw.aload(OBJECT);
             mw.aload(FIELD_TYPE);
@@ -794,85 +380,55 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void genMethodWriteJSONB(
-            ObjectWriterProvider provider,
-            Class objectType,
-            List<FieldWriterGroup> fieldWriterGroups,
-            List<FieldWriter> fieldWriters,
-            ClassWriter cw,
-            String classNameType,
-            long objectFeatures
-    ) {
-        MethodWriter mw = cw.visitMethod(
-                Opcodes.ACC_PUBLIC,
-                "writeJSONB",
-                METHOD_DESC_WRITE,
-                fieldWriters.size() < 6 ? 512 : 1024
-        );
-
+    private void genMethodWriteJSONB(ObjectWriterProvider provider, Class objectType, List<FieldWriterGroup> fieldWriterGroups, List<FieldWriter> fieldWriters, ClassWriter cw, String classNameType, long objectFeatures) {
+        MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC, "writeJSONB", METHOD_DESC_WRITE, fieldWriters.size() < 6 ? 512 : 1024);
         final int OBJECT = 2;
         final int FIELD_NAME = 3;
         final int FIELD_TYPE = 4;
         final int FIELD_FEATURES = 5;
-
         MethodWriterContext mwc = new MethodWriterContext(provider, objectType, objectFeatures, classNameType, mw, 7, true);
         mwc.genVariantsMethodBefore(true);
-
         Label return_ = new Label();
         if (objectType == null || !java.io.Serializable.class.isAssignableFrom(objectType)) {
             Label endIgnoreNoneSerializable_ = new Label();
             mwc.genIsEnabled(JSONWriter.Feature.IgnoreNoneSerializable.mask, endIgnoreNoneSerializable_);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
             mw.goto_(return_);
-
             mw.visitLabel(endIgnoreNoneSerializable_);
-
             Label endErrorOnNoneSerializable_ = new Label();
-
             mwc.genIsEnabled(JSONWriter.Feature.ErrorOnNoneSerializable.mask, endErrorOnNoneSerializable_);
             mw.aload(THIS);
             mw.invokevirtual(mwc.classNameType, "errorOnNoneSerializable", "()V");
             mw.goto_(return_);
-
             mw.visitLabel(endErrorOnNoneSerializable_);
         }
-
         if ((objectFeatures & FieldInfo.DISABLE_AUTO_TYPE) == 0) {
             Label notWriteType = new Label();
             isWriteTypeInfo(objectFeatures, mw, OBJECT, FIELD_TYPE, FIELD_FEATURES, notWriteType);
-
             mw.aload(THIS);
             mw.aload(JSON_WRITER);
             mw.invokevirtual(classNameType, "writeClassInfo", METHOD_DESC_WRITE_CLASS_INFO);
-
             mw.visitLabel(notWriteType);
         }
-
         Integer symbolTable = null;
-
         for (FieldWriterGroup group : fieldWriterGroups) {
             if (group.direct) {
                 final int OFFSET = mwc.var("offset");
                 final int BYTES = mwc.var("bytes");
                 final int FEATURES = mwc.var2(CONTEXT_FEATURES);
-
                 mw.aload(JSON_WRITER);
                 mw.invokevirtual(TYPE_JSON_WRITER, "getOffset", "()I");
                 mw.istore(OFFSET);
-
                 if (symbolTable == null) {
                     symbolTable = mwc.var("symbolTable");
                     mw.aload(JSON_WRITER);
                     mw.getfield(TYPE_JSON_WRITER, "symbolTable", DESC_SYMBOL);
                     mw.astore(symbolTable);
                 }
-
                 int minCapacity = (group.start ? 1 : 0) + (group.end ? 1 : 0);
                 for (FieldWriterRecord item : group.fieldWriters) {
                     minCapacity += item.fieldWriter.nameJSONB.length;
-
                     FieldWriter fieldWriter = item.fieldWriter;
                     Class fieldClass = fieldWriter.fieldClass;
                     if (isFieldVarIndex(mwc, fieldWriter)) {
@@ -882,7 +438,6 @@ public class ObjectWriterCreatorASM
                         minCapacity += fieldCapacity(fieldClass);
                     }
                 }
-
                 mw.aload(JSON_WRITER);
                 mw.iload(OFFSET);
                 mw.visitLdcInsn(minCapacity);
@@ -891,33 +446,17 @@ public class ObjectWriterCreatorASM
                 mw.invokevirtual(TYPE_JSON_WRITER, "ensureCapacity", "(I)Ljava/lang/Object;");
                 mw.checkcast("[B");
                 mw.astore(BYTES);
-
                 if (group.start) {
                     // bytes[off++] = BC_OBJECT;
                     gwWriteByte(mw, BYTES, OFFSET, BC_OBJECT);
                     mw.visitIincInsn(OFFSET, 1);
                 }
                 for (FieldWriterRecord item : group.fieldWriters) {
-                    writeFieldValueDirectJSONB(
-                            objectFeatures,
-                            classNameType,
-                            mwc,
-                            item.fieldWriter,
-                            item.ordinal,
-                            mw,
-                            BYTES,
-                            OFFSET,
-                            OBJECT,
-                            FEATURES,
-                            symbolTable,
-                            true
-                    );
+                    writeFieldValueDirectJSONB(objectFeatures, classNameType, mwc, item.fieldWriter, item.ordinal, mw, BYTES, OFFSET, OBJECT, FEATURES, symbolTable, true);
                 }
-
                 if (group.end) {
                     gwWriteByte(mw, BYTES, OFFSET, BC_OBJECT_END);
                 }
-
                 mw.aload(JSON_WRITER);
                 mw.iload(OFFSET);
                 if (group.end) {
@@ -939,31 +478,20 @@ public class ObjectWriterCreatorASM
                 }
             }
         }
-
         mw.visitLabel(return_);
         mw.return_();
         mw.visitMaxs(mwc.maxVariant + 1, mwc.maxVariant + 1);
     }
 
-    private static void gwFieldNameDirectJSONB(
-            String classNameType,
-            final FieldWriter fieldWriter,
-            final int ordinal,
-            MethodWriterContext mwc,
-            int BYTES,
-            int OFFSET
-    ) {
+    private static void gwFieldNameDirectJSONB(String classNameType, final FieldWriter fieldWriter, final int ordinal, MethodWriterContext mwc, int BYTES, int OFFSET) {
         Label L0 = new Label(), L_NAME_END = new Label();
         MethodWriter mw = mwc.mw;
         mwc.genIsDisabled(WriteNameAsSymbol.mask, L0);
-
         int SYMBOL_TABLE = mwc.var("symbolTable");
-
         {
             Label L1 = new Label();
             mw.aload(SYMBOL_TABLE);
             mw.ifnull(L1);
-
             /*
              * int symbol = fieldWriter.writeFieldNameSymbol(symbolTable);
              * if (symbol != -1) {
@@ -977,11 +505,9 @@ public class ObjectWriterCreatorASM
             mw.aload(SYMBOL_TABLE);
             mw.invokevirtual(TYPE_FIELD_WRITER, "writeFieldNameSymbol", METHOD_DESC_WRITE_NAME_SYMBOL);
             mw.istore(SYMBOL);
-
             mw.iload(SYMBOL);
             mw.visitLdcInsn(-1);
             mw.if_icmpeq(L1);
-
             mw.aload(BYTES);
             mw.iload(OFFSET);
             mw.iload(SYMBOL);
@@ -989,10 +515,8 @@ public class ObjectWriterCreatorASM
             mw.invokestatic(TYPE_JSONB_IO, "writeSymbol", "([BII)I", true);
             mw.istore(OFFSET);
             mw.goto_(L_NAME_END);
-
             mw.visitLabel(L1);
         }
-
         byte[] name = fieldWriter.nameJSONB;
         int i = 0;
         for (; i + 8 <= name.length; i += 8) {
@@ -1011,7 +535,6 @@ public class ObjectWriterCreatorASM
         }
         mw.visitIincInsn(OFFSET, name.length);
         mw.goto_(L_NAME_END);
-
         mw.visitLabel(L0);
         /*
          * offset = fieldWriterN.writeFieldNameJSONB(bytes, offset, jsonWriter);
@@ -1023,7 +546,6 @@ public class ObjectWriterCreatorASM
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_FIELD_WRITER, "writeFieldNameJSONB", METHOD_DESC_WRITE_FIELD_NAME_JSONB);
         mw.istore(OFFSET);
-
         mw.visitLabel(L_NAME_END);
     }
 
@@ -1081,29 +603,13 @@ public class ObjectWriterCreatorASM
         mw.invokestatic(TYPE_IO_UTILS, "putLongUnaligned", "([BIJ)V");
     }
 
-    private void writeFieldValueDirectJSONB(
-            long objectFeatures,
-            String classNameType,
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int i,
-            MethodWriter mw,
-            int BYTES,
-            int OFFSET,
-            int OBJECT,
-            int FEATURES,
-            int SYMBOL_TABLE,
-            boolean writeFieldName
-    ) {
+    private void writeFieldValueDirectJSONB(long objectFeatures, String classNameType, MethodWriterContext mwc, FieldWriter fieldWriter, int i, MethodWriter mw, int BYTES, int OFFSET, int OBJECT, int FEATURES, int SYMBOL_TABLE, boolean writeFieldName) {
         Class fieldClass = fieldWriter.fieldClass;
         boolean field_var_index = isFieldVarIndex(mwc, fieldWriter);
-
         Integer FIELD_VALUE = null;
         Label endFieldValue_ = null;
-
         if (!fieldClass.isPrimitive() || writeFieldName) {
             endFieldValue_ = new Label();
-
             if (field_var_index) {
                 FIELD_VALUE = mwc.var("field_" + i);
             } else {
@@ -1112,18 +618,14 @@ public class ObjectWriterCreatorASM
                 mw.storeLocal(fieldClass, FIELD_VALUE);
             }
         }
-
         boolean pop = false;
-        if ((Collection.class.isAssignableFrom(fieldClass) || fieldClass.isArray())
-                && !mwc.disableReferenceDetect()
-        ) {
+        if ((Collection.class.isAssignableFrom(fieldClass) || fieldClass.isArray()) && !mwc.disableReferenceDetect()) {
             int REF_PATH = mwc.var("REF_PATH");
             if (endFieldValue_ == null) {
                 endFieldValue_ = new Label();
             }
             Label endDetect_ = new Label();
             pop = true;
-
             /*
              * if (fieldValue == null) {
              *     goto endDetect_;
@@ -1136,7 +638,6 @@ public class ObjectWriterCreatorASM
             mw.aload(FIELD_VALUE);
             mw.ifnull(endDetect_);
             mwc.genIsEnabled(JSONWriter.Feature.ReferenceDetection.mask, endDetect_);
-
             mw.aload(JSON_WRITER);
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
@@ -1145,11 +646,9 @@ public class ObjectWriterCreatorASM
             mw.dup();
             mw.astore(REF_PATH);
             mw.ifnull(endDetect_);
-
             if (writeFieldName) {
                 gwFieldNameDirectJSONB(classNameType, fieldWriter, i, mwc, BYTES, OFFSET);
             }
-
             /*
              * offset = JSONB.IO.writeReference(bytes, offset, refPath, jsonWriter);
              */
@@ -1159,25 +658,20 @@ public class ObjectWriterCreatorASM
             mw.aload(JSON_WRITER);
             mw.invokestatic(TYPE_JSONB_IO, "writeReference", METHOD_DESC_IO_WRITE_REFERENCE, true);
             mw.istore(OFFSET);
-
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
             mw.goto_(endFieldValue_);
-
             mw.visitLabel(endDetect_);
         }
-
         if (writeFieldName) {
             if (fieldWriter.defaultValue == null) {
                 if (!fieldClass.isPrimitive()) {
                     Label L_NOT_NULL = new Label();
                     mw.iload(mwc.var(WRITE_NULLS));
                     mw.ifne(L_NOT_NULL);
-
                     mw.aload(FIELD_VALUE);
                     mw.ifnull(endFieldValue_);
-
                     mw.visitLabel(L_NOT_NULL);
                 } else {
                     int WRITE_DEFAULT_VALUE = mwc.var(NOT_WRITE_DEFAULT_VALUE);
@@ -1185,28 +679,22 @@ public class ObjectWriterCreatorASM
                     if (fieldClass == byte.class || fieldClass == short.class || fieldClass == int.class || fieldClass == boolean.class) {
                         mw.iload(FIELD_VALUE);
                         mw.ifne(L_NOT_DEFAULT_VALUE);
-
                         mw.iload(WRITE_DEFAULT_VALUE);
                         mw.ifne(endFieldValue_);
-
                         mw.visitLabel(L_NOT_DEFAULT_VALUE);
                     } else if (fieldClass == long.class) {
                         mw.lload(FIELD_VALUE);
                         mw.lconst_0();
                         mw.lcmp();
                         mw.ifne(L_NOT_DEFAULT_VALUE);
-
                         mw.iload(WRITE_DEFAULT_VALUE);
                         mw.ifne(endFieldValue_);
-
                         mw.visitLabel(L_NOT_DEFAULT_VALUE);
                     }
                 }
             }
-
             gwFieldNameDirectJSONB(classNameType, fieldWriter, i, mwc, BYTES, OFFSET);
         }
-
         if (Collection.class.isAssignableFrom(fieldClass)) {
             /*
              * offset = JSONB.IO.checkAndWriteTypeName(bytes, offset, object, fieldClass, jsonWriter);
@@ -1222,7 +710,6 @@ public class ObjectWriterCreatorASM
             mw.invokestatic(TYPE_JSONB_IO, "checkAndWriteTypeName", methodDesc, true);
             mw.istore(OFFSET);
         }
-
         if (fieldWriter instanceof FieldWriterEnum) {
             /*
              * if (fieldValue != null && symbolTable != null) {
@@ -1235,7 +722,6 @@ public class ObjectWriterCreatorASM
             mw.ifnull(L0);
             mw.aload(SYMBOL_TABLE);
             mw.ifnull(L0);
-
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(BYTES);
@@ -1249,7 +735,6 @@ public class ObjectWriterCreatorASM
             mw.goto_(endFieldValue_);
             mw.visitLabel(L0);
         }
-
         mw.aload(BYTES);
         mw.iload(OFFSET);
         if (FIELD_VALUE != null) {
@@ -1257,7 +742,6 @@ public class ObjectWriterCreatorASM
         } else {
             genGetObject(mwc, fieldWriter, i, OBJECT);
         }
-
         String methodName;
         String methodDesc;
         if (fieldClass == boolean.class) {
@@ -1346,16 +830,7 @@ public class ObjectWriterCreatorASM
         } else {
             throw new JSONException("assert error " + fieldClass.getName());
         }
-
-        boolean needFeatures = fieldClass == Float.class
-                || fieldClass == Double.class
-                || fieldClass == Byte.class
-                || fieldClass == Short.class
-                || fieldClass == Integer.class
-                || fieldClass == Long.class
-                || fieldClass == String[].class
-                || Collection.class.isAssignableFrom(fieldClass)
-                || fieldWriter instanceof FieldWriterEnum;
+        boolean needFeatures = fieldClass == Float.class || fieldClass == Double.class || fieldClass == Byte.class || fieldClass == Short.class || fieldClass == Integer.class || fieldClass == Long.class || fieldClass == String[].class || Collection.class.isAssignableFrom(fieldClass) || fieldWriter instanceof FieldWriterEnum;
         if (needFeatures) {
             mw.lload(FEATURES);
             long fieldFeatures = objectFeatures | fieldWriter.features;
@@ -1364,11 +839,8 @@ public class ObjectWriterCreatorASM
                 mw.lor();
             }
         }
-
         mw.invokestatic(TYPE_JSONB_IO, methodName, methodDesc, true);
-
         mw.istore(OFFSET);
-
         if (endFieldValue_ != null) {
             if (pop) {
                 mw.aload(JSON_WRITER);
@@ -1379,13 +851,7 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void sotreFieldValueToLocalVar(
-            MethodWriterContext mwc,
-            int i,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            MethodWriter mw
-    ) {
+    private void sotreFieldValueToLocalVar(MethodWriterContext mwc, int i, FieldWriter fieldWriter, int OBJECT, MethodWriter mw) {
         int FIELD_VALUE = mwc.var("field_" + i);
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.astore(FIELD_VALUE);
@@ -1393,23 +859,13 @@ public class ObjectWriterCreatorASM
 
     private static boolean isFieldVarIndex(MethodWriterContext mwc, FieldWriter fieldWriter) {
         Class fieldClass = fieldWriter.fieldClass;
-        return fieldClass == String.class
-                || Collection.class.isAssignableFrom(fieldClass)
-                || fieldClass == String[].class
-                || fieldWriter instanceof FieldWriterEnum
-                || Collection.class.isAssignableFrom(fieldClass) && !mwc.disableReferenceDetect();
+        return fieldClass == String.class || Collection.class.isAssignableFrom(fieldClass) || fieldClass == String[].class || fieldWriter instanceof FieldWriterEnum || Collection.class.isAssignableFrom(fieldClass) && !mwc.disableReferenceDetect();
     }
 
     /**
      * 调用之前当前需要有个int类型变量
      */
-    private static void fieldValueCapacity(
-            long objectFeatures,
-            List<FieldWriterRecord> fieldWriters,
-            MethodWriterContext mwc,
-            MethodWriter mw,
-            int FEATURES
-    ) {
+    private static void fieldValueCapacity(long objectFeatures, List<FieldWriterRecord> fieldWriters, MethodWriterContext mwc, MethodWriter mw, int FEATURES) {
         /*
          * minCapacity += stringSize(field_string_N);
          */
@@ -1453,24 +909,9 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void genMethodWriteArrayMappingJSONB(
-            ObjectWriterProvider provider,
-            Class objectType,
-            long objectFeatures,
-            List<FieldWriterGroup> fieldWriterGroups,
-            List<FieldWriter> fieldWriters,
-            ClassWriter cw,
-            String classNameType,
-            long features
-    ) {
-        MethodWriter mw = cw.visitMethod(
-                Opcodes.ACC_PUBLIC,
-                "writeArrayMappingJSONB",
-                METHOD_DESC_WRITE,
-                512
-        );
+    private void genMethodWriteArrayMappingJSONB(ObjectWriterProvider provider, Class objectType, long objectFeatures, List<FieldWriterGroup> fieldWriterGroups, List<FieldWriter> fieldWriters, ClassWriter cw, String classNameType, long features) {
+        MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC, "writeArrayMappingJSONB", METHOD_DESC_WRITE, 512);
         MethodWriterContext mwc = new MethodWriterContext(provider, objectType, objectFeatures, classNameType, mw, 7, true);
-
         final int OBJECT = 2;
         final int FIELD_NAME = 3;
         final int FIELD_TYPE = 4;
@@ -1478,21 +919,16 @@ public class ObjectWriterCreatorASM
         final int OFFSET = mwc.var("offset");
         final int BYTES = mwc.var("bytes");
         final int FEATURES = mwc.var2(CONTEXT_FEATURES);
-
         if ((features & FieldInfo.DISABLE_AUTO_TYPE) == 0) {
             Label notWriteType = new Label();
             isWriteTypeInfo(objectFeatures, mw, OBJECT, FIELD_TYPE, FIELD_FEATURES, notWriteType);
-
             mw.aload(THIS);
             mw.aload(JSON_WRITER);
             mw.invokevirtual(classNameType, "writeClassInfo", METHOD_DESC_WRITE_CLASS_INFO);
-
             mw.visitLabel(notWriteType);
         }
-
         int size = fieldWriters.size();
         mwc.genVariantsMethodBefore(true);
-
         for (FieldWriterGroup group : fieldWriterGroups) {
             if (group.direct) {
                 /*
@@ -1501,7 +937,6 @@ public class ObjectWriterCreatorASM
                 mw.aload(JSON_WRITER);
                 mw.invokevirtual(TYPE_JSON_WRITER, "getOffset", "()I");
                 mw.istore(OFFSET);
-
                 int minCapacity = 6;
                 for (FieldWriterRecord item : group.fieldWriters) {
                     FieldWriter fieldWriter = item.fieldWriter;
@@ -1513,7 +948,6 @@ public class ObjectWriterCreatorASM
                         minCapacity += fieldCapacity(fieldClass);
                     }
                 }
-
                 /*
                  * byte[] bytes = (byte[]) jsonWriter.ensureCapacity(offset + size)
                  */
@@ -1521,13 +955,10 @@ public class ObjectWriterCreatorASM
                 mw.iload(OFFSET);
                 mw.visitLdcInsn(minCapacity);
                 mw.iadd();
-
                 fieldValueCapacity(objectFeatures, group.fieldWriters, mwc, mw, FEATURES);
-
                 mw.invokevirtual(TYPE_JSON_WRITER, "ensureCapacity", "(I)Ljava/lang/Object;");
                 mw.checkcast("[B");
                 mw.astore(BYTES);
-
                 if (group.start) {
                     mw.aload(BYTES);
                     mw.iload(OFFSET);
@@ -1535,17 +966,14 @@ public class ObjectWriterCreatorASM
                     mw.invokestatic(TYPE_JSONB_IO, "startArray", "([BII)I", true);
                     mw.istore(OFFSET);
                 }
-
                 int symbolTable = mwc.var("symbolTable");
                 mw.aload(JSON_WRITER);
                 mw.getfield(TYPE_JSON_WRITER, "symbolTable", DESC_SYMBOL);
                 mw.astore(symbolTable);
-
                 for (FieldWriterRecord item : group.fieldWriters) {
                     FieldWriter fieldWriter = item.fieldWriter;
                     writeFieldValueDirectJSONB(objectFeatures, classNameType, mwc, fieldWriter, item.ordinal, mw, BYTES, OFFSET, OBJECT, FEATURES, symbolTable, false);
                 }
-
                 mw.aload(JSON_WRITER);
                 mw.iload(OFFSET);
                 mw.invokevirtual(TYPE_JSON_WRITER, "setOffset", "(I)V");
@@ -1564,7 +992,6 @@ public class ObjectWriterCreatorASM
                 }
             }
         }
-
         mw.return_();
         mw.visitMaxs(mwc.maxVariant + 1, mwc.maxVariant + 1);
     }
@@ -1576,15 +1003,9 @@ public class ObjectWriterCreatorASM
             return 2;
         } else if (fieldClass == short.class || fieldClass == Short.class) {
             return 3;
-        } else if (fieldClass == int.class || fieldClass == Integer.class
-                || fieldClass == float.class || fieldClass == Float.class
-                || fieldClass == LocalDate.class
-        ) {
+        } else if (fieldClass == int.class || fieldClass == Integer.class || fieldClass == float.class || fieldClass == Float.class || fieldClass == LocalDate.class) {
             return 5;
-        } else if (fieldClass == long.class || fieldClass == Long.class
-                || fieldClass == double.class || fieldClass == Double.class
-                || fieldClass == LocalTime.class
-        ) {
+        } else if (fieldClass == long.class || fieldClass == Long.class || fieldClass == double.class || fieldClass == Double.class || fieldClass == LocalTime.class) {
             return 9;
         } else if (fieldClass == LocalDateTime.class) {
             return 13;
@@ -1599,44 +1020,15 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void gwValueJSONB(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwValueJSONB(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         long features = fieldWriter.features | mwc.objectFeatures;
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         boolean beanToArray = (features & JSONWriter.Feature.BeanToArray.mask) != 0;
         boolean userDefineWriter = false;
-        if ((fieldClass == long.class || fieldClass == Long.class || fieldClass == long[].class)
-                && (mwc.provider.userDefineMask & TYPE_INT64_MASK) != 0) {
+        if ((fieldClass == long.class || fieldClass == Long.class || fieldClass == long[].class) && (mwc.provider.userDefineMask & TYPE_INT64_MASK) != 0) {
             userDefineWriter = mwc.provider.getObjectWriter(Long.class) != ObjectWriterImplInt64.INSTANCE;
         }
-
-        if (fieldClass == boolean.class
-                || fieldClass == boolean[].class
-                || fieldClass == char.class
-                || fieldClass == char[].class
-                || fieldClass == byte.class
-                || fieldClass == byte[].class
-                || fieldClass == short.class
-                || fieldClass == short[].class
-                || fieldClass == int.class
-                || fieldClass == int[].class
-                || fieldClass == long.class
-                || (fieldClass == long[].class && !userDefineWriter)
-                || fieldClass == float.class
-                || fieldClass == float[].class
-                || fieldClass == double.class
-                || fieldClass == double[].class
-                || fieldClass == String.class
-                || fieldClass == Integer.class
-                || fieldClass == Long.class
-                || fieldClass == BigDecimal.class
-                || fieldClass.isEnum()
-        ) {
+        if (fieldClass == boolean.class || fieldClass == boolean[].class || fieldClass == char.class || fieldClass == char[].class || fieldClass == byte.class || fieldClass == byte[].class || fieldClass == short.class || fieldClass == short[].class || fieldClass == int.class || fieldClass == int[].class || fieldClass == long.class || (fieldClass == long[].class && !userDefineWriter) || fieldClass == float.class || fieldClass == float[].class || fieldClass == double.class || fieldClass == double[].class || fieldClass == String.class || fieldClass == Integer.class || fieldClass == Long.class || fieldClass == BigDecimal.class || fieldClass.isEnum()) {
             gwValue(mwc, fieldWriter, OBJECT, i, null);
         } else if (fieldClass == Date.class) {
             gwDate(mwc, fieldWriter, OBJECT, i);
@@ -1649,54 +1041,36 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void gwObjectJSONB(
-            FieldWriter fieldWriter,
-            int OBJECT,
-            MethodWriterContext mwc,
-            int i,
-            boolean beanToArray
-    ) {
+    private void gwObjectJSONB(FieldWriter fieldWriter, int OBJECT, MethodWriterContext mwc, int i, boolean beanToArray) {
         Class<?> fieldClass = fieldWriter.fieldClass;
         String fieldName = fieldWriter.fieldName;
-
         String classNameType = mwc.classNameType;
         MethodWriter mw = mwc.mw;
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Label endIfNull_ = new Label(), notNull_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         mw.ifnonnull(notNull_);
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
         mw.goto_(endIfNull_);
-
         mw.visitLabel(notNull_);
-
         boolean refDetection = (!mwc.disableSupportArrayMapping()) && !ObjectWriterProvider.isNotReferenceDetect(fieldClass);
         if (refDetection) {
             int REF_PATH = mwc.var("REF_PATH");
             Label endDetect_ = new Label(), refSetPath_ = new Label();
-
             mwc.genIsEnabled(JSONWriter.Feature.ReferenceDetection.mask, endDetect_);
-
             if (mwc.objectClass != null && fieldClass.isAssignableFrom(mwc.objectClass)) {
                 mw.aload(OBJECT);
                 mw.aload(FIELD_VALUE);
                 mw.if_acmpne(refSetPath_);
-
                 mw.aload(JSON_WRITER);
                 mw.visitLdcInsn("..");
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", "(Ljava/lang/String;)V");
-
                 mw.goto_(endIfNull_);
-
                 mw.visitLabel(refSetPath_);
             }
-
             mw.aload(JSON_WRITER);
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
@@ -1705,119 +1079,85 @@ public class ObjectWriterCreatorASM
             mw.dup();
             mw.astore(REF_PATH);
             mw.ifnull(endDetect_);
-
             mw.aload(JSON_WRITER);
             mw.aload(REF_PATH);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", METHOD_DESC_WRITE_REFERENCE);
-
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
             mw.goto_(endIfNull_);
-
             mw.visitLabel(endDetect_);
         }
-
         // fw.getObjectWriter(w, value.getClass());
         mw.aload(THIS);
         mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
         mw.aload(JSON_WRITER);
         mw.aload(FIELD_VALUE);
         mw.invokevirtual("java/lang/Object", "getClass", "()Ljava/lang/Class;");
-        mw.invokevirtual(
-                TYPE_FIELD_WRITER,
-                "getObjectWriter",
-                METHOD_DESC_GET_OBJECT_WRITER);
-
+        mw.invokevirtual(TYPE_FIELD_WRITER, "getObjectWriter", METHOD_DESC_GET_OBJECT_WRITER);
         // objectWriter.write(jw, ctx, value);
         mw.aload(JSON_WRITER);
         mw.aload(FIELD_VALUE);
         mw.visitLdcInsn(fieldName);
         mwc.loadFieldType(i, fieldWriter.fieldType);
         mw.visitLdcInsn(fieldWriter.features);
-        mw.invokeinterface(
-                TYPE_OBJECT_WRITER,
-                beanToArray ? "writeJSONB" : "writeArrayMappingJSONB",
-                METHOD_DESC_WRITE_OBJECT);
-
+        mw.invokeinterface(TYPE_OBJECT_WRITER, beanToArray ? "writeJSONB" : "writeArrayMappingJSONB", METHOD_DESC_WRITE_OBJECT);
         if (refDetection) {
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
         }
-
         mw.visitLabel(endIfNull_);
     }
 
-    private void gwListJSONB(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwListJSONB(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         boolean disableReferenceDetect = mwc.disableReferenceDetect();
-
         Type fieldType = fieldWriter.fieldType;
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         String classNameType = mwc.classNameType;
         MethodWriter mw = mwc.mw;
         int LIST = mwc.var(fieldClass);
         int REF_PATH = mwc.var("REF_PATH");
-
         boolean listSimple = false;
         Type itemType;
         Class itemClass = null;
         if (fieldType instanceof ParameterizedType) {
             ParameterizedType parameterizedType = (ParameterizedType) fieldType;
             Type[] actualTypeArguments = parameterizedType.getActualTypeArguments();
-
             if (actualTypeArguments.length == 1) {
                 itemType = actualTypeArguments[0];
                 itemClass = TypeUtils.getClass(itemType);
                 listSimple = (itemType == String.class || itemType == Integer.class || itemType == Long.class);
             }
         }
-
         Label endIfListNull_ = new Label(), listNotNull_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(LIST);
         mw.ifnonnull(listNotNull_);
-
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
         mw.goto_(endIfListNull_);
-
         mw.visitLabel(listNotNull_);
-
         if (!disableReferenceDetect) {
             Label endDetect_ = new Label(), refSetPath_ = new Label();
-
             mwc.genIsEnabled(JSONWriter.Feature.ReferenceDetection.mask, endDetect_);
-
             if (fieldClass.isAssignableFrom(mwc.objectClass)) {
                 mw.aload(OBJECT);
                 mw.aload(LIST);
                 mw.if_acmpne(refSetPath_);
-
                 mw.aload(JSON_WRITER);
                 mw.visitLdcInsn("..");
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", "(Ljava/lang/String;)V");
-
                 mw.goto_(endIfListNull_);
-
                 mw.visitLabel(refSetPath_);
             }
-
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(LIST);
             mw.lload(mwc.var(CONTEXT_FEATURES));
             mw.invokevirtual(TYPE_FIELD_WRITER, "isRefDetect", "(Ljava/lang/Object;J)Z");
             mw.ifeq(endDetect_);
-
             mw.aload(JSON_WRITER);
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
@@ -1826,19 +1166,15 @@ public class ObjectWriterCreatorASM
             mw.dup();
             mw.astore(REF_PATH);
             mw.ifnull(endDetect_);
-
             mw.aload(JSON_WRITER);
             mw.aload(REF_PATH);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", METHOD_DESC_WRITE_REFERENCE);
-
             mw.aload(JSON_WRITER);
             mw.aload(LIST);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
             mw.goto_(endIfListNull_);
-
             mw.visitLabel(endDetect_);
         }
-
         if (listSimple) {
             gwListSimpleType(mwc, i, mw, fieldClass, itemClass, LIST);
         } else {
@@ -1848,24 +1184,18 @@ public class ObjectWriterCreatorASM
             mw.dup();
             mw.astore(PREVIOUS_CLASS);
             mw.astore(ITEM_OBJECT_WRITER);
-
             // TODO writeTypeInfo
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
             mw.aload(LIST);
-            mw.invokevirtual(
-                    TYPE_FIELD_WRITER,
-                    "writeListValueJSONB",
-                    METHOD_DESC_WRITE_LIST);
+            mw.invokevirtual(TYPE_FIELD_WRITER, "writeListValueJSONB", METHOD_DESC_WRITE_LIST);
         }
-
         if (!disableReferenceDetect) {
             mw.aload(JSON_WRITER);
             mw.aload(LIST);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
         }
-
         mw.visitLabel(endIfListNull_);
     }
 
@@ -1875,7 +1205,6 @@ public class ObjectWriterCreatorASM
         mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
         mw.aload(JSON_WRITER);
         mw.iconst_0();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.invokevirtual(TYPE_FIELD_WRITER, "writeDate", METHOD_DESC_WRITE_DATE_WITH_FIELD_NAME);
     }
@@ -1883,24 +1212,20 @@ public class ObjectWriterCreatorASM
     private void gwValue(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i, Integer LOCAL_FIELD_VALUE) {
         MethodWriter mw = mwc.mw;
         Class fieldClass = fieldWriter.fieldClass;
-
         if (fieldClass == String.class) {
             genGetObject(mwc, fieldWriter, i, OBJECT);
             mw.checkcast("java/lang/String");
             int FIELD_VALUE = mwc.var("FIELD_VALUE_" + fieldWriter.fieldClass.getName());
             mw.astore(FIELD_VALUE);
-
             gwString(mwc, false, true, FIELD_VALUE);
             return;
         }
-
         mw.aload(JSON_WRITER);
         if (LOCAL_FIELD_VALUE != null) {
             mw.loadLocal(fieldClass, LOCAL_FIELD_VALUE);
         } else {
             genGetObject(mwc, fieldWriter, i, OBJECT);
         }
-
         if (fieldWriter.decimalFormat != null) {
             if (fieldClass == double.class) {
                 mw.aload(THIS);
@@ -1923,9 +1248,7 @@ public class ObjectWriterCreatorASM
             }
             return;
         }
-
         boolean writeAsString = (fieldWriter.features & WriteNonStringValueAsString.mask) != 0;
-
         if (fieldClass == int.class && !writeAsString) {
             String format = fieldWriter.format;
             if ("string".equals(format)) {
@@ -1939,7 +1262,6 @@ public class ObjectWriterCreatorASM
             }
             return;
         }
-
         String methodName, methodDesc;
         if (fieldClass == boolean.class) {
             methodName = "writeBool";
@@ -2003,22 +1325,16 @@ public class ObjectWriterCreatorASM
         } else if (Enum.class.isAssignableFrom(fieldClass)) {
             methodName = "writeEnum";
             methodDesc = "(Ljava/lang/Enum;)V";
-//        } else if (fieldClass == String.class) {
-//            methodName = "writeString";
-//            methodDesc = "(Ljava/lang/String;)V";
+            //        } else if (fieldClass == String.class) {
+            //            methodName = "writeString";
+            //            methodDesc = "(Ljava/lang/String;)V";
         } else {
             throw new UnsupportedOperationException();
         }
-
         mw.invokevirtual(TYPE_JSON_WRITER, methodName, methodDesc);
     }
 
-    private void gwObjectA(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwObjectA(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         MethodWriter mw = mwc.mw;
         if (fieldWriter.fieldClass == String[].class) {
             mw.aload(JSON_WRITER);
@@ -2033,32 +1349,16 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void genMethodWriteArrayMapping(
-            ObjectWriterProvider provider,
-            String methodName,
-            Class objectType,
-            long objectFeatures,
-            List<FieldWriter> fieldWriters,
-            ClassWriter cw,
-            String classNameType
-    ) {
-        MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC,
-                methodName,
-                METHOD_DESC_WRITE,
-                512
-        );
-
+    private void genMethodWriteArrayMapping(ObjectWriterProvider provider, String methodName, Class objectType, long objectFeatures, List<FieldWriter> fieldWriters, ClassWriter cw, String classNameType) {
+        MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC, methodName, METHOD_DESC_WRITE, 512);
         final int OBJECT = 2;
         final int FIELD_NAME = 3;
         final int FIELD_TYPE = 4;
         final int FIELD_FEATURES = 5;
-
         Label jsonb_ = new Label();
-
         mw.aload(JSON_WRITER);
         mw.getfield(TYPE_JSON_WRITER, "jsonb", "Z");
         mw.ifeq(jsonb_);
-
         mw.aload(THIS);
         mw.aload(JSON_WRITER);
         mw.aload(OBJECT);
@@ -2067,12 +1367,9 @@ public class ObjectWriterCreatorASM
         mw.lload(FIELD_FEATURES);
         mw.invokevirtual(classNameType, "writeArrayMappingJSONB", METHOD_DESC_WRITE_OBJECT);
         mw.return_();
-
         mw.visitLabel(jsonb_);
-
         Label object_ = new Label();
         hashFilter(mw, fieldWriters, object_);
-
         mw.aload(THIS);
         mw.aload(JSON_WRITER);
         mw.aload(OBJECT);
@@ -2081,31 +1378,19 @@ public class ObjectWriterCreatorASM
         mw.lload(FIELD_FEATURES);
         mw.invokespecial(TYPE_OBJECT_WRITER_ADAPTER, methodName, METHOD_DESC_WRITE);
         mw.return_();
-
         mw.visitLabel(object_);
-
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "startArray", "()V");
-
         MethodWriterContext mwc = new MethodWriterContext(provider, objectType, objectFeatures, classNameType, mw, 7, false);
-
         for (int i = 0; i < fieldWriters.size(); i++) {
             if (i != 0) {
                 mw.aload(JSON_WRITER);
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeComma", "()V");
             }
-
-            gwFieldValueArrayMapping(
-                    fieldWriters.get(i),
-                    mwc,
-                    OBJECT,
-                    i
-            );
+            gwFieldValueArrayMapping(fieldWriters.get(i), mwc, OBJECT, i);
         }
-
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "endArray", "()V");
-
         mw.return_();
         mw.visitMaxs(mwc.maxVariant + 1, mwc.maxVariant + 1);
     }
@@ -2118,55 +1403,21 @@ public class ObjectWriterCreatorASM
                 break;
             }
         }
-
         mw.aload(THIS);
         mw.aload(JSON_WRITER);
-        mw.invokevirtual(
-                TYPE_OBJECT_WRITER_ADAPTER,
-                containsNoneFieldGetter ? "hasFilter" : "hasFilter0",
-                METHOD_DESC_HAS_FILTER);
+        mw.invokevirtual(TYPE_OBJECT_WRITER_ADAPTER, containsNoneFieldGetter ? "hasFilter" : "hasFilter0", METHOD_DESC_HAS_FILTER);
         mw.ifeq(object_);
     }
 
-    private void gwFieldValueArrayMapping(
-            FieldWriter fieldWriter,
-            MethodWriterContext mwc,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFieldValueArrayMapping(FieldWriter fieldWriter, MethodWriterContext mwc, int OBJECT, int i) {
         Class objectType = mwc.objectClass;
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         final String TYPE_OBJECT = objectType == null ? "java/lang/Object" : ASMUtils.type(objectType);
-
         boolean userDefineWriter = false;
-        if ((fieldClass == long.class || fieldClass == Long.class || fieldClass == long[].class)
-                && (mwc.provider.userDefineMask & TYPE_INT64_MASK) != 0) {
+        if ((fieldClass == long.class || fieldClass == Long.class || fieldClass == long[].class) && (mwc.provider.userDefineMask & TYPE_INT64_MASK) != 0) {
             userDefineWriter = mwc.provider.getObjectWriter(Long.class) != ObjectWriterImplInt64.INSTANCE;
         }
-
-        if (fieldClass == boolean.class
-                || fieldClass == boolean[].class
-                || fieldClass == char.class
-                || fieldClass == char[].class
-                || fieldClass == byte.class
-                || fieldClass == byte[].class
-                || fieldClass == short.class
-                || fieldClass == short[].class
-                || fieldClass == int.class
-                || fieldClass == int[].class
-                || fieldClass == long.class
-                || (fieldClass == long[].class && !userDefineWriter)
-                || fieldClass == float.class
-                || fieldClass == float[].class
-                || fieldClass == double.class
-                || fieldClass == double[].class
-                || fieldClass == String.class
-                || fieldClass == Integer.class
-                || fieldClass == Long.class
-                || fieldClass == BigDecimal.class
-                || fieldClass.isEnum()
-        ) {
+        if (fieldClass == boolean.class || fieldClass == boolean[].class || fieldClass == char.class || fieldClass == char[].class || fieldClass == byte.class || fieldClass == byte[].class || fieldClass == short.class || fieldClass == short[].class || fieldClass == int.class || fieldClass == int[].class || fieldClass == long.class || (fieldClass == long[].class && !userDefineWriter) || fieldClass == float.class || fieldClass == float[].class || fieldClass == double.class || fieldClass == double[].class || fieldClass == String.class || fieldClass == Integer.class || fieldClass == Long.class || fieldClass == BigDecimal.class || fieldClass.isEnum()) {
             gwValue(mwc, fieldWriter, OBJECT, i, null);
         } else if (fieldClass == Date.class) {
             gwDate(mwc, fieldWriter, OBJECT, i);
@@ -2177,33 +1428,21 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void gwObject(
-            MethodWriterContext mwc,
-            int OBJECT,
-            int i,
-            FieldWriter fieldWriter,
-            String TYPE_OBJECT
-    ) {
+    private void gwObject(MethodWriterContext mwc, int OBJECT, int i, FieldWriter fieldWriter, String TYPE_OBJECT) {
         Class<?> fieldClass = fieldWriter.fieldClass;
         String fieldName = fieldWriter.fieldName;
-
         MethodWriter mw = mwc.mw;
         int FIELD_VALUE = mwc.var(fieldClass);
         int REF_PATH = mwc.var("REF_PATH");
-
         Label endIfNull_ = new Label(), notNull_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         mw.ifnonnull(notNull_);
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
         mw.goto_(endIfNull_);
-
         mw.visitLabel(notNull_);
-
         if (fieldClass == Double.class || fieldClass == Float.class || fieldClass == BigDecimal.class) {
             mw.aload(JSON_WRITER);
             if (fieldWriter.decimalFormat != null) {
@@ -2247,25 +1486,19 @@ public class ObjectWriterCreatorASM
             boolean refDetection = !ObjectWriterProvider.isNotReferenceDetect(fieldClass);
             if (refDetection) {
                 Label endDetect_ = new Label(), refSetPath_ = new Label();
-
                 mw.aload(JSON_WRITER);
                 mw.invokevirtual(TYPE_JSON_WRITER, "isRefDetect", "()Z");
                 mw.ifeq(endDetect_);
-
                 if (mwc.objectClass != null && fieldClass.isAssignableFrom(mwc.objectClass)) {
                     mw.aload(OBJECT);
                     mw.aload(FIELD_VALUE);
                     mw.if_acmpne(refSetPath_);
-
                     mw.aload(JSON_WRITER);
                     mw.visitLdcInsn("..");
                     mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", "(Ljava/lang/String;)V");
-
                     mw.goto_(endIfNull_);
-
                     mw.visitLabel(refSetPath_);
                 }
-
                 mw.aload(JSON_WRITER);
                 mw.aload(THIS);
                 mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
@@ -2274,19 +1507,15 @@ public class ObjectWriterCreatorASM
                 mw.dup();
                 mw.astore(REF_PATH);
                 mw.ifnull(endDetect_);
-
                 mw.aload(JSON_WRITER);
                 mw.aload(REF_PATH);
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", METHOD_DESC_WRITE_REFERENCE);
-
                 mw.aload(JSON_WRITER);
                 mw.aload(FIELD_VALUE);
                 mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
                 mw.goto_(endIfNull_);
-
                 mw.visitLabel(endDetect_);
             }
-
             if (fieldClass == String[].class) {
                 mw.aload(JSON_WRITER);
                 mw.aload(FIELD_VALUE);
@@ -2298,11 +1527,7 @@ public class ObjectWriterCreatorASM
                 mw.aload(JSON_WRITER);
                 mw.aload(FIELD_VALUE);
                 mw.invokevirtual("java/lang/Object", "getClass", "()Ljava/lang/Class;");
-                mw.invokevirtual(
-                        TYPE_FIELD_WRITER,
-                        "getObjectWriter",
-                        METHOD_DESC_GET_OBJECT_WRITER);
-
+                mw.invokevirtual(TYPE_FIELD_WRITER, "getObjectWriter", METHOD_DESC_GET_OBJECT_WRITER);
                 // objectWriter.write(jw, ctx, value);
                 mw.aload(JSON_WRITER);
                 mw.aload(FIELD_VALUE);
@@ -2311,14 +1536,12 @@ public class ObjectWriterCreatorASM
                 mw.visitLdcInsn(fieldWriter.features);
                 mw.invokeinterface(TYPE_OBJECT_WRITER, "write", METHOD_DESC_WRITE_OBJECT);
             }
-
             if (refDetection) {
                 mw.aload(JSON_WRITER);
                 mw.aload(FIELD_VALUE);
                 mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
             }
         }
-
         mw.visitLabel(endIfNull_);
     }
 
@@ -2327,34 +1550,27 @@ public class ObjectWriterCreatorASM
         Class<?> fieldClass = fieldWriter.fieldClass;
         int LIST = mwc.var(fieldClass);
         MethodWriter mw = mwc.mw;
-
         boolean listSimple = false;
         Type itemType;
         Class itemClass = null;
         if (fieldType instanceof ParameterizedType) {
             ParameterizedType parameterizedType = (ParameterizedType) fieldType;
             Type[] actualTypeArguments = parameterizedType.getActualTypeArguments();
-
             if (actualTypeArguments.length == 1) {
                 itemType = actualTypeArguments[0];
                 itemClass = TypeUtils.getMapping(itemType);
                 listSimple = (itemType == String.class || itemType == Integer.class || itemType == Long.class);
             }
         }
-
         Label L_END_IF_LIST_NULL = new Label(), L_LIST_NOT_NULL = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(LIST);
         mw.ifnonnull(L_LIST_NOT_NULL);
-
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
         mw.goto_(L_END_IF_LIST_NULL);
-
         mw.visitLabel(L_LIST_NOT_NULL);
-
         if (listSimple) {
             genGetObject(mwc, fieldWriter, i, OBJECT);
             mw.astore(LIST);
@@ -2362,81 +1578,61 @@ public class ObjectWriterCreatorASM
         } else {
             int LIST_SIZE = mwc.var("LIST_SIZE");
             int J = mwc.var("J");
-
             int ITEM_CLASS = mwc.var(Class.class);
             int PREVIOUS_CLASS = mwc.var("PREVIOUS_CLASS");
             int ITEM_OBJECT_WRITER = mwc.var("ITEM_OBJECT_WRITER");
-
             mw.aconst_null();
             mw.dup();
             mw.astore(PREVIOUS_CLASS);
             mw.astore(ITEM_OBJECT_WRITER);
-
             // for(int j = 0；
             mw.aload(LIST);
             mw.invokeinterface("java/util/List", "size", "()I");
             mw.istore(LIST_SIZE);
-
             // startArray(int size)
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "startArray", "()V");
-
             Label for_start_j_ = new Label(), for_end_j_ = new Label(), for_inc_j_ = new Label(), notFirst_ = new Label();
             mw.iconst_0();
             mw.istore(J);
-
             mw.visitLabel(for_start_j_);
             mw.iload(J);
             mw.iload(LIST_SIZE);
             mw.if_icmpge(for_end_j_);
-
             mw.iload(J);
             mw.ifeq(notFirst_);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeComma", "()V");
             mw.visitLabel(notFirst_);
-
             int ITEM = mwc.var(itemClass);
             Label L_NOT_NULL = new Label(), L_CLASS_EQ = new Label();
-
             mw.aload(LIST);
             mw.iload(J);
             mw.invokeinterface("java/util/List", "get", "(I)Ljava/lang/Object;");
             mw.dup();
             mw.astore(ITEM);
-
             // if(item == null)
             mw.ifnonnull(L_NOT_NULL);
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
             mw.goto_(for_inc_j_);
-
             mw.visitLabel(L_NOT_NULL);
-
             mw.aload(ITEM);
             mw.invokevirtual("java/lang/Object", "getClass", "()Ljava/lang/Class;");
             mw.dup();
             mw.astore(ITEM_CLASS);
-
             // if (itemClass == previousClass) {
             mw.aload(PREVIOUS_CLASS);
             mw.if_acmpeq(L_CLASS_EQ);
-
             // previousObjectWriter = fw_i.getItemWriter(jsonWriter.getContext(), itemClass);
             mw.aload(0);
             mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
             mw.aload(ITEM_CLASS);
-
-            mw.invokevirtual(TYPE_FIELD_WRITER,
-                    "getItemWriter",
-                    METHOD_DESC_GET_ITEM_WRITER);
+            mw.invokevirtual(TYPE_FIELD_WRITER, "getItemWriter", METHOD_DESC_GET_ITEM_WRITER);
             mw.astore(ITEM_OBJECT_WRITER);
-
             mw.aload(ITEM_CLASS);
             mw.astore(PREVIOUS_CLASS);
-
             mw.visitLabel(L_CLASS_EQ);
             mw.aload(ITEM_OBJECT_WRITER);
             mw.aload(JSON_WRITER);
@@ -2446,53 +1642,29 @@ public class ObjectWriterCreatorASM
             mwc.loadFieldType(i, fieldType);
             mw.visitLdcInsn(fieldWriter.features);
             mw.invokeinterface(TYPE_OBJECT_WRITER, "write", METHOD_DESC_WRITE_OBJECT);
-
             mw.visitLabel(for_inc_j_);
             mw.visitIincInsn(J, 1);
             mw.goto_(for_start_j_);
-
             mw.visitLabel(for_end_j_);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "endArray", "()V");
         }
-
         mw.visitLabel(L_END_IF_LIST_NULL);
     }
 
-    private void gwFieldValue(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFieldValue(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         if (fieldClass == boolean.class) {
             gwFieldValueBooleanV(mwc, fieldWriter, OBJECT, i, false);
-        } else if (fieldClass == boolean[].class
-                || fieldClass == byte[].class
-                || fieldClass == char[].class
-                || fieldClass == short[].class
-                || fieldClass == float[].class
-                || fieldClass == double[].class
-        ) {
+        } else if (fieldClass == boolean[].class || fieldClass == byte[].class || fieldClass == char[].class || fieldClass == short[].class || fieldClass == float[].class || fieldClass == double[].class) {
             gwFieldValueArray(mwc, fieldWriter, OBJECT, i);
-        } else if (fieldClass == char.class
-                || fieldClass == byte.class
-                || fieldClass == int.class
-                || fieldClass == short.class
-                || fieldClass == float.class
-        ) {
+        } else if (fieldClass == char.class || fieldClass == byte.class || fieldClass == int.class || fieldClass == short.class || fieldClass == float.class) {
             gwFieldValueInt32V(mwc, fieldWriter, OBJECT, i, false);
         } else if (fieldClass == int[].class) {
             gwFieldValueIntVA(mwc, fieldWriter, OBJECT, i, false);
-        } else if (fieldClass == long.class
-                || fieldClass == double.class) {
+        } else if (fieldClass == long.class || fieldClass == double.class) {
             gwFieldValueInt64V(mwc, fieldWriter, OBJECT, i, true);
-        } else if (fieldClass == long[].class
-                && mwc.provider.getObjectWriter(Long.class) == ObjectWriterImplInt64.INSTANCE
-        ) {
+        } else if (fieldClass == long[].class && mwc.provider.getObjectWriter(Long.class) == ObjectWriterImplInt64.INSTANCE) {
             gwFieldValueInt64VA(mwc, fieldWriter, OBJECT, i, false);
         } else if (fieldClass == Integer.class) {
             gwInt32(mwc, fieldWriter, OBJECT, i);
@@ -2504,10 +1676,7 @@ public class ObjectWriterCreatorASM
             gwDouble(mwc, fieldWriter, OBJECT, i);
         } else if (fieldClass == String.class) {
             gwFieldValueString(mwc, fieldWriter, OBJECT, i);
-        } else if (fieldClass.isEnum()
-                && BeanUtils.getEnumValueField(fieldClass, mwc.provider) == null
-                && !(fieldWriter instanceof FieldWriterObject)
-        ) {
+        } else if (fieldClass.isEnum() && BeanUtils.getEnumValueField(fieldClass, mwc.provider) == null && !(fieldWriter instanceof FieldWriterObject)) {
             gwFieldValueEnum(mwc, fieldWriter, OBJECT, i);
         } else if (fieldClass == Date.class) {
             gwFieldValueDate(mwc, fieldWriter, OBJECT, i);
@@ -2518,115 +1687,80 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void gwFieldValueEnum(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFieldValueEnum(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         MethodWriter mw = mwc.mw;
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         Label null_ = new Label(), notNull_ = new Label();
         mw.ifnull(null_);
-
         // void writeEnum(JSONWriter jw, Enum e)
         mw.aload(0);
         mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
         mw.aload(JSON_WRITER);
         mw.aload(FIELD_VALUE);
-
         mw.invokevirtual(TYPE_FIELD_WRITER, "writeEnum", METHOD_DESC_WRITE_ENUM);
         mw.goto_(notNull_);
-
         mw.visitLabel(null_);
-
         // if (!jw.isWriteNulls())
         mw.iload(mwc.var(WRITE_NULLS));
         mw.ifeq(notNull_);
-
         // writeFieldName(w);
         gwFieldName(mwc, fieldWriter, i);
-
         // jw.writeNull
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
-
         mw.visitLabel(notNull_);
     }
 
-    private void gwFieldValueObject(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i,
-            boolean jsonb
-    ) {
+    private void gwFieldValueObject(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i, boolean jsonb) {
         Class<?> fieldClass = fieldWriter.fieldClass;
         Type fieldType = fieldWriter.fieldType;
         String fieldName = fieldWriter.fieldName;
-
         boolean disableReferenceDetect = mwc.disableReferenceDetect();
-
         boolean refDetection = (!disableReferenceDetect) && !ObjectWriterProvider.isNotReferenceDetect(fieldClass);
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Integer REF_PATH = null;
         if (refDetection) {
             REF_PATH = mwc.var("REF_PATH");
         }
-
         long features = fieldWriter.features | mwc.objectFeatures;
         MethodWriter mw = mwc.mw;
-
         Label null_ = new Label(), notNull_ = new Label();
-
         if (fieldWriter.unwrapped() || (fieldWriter.features & WriteNonStringValueAsString.mask) != 0) {
             mw.aload(THIS);
             mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
             mw.aload(OBJECT);
-            mw.invokevirtual(TYPE_FIELD_WRITER,
-                    "write", METHOD_DESC_FIELD_WRITE_OBJECT);
+            mw.invokevirtual(TYPE_FIELD_WRITER, "write", METHOD_DESC_FIELD_WRITE_OBJECT);
             mw.pop();
             mw.goto_(notNull_);
         }
-
         if (fieldWriter.backReference) {
             mw.aload(JSON_WRITER);
             mw.aload(OBJECT);
             mw.invokevirtual(TYPE_JSON_WRITER, "containsReference", "(Ljava/lang/Object;)Z");
             mw.ifne(notNull_);
         }
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
         mw.ifnull(null_);
-
         if (Map.class.isAssignableFrom(fieldClass)) {
             Label ignoreEmptyEnd_ = null;
             if ((fieldWriter.features & IgnoreEmpty.mask) == 0) {
                 ignoreEmptyEnd_ = new Label();
                 mwc.genIsEnabled(IgnoreEmpty.mask, ignoreEmptyEnd_);
             }
-
             mw.aload(FIELD_VALUE);
             mw.invokeinterface("java/util/Map", "isEmpty", "()Z");
             mw.ifne(notNull_);
-
             if (ignoreEmptyEnd_ != null) {
                 mw.visitLabel(ignoreEmptyEnd_);
             }
         }
-
         if (!Serializable.class.isAssignableFrom(fieldClass) && fieldClass != List.class) {
             mw.aload(JSON_WRITER);
             if (!fieldWriter.isFieldClassSerializable()) {
@@ -2637,12 +1771,9 @@ public class ObjectWriterCreatorASM
             }
             mw.ifne(notNull_);
         }
-
         if (refDetection) {
             Label endDetect_ = new Label(), refSetPath_ = new Label();
-
             int REF_DETECT = mwc.var("REF_DETECT");
-
             if (fieldClass == Object.class) {
                 mw.aload(JSON_WRITER);
                 mw.aload(FIELD_VALUE);
@@ -2653,23 +1784,17 @@ public class ObjectWriterCreatorASM
             mw.dup();
             mw.istore(REF_DETECT);
             mw.ifeq(endDetect_);
-
             if (mwc.objectClass != null && fieldClass.isAssignableFrom(mwc.objectClass)) {
                 mw.aload(OBJECT);
                 mw.aload(FIELD_VALUE);
                 mw.if_acmpne(refSetPath_);
-
                 gwFieldName(mwc, fieldWriter, i);
-
                 mw.aload(JSON_WRITER);
                 mw.visitLdcInsn("..");
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", "(Ljava/lang/String;)V");
-
                 mw.goto_(notNull_);
-
                 mw.visitLabel(refSetPath_);
             }
-
             mw.aload(JSON_WRITER);
             mw.aload(THIS);
             mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
@@ -2678,59 +1803,44 @@ public class ObjectWriterCreatorASM
             mw.dup();
             mw.astore(REF_PATH);
             mw.ifnull(endDetect_);
-
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
             mw.aload(REF_PATH);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", METHOD_DESC_WRITE_REFERENCE);
-
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
             mw.goto_(notNull_);
-
             mw.visitLabel(endDetect_);
-
             if ("this$0".equals(fieldName) || "this$1".equals(fieldName) || "this$2".equals(fieldName)) {
                 mw.iload(REF_DETECT);
                 mw.ifeq(null_);
             }
         }
-
         Label writeEnd_ = refDetection ? new Label() : notNull_;
-
         if (Object[].class.isAssignableFrom(fieldClass)) {
             Label notWriteEmptyArrayEnd_ = new Label();
             mwc.genIsEnabled(JSONWriter.Feature.NotWriteEmptyArray.mask, notWriteEmptyArrayEnd_);
-
             mw.aload(FIELD_VALUE);
             mw.checkcast("[Ljava/lang/Object;");
             mw.arraylength();
             mw.ifne(notWriteEmptyArrayEnd_);
-
             mw.goto_(writeEnd_);
-
             mw.visitLabel(notWriteEmptyArrayEnd_);
         } else if (Collection.class.isAssignableFrom(fieldClass)) {
             Label notWriteEmptyArrayEnd_ = new Label();
             if ((features & NotWriteEmptyArray.mask) == 0) {
                 mwc.genIsEnabled(JSONWriter.Feature.NotWriteEmptyArray.mask, notWriteEmptyArrayEnd_);
             }
-
             mw.aload(FIELD_VALUE);
             mw.checkcast("java/util/Collection");
             mw.invokeinterface("java/util/Collection", "isEmpty", "()Z");
             mw.ifeq(notWriteEmptyArrayEnd_);
-
             mw.goto_(writeEnd_);
-
             mw.visitLabel(notWriteEmptyArrayEnd_);
         }
-
         // writeFieldName(w);
         gwFieldName(mwc, fieldWriter, i);
-
         Class itemClass = fieldWriter.getItemClass();
         if (fieldClass == BigDecimal.class) {
             mw.aload(JSON_WRITER);
@@ -2757,17 +1867,11 @@ public class ObjectWriterCreatorASM
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeUUID", "(Ljava/util/UUID;)V");
-        } else if (fieldClass == LocalDate.class
-                && fieldWriter.format == null
-                && mwc.provider.getObjectWriter(LocalDate.class) == ObjectWriterImplLocalDate.INSTANCE
-        ) {
+        } else if (fieldClass == LocalDate.class && fieldWriter.format == null && mwc.provider.getObjectWriter(LocalDate.class) == ObjectWriterImplLocalDate.INSTANCE) {
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeLocalDate", "(Ljava/time/LocalDate;)V");
-        } else if (fieldClass == OffsetDateTime.class
-                && fieldWriter.format == null
-                && mwc.provider.getObjectWriter(OffsetDateTime.class) == ObjectWriterImplOffsetDateTime.INSTANCE
-        ) {
+        } else if (fieldClass == OffsetDateTime.class && fieldWriter.format == null && mwc.provider.getObjectWriter(OffsetDateTime.class) == ObjectWriterImplOffsetDateTime.INSTANCE) {
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeOffsetDateTime", "(Ljava/time/OffsetDateTime;)V");
@@ -2784,57 +1888,38 @@ public class ObjectWriterCreatorASM
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Object", "getClass", "()Ljava/lang/Class;");
-
-            mw.invokevirtual(TYPE_FIELD_WRITER,
-                    "getObjectWriter", METHOD_DESC_GET_OBJECT_WRITER);
-
+            mw.invokevirtual(TYPE_FIELD_WRITER, "getObjectWriter", METHOD_DESC_GET_OBJECT_WRITER);
             // objectWriter.write(jw, ctx, value);
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.visitLdcInsn(fieldName);
             mwc.loadFieldType(i, fieldType);
             mw.visitLdcInsn(features);
-
             String writeMethod;
             if (jsonb) {
                 writeMethod = (features & JSONWriter.Feature.BeanToArray.mask) != 0 ? "writeArrayMappingJSONB" : "writeJSONB";
             } else {
                 writeMethod = (features & JSONWriter.Feature.BeanToArray.mask) != 0 ? "writeArrayMapping" : "write";
             }
-            mw.invokeinterface(
-                    TYPE_OBJECT_WRITER,
-                    writeMethod,
-                    METHOD_DESC_WRITE_OBJECT);
+            mw.invokeinterface(TYPE_OBJECT_WRITER, writeMethod, METHOD_DESC_WRITE_OBJECT);
         }
-
         if (refDetection) {
             mw.visitLabel(writeEnd_);
-
             int REF_DETECT = mwc.var("REF_DETECT");
-
             Label endDetect_ = new Label();
-
             mw.iload(REF_DETECT);
             mw.ifeq(endDetect_);
-
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
-
             mw.visitLabel(endDetect_);
         }
-
         mw.goto_(notNull_);
-
         mw.visitLabel(null_);
-
         // if (!jw.isWriteNulls())
         if ((features & JSONWriter.Feature.WriteNulls.mask) == 0) {
             long nullFeatures = JSONWriter.Feature.WriteNulls.mask;
-            if (fieldClass == AtomicLongArray.class
-                    || fieldClass == AtomicIntegerArray.class
-                    || Collection.class.isAssignableFrom(fieldClass)
-                    || fieldClass.isArray()) {
+            if (fieldClass == AtomicLongArray.class || fieldClass == AtomicIntegerArray.class || Collection.class.isAssignableFrom(fieldClass) || fieldClass.isArray()) {
                 nullFeatures |= WriteNullListAsEmpty.mask;
                 nullFeatures |= NullAsDefaultValue.mask;
             } else if (Number.class.isAssignableFrom(fieldClass)) {
@@ -2850,25 +1935,18 @@ public class ObjectWriterCreatorASM
                 nullFeatures |= NullAsDefaultValue.mask;
             }
             mwc.genIsEnabled(fieldWriter.features, nullFeatures, notNull_);
-//            mw.iload(mwc.var(WRITE_NULLS));
-//            mw.ifeq(notNull_);
+            //            mw.iload(mwc.var(WRITE_NULLS));
+            //            mw.ifeq(notNull_);
         }
-
         // writeFieldName(w);
         gwFieldName(mwc, fieldWriter, i);
-
         // jw.writeNull
         mw.aload(JSON_WRITER);
         String WRITE_NULL_METHOD;
         String WRITE_NULL_DESC = "()V";
-        if (fieldClass == AtomicLongArray.class
-                || fieldClass == AtomicIntegerArray.class
-                || Collection.class.isAssignableFrom(fieldClass)
-                || fieldClass.isArray()) {
+        if (fieldClass == AtomicLongArray.class || fieldClass == AtomicIntegerArray.class || Collection.class.isAssignableFrom(fieldClass) || fieldClass.isArray()) {
             WRITE_NULL_METHOD = "writeArrayNull";
-        } else if (fieldClass == Float.class
-                || fieldClass == Double.class
-                || fieldClass == BigDecimal.class) {
+        } else if (fieldClass == Float.class || fieldClass == Double.class || fieldClass == BigDecimal.class) {
             WRITE_NULL_METHOD = "writeDecimalNull";
             WRITE_NULL_DESC = "(J)V";
             mw.lload(mwc.var2(CONTEXT_FEATURES));
@@ -2888,10 +1966,7 @@ public class ObjectWriterCreatorASM
             } else {
                 WRITE_NULL_METHOD = "writeBooleanNull";
             }
-        } else if (fieldClass == String.class
-                || fieldClass == Appendable.class
-                || fieldClass == StringBuffer.class
-                || fieldClass == StringBuilder.class) {
+        } else if (fieldClass == String.class || fieldClass == Appendable.class || fieldClass == StringBuffer.class || fieldClass == StringBuilder.class) {
             WRITE_NULL_METHOD = "writeStringNull";
         } else {
             WRITE_NULL_METHOD = "writeObjectNull";
@@ -2899,92 +1974,66 @@ public class ObjectWriterCreatorASM
             mwc.loadFieldClass(i, fieldClass);
         }
         mw.invokevirtual(TYPE_JSON_WRITER, WRITE_NULL_METHOD, WRITE_NULL_DESC);
-
         mw.visitLabel(notNull_);
     }
 
-    private void gwFieldValueList(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFieldValueList(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         boolean disableReferenceDetect = mwc.disableReferenceDetect();
-
         Type fieldType = fieldWriter.fieldType;
         Class<?> fieldClass = fieldWriter.fieldClass;
         MethodWriter mw = mwc.mw;
-
         int LIST = mwc.var(fieldClass);
         int REF_PATH = -1;
-
         if (!disableReferenceDetect) {
             REF_PATH = mwc.var("REF_PATH");
         }
-
         Class itemClass = null;
         boolean listSimple = false;
-
         if ((fieldWriter.features & WriteNonStringValueAsString.mask) == 0 && fieldType instanceof ParameterizedType) {
             ParameterizedType parameterizedType = (ParameterizedType) fieldType;
             Type[] actualTypeArguments = parameterizedType.getActualTypeArguments();
-
             if (actualTypeArguments.length == 1) {
                 Type arg0 = actualTypeArguments[0];
                 itemClass = TypeUtils.getClass(arg0);
                 listSimple = (arg0 == String.class || arg0 == Integer.class || arg0 == Long.class);
             }
         }
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         Label null_ = new Label(), notNull_ = new Label();
         mw.ifnull(null_);
-
         Label ignoreEmptyEnd_ = null;
         if ((fieldWriter.features & IgnoreEmpty.mask) == 0) {
             ignoreEmptyEnd_ = new Label();
             mwc.genIsEnabled(IgnoreEmpty.mask, ignoreEmptyEnd_);
         }
-
         mw.aload(FIELD_VALUE);
         mw.invokeinterface("java/util/Collection", "isEmpty", "()Z");
         mw.ifne(notNull_);
-
         if (ignoreEmptyEnd_ != null) {
             mw.visitLabel(ignoreEmptyEnd_);
         }
-
         if (!disableReferenceDetect) {
             Label endDetect_ = new Label(), refSetPath_ = new Label();
-
             mwc.genIsEnabled(JSONWriter.Feature.ReferenceDetection.mask, endDetect_);
-
             if (fieldClass.isAssignableFrom(mwc.objectClass)) {
                 mw.aload(OBJECT);
                 mw.aload(LIST);
                 mw.if_acmpne(refSetPath_);
-
                 mw.aload(JSON_WRITER);
                 mw.visitLdcInsn("..");
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", "(Ljava/lang/String;)V");
-
                 mw.goto_(notNull_);
-
                 mw.visitLabel(refSetPath_);
             }
-
             mw.aload(THIS);
             mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(LIST);
             mw.lload(mwc.var(CONTEXT_FEATURES));
             mw.invokevirtual(TYPE_FIELD_WRITER, "isRefDetect", "(Ljava/lang/Object;J)Z");
             mw.ifeq(endDetect_);
-
             mw.aload(JSON_WRITER);
             mw.aload(THIS);
             mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
@@ -2993,123 +2042,81 @@ public class ObjectWriterCreatorASM
             mw.dup();
             mw.astore(REF_PATH);
             mw.ifnull(endDetect_);
-
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
             mw.aload(REF_PATH);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeReference", METHOD_DESC_WRITE_REFERENCE);
-
             mw.aload(JSON_WRITER);
             mw.aload(LIST);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
             mw.goto_(notNull_);
-
             mw.visitLabel(endDetect_);
         }
-
         Label writeEnd_ = !disableReferenceDetect ? new Label() : notNull_;
-
         {
             Label notWriteEmptyArrayEnd_ = new Label();
             mwc.genIsEnabled(JSONWriter.Feature.NotWriteEmptyArray.mask, notWriteEmptyArrayEnd_);
-
             mw.aload(LIST);
             mw.invokeinterface("java/util/Collection", "isEmpty", "()Z");
             mw.ifeq(notWriteEmptyArrayEnd_);
-
             mw.goto_(writeEnd_);
-
             mw.visitLabel(notWriteEmptyArrayEnd_);
         }
-
         // listStr
         if (listSimple) {
             // void writeListStr(JSONWriter jw, List<String> list)
-//            mw.aload(THIS);
-//            mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
-//            mw.aload(JSON_WRITER);
-//            mw.iconst_1();
-//            mw.aload(FIELD_VALUE);
-//            mw.invokevirtual(TYPE_FIELD_WRITER, "writeListStr", METHOD_DESC_WRITE_LIST);
-//
+            //            mw.aload(THIS);
+            //            mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
+            //            mw.aload(JSON_WRITER);
+            //            mw.iconst_1();
+            //            mw.aload(FIELD_VALUE);
+            //            mw.invokevirtual(TYPE_FIELD_WRITER, "writeListStr", METHOD_DESC_WRITE_LIST);
+            //
             gwFieldName(mwc, fieldWriter, i);
             gwListSimpleType(mwc, i, mw, fieldClass, itemClass, FIELD_VALUE);
         } else {
             gwFieldName(mwc, fieldWriter, i);
-
             // void writeList(JSONWriter jw, ObjectWriterContext ctx, List list) {
             mw.aload(THIS);
             mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
-            mw.invokevirtual(
-                    TYPE_FIELD_WRITER,
-                    mwc.jsonb ? "writeListValueJSONB" : "writeListValue",
-                    METHOD_DESC_WRITE_LIST);
+            mw.invokevirtual(TYPE_FIELD_WRITER, mwc.jsonb ? "writeListValueJSONB" : "writeListValue", METHOD_DESC_WRITE_LIST);
         }
-
         if (!disableReferenceDetect) {
             mw.visitLabel(writeEnd_);
-
             mw.aload(JSON_WRITER);
             mw.aload(LIST);
             mw.invokevirtual(TYPE_JSON_WRITER, "popPath0", "(Ljava/lang/Object;)V");
         }
-
         mw.goto_(notNull_);
-
         mw.visitLabel(null_);
         mwc.genIsEnabled(fieldWriter.features, WriteNulls.mask | NullAsDefaultValue.mask | WriteNullListAsEmpty.mask, notNull_);
-
         // writeFieldName(w);
         gwFieldName(mwc, fieldWriter, i);
-
         // jw.writeNull
         mw.aload(JSON_WRITER);
         mw.lload(mwc.var2(CONTEXT_FEATURES));
         mw.visitLdcInsn(fieldWriter.features);
         mw.lor();
         mw.invokevirtual(TYPE_JSON_WRITER, "writeArrayNull", "(J)V");
-
         mw.visitLabel(notNull_);
     }
 
-    private void gwFieldValueJSONB(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFieldValueJSONB(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         boolean writeAsString = (fieldWriter.features & WriteNonStringValueAsString.mask) != 0;
-
         if (fieldClass == boolean.class) {
             gwFieldValueBooleanV(mwc, fieldWriter, OBJECT, i, true);
-        } else if (fieldClass == boolean[].class
-                || fieldClass == byte[].class
-                || fieldClass == char[].class
-                || fieldClass == short[].class
-                || fieldClass == float[].class
-                || fieldClass == double[].class
-        ) {
+        } else if (fieldClass == boolean[].class || fieldClass == byte[].class || fieldClass == char[].class || fieldClass == short[].class || fieldClass == float[].class || fieldClass == double[].class) {
             gwFieldValueArray(mwc, fieldWriter, OBJECT, i);
-        } else if (fieldClass == char.class
-                || fieldClass == byte.class
-                || fieldClass == short.class
-                || fieldClass == int.class
-                || fieldClass == float.class
-        ) {
+        } else if (fieldClass == char.class || fieldClass == byte.class || fieldClass == short.class || fieldClass == int.class || fieldClass == float.class) {
             gwFieldValueInt32V(mwc, fieldWriter, OBJECT, i, true);
         } else if (fieldClass == int[].class) {
             gwFieldValueIntVA(mwc, fieldWriter, OBJECT, i, true);
-        } else if (fieldClass == long.class
-                || fieldClass == double.class) {
+        } else if (fieldClass == long.class || fieldClass == double.class) {
             gwFieldValueInt64V(mwc, fieldWriter, OBJECT, i, true);
-        } else if (fieldClass == long[].class
-                && mwc.provider.getObjectWriter(Long.class) == ObjectWriterImplInt64.INSTANCE
-        ) {
+        } else if (fieldClass == long[].class && mwc.provider.getObjectWriter(Long.class) == ObjectWriterImplInt64.INSTANCE) {
             gwFieldValueInt64VA(mwc, fieldWriter, OBJECT, i, true);
         } else if (fieldClass == Integer.class) {
             gwInt32(mwc, fieldWriter, OBJECT, i);
@@ -3127,40 +2134,22 @@ public class ObjectWriterCreatorASM
         }
     }
 
-    private void gwInt32(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
-//        boolean jsonb = mwc.jsonb;
+    private void gwInt32(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
+        //        boolean jsonb = mwc.jsonb;
         String classNameType = mwc.classNameType;
         MethodWriter mw = mwc.mw;
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Label endIfNull_ = new Label(), notNull_ = new Label(), writeNullValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         mw.ifnonnull(notNull_);
-
         boolean writeAsString = (fieldWriter.features & WriteNonStringValueAsString.mask) != 0;
-
         if ((fieldWriter.features & (WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask)) == 0) {
-            mwc.genIsEnabled(
-                    WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask,
-                    writeNullValue_,
-                    endIfNull_
-            );
-
+            mwc.genIsEnabled(WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask, writeNullValue_, endIfNull_);
             mw.visitLabel(writeNullValue_);
-
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeNumberNull", "()V");
         } else {
@@ -3170,68 +2159,45 @@ public class ObjectWriterCreatorASM
             if ((features & (WriteNullNumberAsZero.mask | NullAsDefaultValue.mask)) != 0) {
                 mw.visitLdcInsn(0);
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeInt32", "(I)V");
-            } else {  // (features & WriteNulls.mask) != 0
+            } else {
+                // (features & WriteNulls.mask) != 0
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
             }
         }
-
         mw.goto_(endIfNull_);
-
         mw.visitLabel(notNull_);
-
         if (writeAsString) {
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Integer", "intValue", "()I");
-
             mw.invokevirtual(TYPE_FIELD_WRITER, "writeInt32", METHOD_DESC_WRITE_I);
         } else {
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Integer", "intValue", "()I");
-
             mw.invokevirtual(TYPE_JSON_WRITER, "writeInt32", "(I)V");
         }
         mw.visitLabel(endIfNull_);
     }
 
-    private void gwInt64(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
-//        boolean jsonb = mwc.jsonb;
+    private void gwInt64(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
+        //        boolean jsonb = mwc.jsonb;
         MethodWriter mw = mwc.mw;
         Class<?> fieldClass = fieldWriter.fieldClass;
         String classNameType = mwc.classNameType;
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Label endIfNull_ = new Label(), notNull_ = new Label(), writeNullValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
         mw.ifnonnull(notNull_);
-
         if ((fieldWriter.features & (WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask)) == 0) {
-            mwc.genIsEnabled(
-                    WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask,
-                    writeNullValue_,
-                    endIfNull_
-            );
-
+            mwc.genIsEnabled(WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask, writeNullValue_, endIfNull_);
             mw.visitLabel(writeNullValue_);
-
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeInt64Null", "()V");
         } else {
@@ -3241,69 +2207,45 @@ public class ObjectWriterCreatorASM
             if ((features & (WriteNullNumberAsZero.mask | NullAsDefaultValue.mask)) != 0) {
                 mw.lconst_0();
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeInt64", "(J)V");
-            } else {  // (features & WriteNulls.mask) != 0
+            } else {
+                // (features & WriteNulls.mask) != 0
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
             }
         }
-
         mw.goto_(endIfNull_);
-
         mw.visitLabel(notNull_);
-
         if ((fieldWriter.features & (WriteNonStringValueAsString.mask | WriteLongAsString.mask | BrowserCompatible.mask)) == 0) {
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Long", "longValue", "()J");
-
             mw.invokevirtual(TYPE_JSON_WRITER, "writeInt64", "(J)V");
         } else {
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Long", "longValue", "()J");
-
             mw.invokevirtual(TYPE_FIELD_WRITER, "writeInt64", METHOD_DESC_WRITE_J);
         }
-
         mw.visitLabel(endIfNull_);
     }
 
-    private void gwDouble(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwDouble(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         boolean jsonb = mwc.jsonb;
         MethodWriter mw = mwc.mw;
         Class<?> fieldClass = fieldWriter.fieldClass;
         String classNameType = mwc.classNameType;
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Label endIfNull_ = new Label(), notNull_ = new Label(), writeNullValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
         mw.ifnonnull(notNull_);
-
         if ((fieldWriter.features & (WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask)) == 0) {
-            mwc.genIsEnabled(
-                    WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask,
-                    writeNullValue_,
-                    endIfNull_
-            );
-
+            mwc.genIsEnabled(WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask, writeNullValue_, endIfNull_);
             mw.visitLabel(writeNullValue_);
-
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeDecimalNull", "()V");
         } else {
@@ -3314,70 +2256,45 @@ public class ObjectWriterCreatorASM
                 mw.visitLdcInsn(0);
                 mw.i2d();
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeDouble", "(D)V");
-            } else {  // (features & WriteNulls.mask) != 0
+            } else {
+                // (features & WriteNulls.mask) != 0
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
             }
         }
-
         mw.goto_(endIfNull_);
-
         mw.visitLabel(notNull_);
-
         if (jsonb && (fieldWriter.features & WriteNonStringValueAsString.mask) == 0) {
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Double", "doubleValue", "()D");
-
             mw.invokevirtual(TYPE_JSON_WRITER, "writeDouble", "(D)V");
         } else {
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Double", "doubleValue", "()D");
-
             mw.invokevirtual(TYPE_FIELD_WRITER, "writeDouble", METHOD_DESC_WRITE_D);
         }
-
         mw.visitLabel(endIfNull_);
     }
 
-    private void gwFloat(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFloat(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         boolean jsonb = mwc.jsonb;
         MethodWriter mw = mwc.mw;
         Class<?> fieldClass = fieldWriter.fieldClass;
         String classNameType = mwc.classNameType;
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Label endIfNull_ = new Label(), notNull_ = new Label(), writeNullValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         mw.ifnonnull(notNull_);
-
         if ((fieldWriter.features & (WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask)) == 0) {
-            mwc.genIsEnabled(
-                    WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask,
-                    writeNullValue_,
-                    endIfNull_
-            );
-
+            mwc.genIsEnabled(WriteNulls.mask | NullAsDefaultValue.mask | WriteNullNumberAsZero.mask, writeNullValue_, endIfNull_);
             mw.visitLabel(writeNullValue_);
-
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeDecimalNull", "()V");
         } else {
@@ -3388,172 +2305,71 @@ public class ObjectWriterCreatorASM
                 mw.visitLdcInsn(0);
                 mw.i2f();
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeFloat", "(F)V");
-            } else {  // (features & WriteNulls.mask) != 0
+            } else {
+                // (features & WriteNulls.mask) != 0
                 mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
             }
         }
-
         mw.goto_(endIfNull_);
-
         mw.visitLabel(notNull_);
-
         if (jsonb) {
             gwFieldName(mwc, fieldWriter, i);
-
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Float", "floatValue", "()F");
-
             mw.invokevirtual(TYPE_JSON_WRITER, "writeFloat", "(F)V");
         } else {
             mw.aload(THIS);
             mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             mw.aload(JSON_WRITER);
-
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/Float", "floatValue", "()F");
-
             mw.invokevirtual(TYPE_FIELD_WRITER, "writeFloat", METHOD_DESC_WRITE_F);
         }
-
         mw.visitLabel(endIfNull_);
     }
 
-    private static void gwListSimpleType(
-            MethodWriterContext mwc,
-            int i,
-            MethodWriter mw,
-            Class<?> fieldClass,
-            Class itemClass,
-            int FIELD_VALUE
-    ) {
+    private static void gwListSimpleType(MethodWriterContext mwc, int i, MethodWriter mw, Class<?> fieldClass, Class itemClass, int FIELD_VALUE) {
         if (mwc.jsonb) {
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mwc.loadFieldClass(i, fieldClass);
-            mw.invokevirtual(
-                    TYPE_JSON_WRITER,
-                    "checkAndWriteTypeName",
-                    "(Ljava/lang/Object;Ljava/lang/Class;)V");
+            mw.invokevirtual(TYPE_JSON_WRITER, "checkAndWriteTypeName", "(Ljava/lang/Object;Ljava/lang/Class;)V");
         }
-
         if (itemClass == Integer.class) {
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeListInt32", "(Ljava/util/List;)V");
             return;
         }
-
         if (itemClass == Long.class) {
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeListInt64", "(Ljava/util/List;)V");
             return;
         }
-
         if (itemClass == String.class) {
             mw.aload(JSON_WRITER);
             mw.aload(FIELD_VALUE);
             mw.invokevirtual(TYPE_JSON_WRITER, "writeString", "(Ljava/util/List;)V");
             return;
         }
-
         throw new JSONException("TOOD " + itemClass.getName());
     }
 
     static void gwString(MethodWriterContext mwc, boolean symbol, boolean checkNull, int STR) {
-        MethodWriter mw = mwc.mw;
-
-        Label notNull_ = new Label(), endNull_ = new Label();
-        if (checkNull) {
-            mw.aload(STR);
-            mw.ifnonnull(notNull_);
-            mw.aload(JSON_WRITER);
-            mw.invokevirtual(TYPE_JSON_WRITER, "writeStringNull", "()V");
-            mw.goto_(endNull_);
-
-            mw.visitLabel(notNull_);
-        }
-
-        if (JVM_VERSION == 8
-                && !OPENJ9
-                && !FIELD_STRING_VALUE_ERROR
-                && !symbol
-        ) {
-            mw.aload(JSON_WRITER);
-            mw.getstatic(ObjectWriterCreatorASMUtils.TYPE_UNSAFE_UTILS, "UNSAFE", "Lsun/misc/Unsafe;");
-            mw.aload(STR);
-            mw.visitLdcInsn(FIELD_STRING_VALUE_OFFSET);
-            mw.invokevirtual("sun/misc/Unsafe", "getObject", "(Ljava/lang/Object;J)Ljava/lang/Object;");
-            mw.checkcast("[C");
-            mw.invokevirtual(
-                    TYPE_JSON_WRITER,
-                    "writeString",
-                    "([C)V");
-        } else if (JVM_VERSION > 8
-                && !OPENJ9
-                && FIELD_STRING_CODER_OFFSET != -1
-                && FIELD_STRING_VALUE_OFFSET != -1
-                && !symbol
-        ) {
-            Label utf16_ = new Label(), end_ = new Label();
-            mw.aload(JSON_WRITER);
-            mw.getstatic(ObjectWriterCreatorASMUtils.TYPE_UNSAFE_UTILS, "UNSAFE", "Lsun/misc/Unsafe;");
-            mw.aload(STR);
-            mw.visitLdcInsn(FIELD_STRING_VALUE_OFFSET);
-            mw.invokevirtual("sun/misc/Unsafe", "getObject", "(Ljava/lang/Object;J)Ljava/lang/Object;");
-            mw.checkcast("[B");
-
-            mw.getstatic(ObjectWriterCreatorASMUtils.TYPE_UNSAFE_UTILS, "UNSAFE", "Lsun/misc/Unsafe;");
-            mw.aload(STR);
-            mw.visitLdcInsn(FIELD_STRING_CODER_OFFSET);
-            mw.invokevirtual("sun/misc/Unsafe", "getByte", "(Ljava/lang/Object;J)B");
-            mw.ifne(utf16_);
-
-            mw.invokevirtual(
-                    TYPE_JSON_WRITER,
-                    "writeStringLatin1",
-                    "([B)V");
-            mw.goto_(end_);
-            mw.visitLabel(utf16_);
-            mw.invokevirtual(
-                    TYPE_JSON_WRITER,
-                    "writeStringUTF16",
-                    "([B)V");
-            mw.visitLabel(end_);
-        } else {
-            mw.aload(JSON_WRITER);
-            mw.aload(STR);
-            mw.invokevirtual(
-                    TYPE_JSON_WRITER,
-                    symbol ? "writeSymbol" : "writeString",
-                    "(Ljava/lang/String;)V");
-        }
-
-        if (checkNull) {
-            mw.visitLabel(endNull_);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void gwFieldValueDate(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFieldValueDate(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         MethodWriter mw = mwc.mw;
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         Label null_ = new Label(), writeNull_ = new Label(), endIfNull_ = new Label();
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
         mw.ifnull(null_);
-
         // void writeEnum(JSONWriter jw, Enum e)
         mw.aload(THIS);
         mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
@@ -3562,30 +2378,24 @@ public class ObjectWriterCreatorASM
         mw.invokevirtual("java/util/Date", "getTime", "()J");
         mw.invokevirtual(TYPE_FIELD_WRITER, "writeDate", METHOD_DESC_WRITE_J);
         mw.goto_(endIfNull_);
-
         mw.visitLabel(null_);
-
         // if (!jw.isWriteNulls())
         if ((fieldWriter.features & WriteNulls.mask) == 0) {
             mw.iload(mwc.var(WRITE_NULLS));
             mw.ifne(writeNull_);
             mw.goto_(endIfNull_);
         }
-
         mw.visitLabel(writeNull_);
         gwFieldName(mwc, fieldWriter, i);
-
         // jw.writeNull
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeNull", "()V");
-
         mw.visitLabel(endIfNull_);
     }
 
     private void gwFieldValueArray(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         MethodWriter mw = mwc.mw;
         Class fieldClass = fieldWriter.fieldClass;
-
         String methodName, methodDesc;
         if (fieldClass == char[].class) {
             methodName = "writeString";
@@ -3611,7 +2421,6 @@ public class ObjectWriterCreatorASM
         } else {
             throw new UnsupportedOperationException();
         }
-
         mw.aload(THIS);
         mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
         mw.aload(JSON_WRITER);
@@ -3622,12 +2431,10 @@ public class ObjectWriterCreatorASM
     private void gwFieldName(MethodWriterContext mwc, FieldWriter fieldWriter, int i) {
         MethodWriter mw = mwc.mw;
         String classNameType = mwc.classNameType;
-
         Label labelElse = new Label(), labelEnd = new Label();
         boolean writeDirect = false;
         if (!mwc.jsonb) {
             byte[] fieldNameUTF8 = fieldWriter.fieldName.getBytes(StandardCharsets.UTF_8);
-
             boolean asciiName = true;
             for (int j = 0; j < fieldNameUTF8.length; j++) {
                 if (fieldNameUTF8[j] < 0) {
@@ -3635,14 +2442,13 @@ public class ObjectWriterCreatorASM
                     break;
                 }
             }
-
             int length = fieldNameUTF8.length;
             if (length >= 2 && length <= 16 && asciiName) {
                 Number name1 = 0, name1SQ = 0;
                 String methodName;
                 String methodDesc = "(J)V";
                 byte[] bytes = new byte[8];
-                switch (length) {
+                switch(length) {
                     case 2:
                         bytes[0] = '"';
                         System.arraycopy(fieldNameUTF8, 0, bytes, 1, 2);
@@ -3682,152 +2488,144 @@ public class ObjectWriterCreatorASM
                         System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
                         methodName = "writeName7Raw";
                         break;
-                    case 8: {
-                        bytes = fieldNameUTF8;
-                        methodName = "writeName8Raw";
-                        break;
-                    }
-                    case 9: {
-                        bytes[0] = '"';
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
-                        methodDesc = "(JI)V";
-                        byte[] name1Bytes = new byte[4];
-                        name1Bytes[0] = fieldNameUTF8[7];
-                        name1Bytes[1] = fieldNameUTF8[8];
-                        name1Bytes[2] = '"';
-                        name1Bytes[3] = ':';
-                        name1 = UNSAFE.getInt(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        name1Bytes[2] = '\'';
-                        name1SQ = UNSAFE.getInt(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        methodName = "writeName9Raw";
-                        break;
-                    }
-                    case 10: {
-                        bytes[0] = '"';
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
-                        methodDesc = "(JJ)V";
-                        byte[] name1Bytes = new byte[8];
-                        name1Bytes[0] = fieldNameUTF8[7];
-                        name1Bytes[1] = fieldNameUTF8[8];
-                        name1Bytes[2] = fieldNameUTF8[9];
-                        name1Bytes[3] = '"';
-                        name1Bytes[4] = ':';
-                        name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        name1Bytes[3] = '\'';
-                        name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        methodName = "writeName10Raw";
-                        break;
-                    }
-                    case 11: {
-                        bytes[0] = '"';
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
-                        methodDesc = "(JJ)V";
-                        byte[] name1Bytes = new byte[8];
-                        name1Bytes[0] = fieldNameUTF8[7];
-                        name1Bytes[1] = fieldNameUTF8[8];
-                        name1Bytes[2] = fieldNameUTF8[9];
-                        name1Bytes[3] = fieldNameUTF8[10];
-                        name1Bytes[4] = '"';
-                        name1Bytes[5] = ':';
-
-                        name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        name1Bytes[4] = '\'';
-                        name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        methodName = "writeName11Raw";
-                        break;
-                    }
-                    case 12: {
-                        bytes[0] = '"';
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
-                        methodDesc = "(JJ)V";
-                        byte[] name1Bytes = new byte[8];
-                        name1Bytes[0] = fieldNameUTF8[7];
-                        name1Bytes[1] = fieldNameUTF8[8];
-                        name1Bytes[2] = fieldNameUTF8[9];
-                        name1Bytes[3] = fieldNameUTF8[10];
-                        name1Bytes[4] = fieldNameUTF8[11];
-                        name1Bytes[5] = '"';
-                        name1Bytes[6] = ':';
-
-                        name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        name1Bytes[5] = '\'';
-                        name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        methodName = "writeName12Raw";
-                        break;
-                    }
-                    case 13: {
-                        bytes[0] = '"';
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
-                        methodDesc = "(JJ)V";
-                        byte[] name1Bytes = new byte[8];
-                        name1Bytes[0] = fieldNameUTF8[7];
-                        name1Bytes[1] = fieldNameUTF8[8];
-                        name1Bytes[2] = fieldNameUTF8[9];
-                        name1Bytes[3] = fieldNameUTF8[10];
-                        name1Bytes[4] = fieldNameUTF8[11];
-                        name1Bytes[5] = fieldNameUTF8[12];
-                        name1Bytes[6] = '"';
-                        name1Bytes[7] = ':';
-
-                        name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        name1Bytes[6] = '\'';
-                        name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        methodName = "writeName13Raw";
-                        break;
-                    }
-                    case 14: {
-                        bytes[0] = '"';
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
-                        methodDesc = "(JJ)V";
-                        byte[] name1Bytes = new byte[8];
-                        name1Bytes[0] = fieldNameUTF8[7];
-                        name1Bytes[1] = fieldNameUTF8[8];
-                        name1Bytes[2] = fieldNameUTF8[9];
-                        name1Bytes[3] = fieldNameUTF8[10];
-                        name1Bytes[4] = fieldNameUTF8[11];
-                        name1Bytes[5] = fieldNameUTF8[12];
-                        name1Bytes[6] = fieldNameUTF8[13];
-                        name1Bytes[7] = '"';
-
-                        name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        name1Bytes[7] = '\'';
-                        name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
-
-                        methodName = "writeName14Raw";
-                        break;
-                    }
-                    case 15: {
-                        bytes[0] = '"';
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
-                        methodDesc = "(JJ)V";
-                        name1 = UNSAFE.getLong(fieldNameUTF8, ARRAY_BYTE_BASE_OFFSET + 7);
-                        name1SQ = name1;
-                        methodName = "writeName15Raw";
-                        break;
-                    }
-                    case 16: {
-                        System.arraycopy(fieldNameUTF8, 0, bytes, 0, 8);
-                        methodDesc = "(JJ)V";
-                        name1 = UNSAFE.getLong(fieldNameUTF8, ARRAY_BYTE_BASE_OFFSET + 8);
-                        name1SQ = name1;
-                        methodName = "writeName16Raw";
-                        break;
-                    }
+                    case 8:
+                        {
+                            bytes = fieldNameUTF8;
+                            methodName = "writeName8Raw";
+                            break;
+                        }
+                    case 9:
+                        {
+                            bytes[0] = '"';
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
+                            methodDesc = "(JI)V";
+                            byte[] name1Bytes = new byte[4];
+                            name1Bytes[0] = fieldNameUTF8[7];
+                            name1Bytes[1] = fieldNameUTF8[8];
+                            name1Bytes[2] = '"';
+                            name1Bytes[3] = ':';
+                            name1 = UNSAFE.getInt(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            name1Bytes[2] = '\'';
+                            name1SQ = UNSAFE.getInt(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            methodName = "writeName9Raw";
+                            break;
+                        }
+                    case 10:
+                        {
+                            bytes[0] = '"';
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
+                            methodDesc = "(JJ)V";
+                            byte[] name1Bytes = new byte[8];
+                            name1Bytes[0] = fieldNameUTF8[7];
+                            name1Bytes[1] = fieldNameUTF8[8];
+                            name1Bytes[2] = fieldNameUTF8[9];
+                            name1Bytes[3] = '"';
+                            name1Bytes[4] = ':';
+                            name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            name1Bytes[3] = '\'';
+                            name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            methodName = "writeName10Raw";
+                            break;
+                        }
+                    case 11:
+                        {
+                            bytes[0] = '"';
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
+                            methodDesc = "(JJ)V";
+                            byte[] name1Bytes = new byte[8];
+                            name1Bytes[0] = fieldNameUTF8[7];
+                            name1Bytes[1] = fieldNameUTF8[8];
+                            name1Bytes[2] = fieldNameUTF8[9];
+                            name1Bytes[3] = fieldNameUTF8[10];
+                            name1Bytes[4] = '"';
+                            name1Bytes[5] = ':';
+                            name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            name1Bytes[4] = '\'';
+                            name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            methodName = "writeName11Raw";
+                            break;
+                        }
+                    case 12:
+                        {
+                            bytes[0] = '"';
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
+                            methodDesc = "(JJ)V";
+                            byte[] name1Bytes = new byte[8];
+                            name1Bytes[0] = fieldNameUTF8[7];
+                            name1Bytes[1] = fieldNameUTF8[8];
+                            name1Bytes[2] = fieldNameUTF8[9];
+                            name1Bytes[3] = fieldNameUTF8[10];
+                            name1Bytes[4] = fieldNameUTF8[11];
+                            name1Bytes[5] = '"';
+                            name1Bytes[6] = ':';
+                            name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            name1Bytes[5] = '\'';
+                            name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            methodName = "writeName12Raw";
+                            break;
+                        }
+                    case 13:
+                        {
+                            bytes[0] = '"';
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
+                            methodDesc = "(JJ)V";
+                            byte[] name1Bytes = new byte[8];
+                            name1Bytes[0] = fieldNameUTF8[7];
+                            name1Bytes[1] = fieldNameUTF8[8];
+                            name1Bytes[2] = fieldNameUTF8[9];
+                            name1Bytes[3] = fieldNameUTF8[10];
+                            name1Bytes[4] = fieldNameUTF8[11];
+                            name1Bytes[5] = fieldNameUTF8[12];
+                            name1Bytes[6] = '"';
+                            name1Bytes[7] = ':';
+                            name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            name1Bytes[6] = '\'';
+                            name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            methodName = "writeName13Raw";
+                            break;
+                        }
+                    case 14:
+                        {
+                            bytes[0] = '"';
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
+                            methodDesc = "(JJ)V";
+                            byte[] name1Bytes = new byte[8];
+                            name1Bytes[0] = fieldNameUTF8[7];
+                            name1Bytes[1] = fieldNameUTF8[8];
+                            name1Bytes[2] = fieldNameUTF8[9];
+                            name1Bytes[3] = fieldNameUTF8[10];
+                            name1Bytes[4] = fieldNameUTF8[11];
+                            name1Bytes[5] = fieldNameUTF8[12];
+                            name1Bytes[6] = fieldNameUTF8[13];
+                            name1Bytes[7] = '"';
+                            name1 = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            name1Bytes[7] = '\'';
+                            name1SQ = UNSAFE.getLong(name1Bytes, ARRAY_BYTE_BASE_OFFSET);
+                            methodName = "writeName14Raw";
+                            break;
+                        }
+                    case 15:
+                        {
+                            bytes[0] = '"';
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 1, 7);
+                            methodDesc = "(JJ)V";
+                            name1 = UNSAFE.getLong(fieldNameUTF8, ARRAY_BYTE_BASE_OFFSET + 7);
+                            name1SQ = name1;
+                            methodName = "writeName15Raw";
+                            break;
+                        }
+                    case 16:
+                        {
+                            System.arraycopy(fieldNameUTF8, 0, bytes, 0, 8);
+                            methodDesc = "(JJ)V";
+                            name1 = UNSAFE.getLong(fieldNameUTF8, ARRAY_BYTE_BASE_OFFSET + 8);
+                            name1SQ = name1;
+                            methodName = "writeName16Raw";
+                            break;
+                        }
                     default:
                         throw new IllegalStateException("length : " + length);
                 }
-
                 long nameIn64 = UNSAFE.getLong(bytes, ARRAY_BYTE_BASE_OFFSET);
                 for (int j = 0; j < bytes.length; j++) {
                     if (bytes[j] == '"') {
@@ -3835,20 +2633,12 @@ public class ObjectWriterCreatorASM
                     }
                 }
                 long nameIn64SQ = UNSAFE.getLong(bytes, ARRAY_BYTE_BASE_OFFSET);
-
                 mw.aload(JSON_WRITER);
-
                 mwc.ldcIFEQ(NAME_DIRECT, nameIn64, nameIn64SQ);
-
                 if ("(JI)V".equals(methodDesc) || "(JJ)V".equals(methodDesc)) {
                     mwc.ldcIFEQ(NAME_DIRECT, name1, name1SQ);
                 }
-
-                mw.invokevirtual(
-                        TYPE_JSON_WRITER,
-                        methodName,
-                        methodDesc);
-
+                mw.invokevirtual(TYPE_JSON_WRITER, methodName, methodDesc);
                 return;
             }
         } else {
@@ -3857,7 +2647,7 @@ public class ObjectWriterCreatorASM
             String methodName = null;
             String methodDesc = "(J)V";
             byte[] bytes = Arrays.copyOf(fieldNameUTF8, 16);
-            switch (length) {
+            switch(length) {
                 case 2:
                     methodName = "writeName2Raw";
                     break;
@@ -3914,11 +2704,9 @@ public class ObjectWriterCreatorASM
                 default:
                     break;
             }
-
             if (methodName != null) {
                 mw.iload(mwc.var(NAME_DIRECT));
                 mw.ifeq(labelElse);
-
                 long nameIn64 = UNSAFE.getLong(bytes, ARRAY_BYTE_BASE_OFFSET);
                 mw.aload(JSON_WRITER);
                 mw.visitLdcInsn(nameIn64);
@@ -3929,118 +2717,76 @@ public class ObjectWriterCreatorASM
                     long name1 = UNSAFE.getLong(bytes, ARRAY_BYTE_BASE_OFFSET + 8);
                     mw.visitLdcInsn(name1);
                 }
-                mw.invokevirtual(
-                        TYPE_JSON_WRITER,
-                        methodName,
-                        methodDesc);
+                mw.invokevirtual(TYPE_JSON_WRITER, methodName, methodDesc);
                 mw.goto_(labelEnd);
                 writeDirect = true;
             }
         }
-
         if (writeDirect) {
             mw.visitLabel(labelElse);
         }
-
         mw.aload(THIS);
         mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
         mw.aload(JSON_WRITER);
-        mw.invokevirtual(
-                TYPE_FIELD_WRITER,
-                mwc.jsonb ? "writeFieldNameJSONB" : "writeFieldName",
-                METHOD_DESC_WRITE_FIELD_NAME);
-
+        mw.invokevirtual(TYPE_FIELD_WRITER, mwc.jsonb ? "writeFieldNameJSONB" : "writeFieldName", METHOD_DESC_WRITE_FIELD_NAME);
         if (writeDirect) {
             mw.visitLabel(labelEnd);
         }
     }
 
-    private void gwFieldValueInt64VA(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i,
-            boolean jsonb
-    ) {
+    private void gwFieldValueInt64VA(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i, boolean jsonb) {
         MethodWriter mw = mwc.mw;
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Label endIfNull_ = new Label(), notNull_ = new Label(), writeNullValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         mw.ifnonnull(notNull_);
-
         mw.iload(mwc.var(WRITE_NULLS));
         mw.ifne(writeNullValue_);
-
         mw.goto_(endIfNull_);
-
         mw.visitLabel(writeNullValue_);
-
         gwFieldName(mwc, fieldWriter, i);
-
         // TODO if ((features & (JSONWriter.Feature.WriteNulls.mask | JSONWriter.Feature.NullAsEmpty.mask)) == 0) {
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeArrayNull", "()V");
-
         mw.goto_(endIfNull_);
-
         mw.visitLabel(notNull_);
-
         gwFieldName(mwc, fieldWriter, i);
-
         boolean writeAsString = (fieldWriter.features & WriteNonStringValueAsString.mask) != 0;
-
         mw.aload(JSON_WRITER);
         mw.aload(FIELD_VALUE);
         mw.invokevirtual(TYPE_JSON_WRITER, writeAsString ? "writeString" : "writeInt64", "([J)V");
-
         mw.visitLabel(endIfNull_);
     }
 
-    private void gwFieldValueInt64V(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i,
-            boolean jsonb
-    ) {
+    private void gwFieldValueInt64V(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i, boolean jsonb) {
         MethodWriter mw = mwc.mw;
         String format = fieldWriter.format;
         String classNameType = mwc.classNameType;
         Class fieldClass = fieldWriter.fieldClass;
-
         int FIELD_VALUE = mwc.var(fieldClass);
         int WRITE_DEFAULT_VALUE = mwc.var(NOT_WRITE_DEFAULT_VALUE);
         Label notDefaultValue_ = new Label(), endWriteValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup2();
         mw.storeLocal(fieldClass, FIELD_VALUE);
         mw.cmpWithZero(fieldClass);
         mw.ifne(notDefaultValue_);
-
         if (fieldWriter.defaultValue == null) {
             mw.iload(WRITE_DEFAULT_VALUE);
             mw.ifeq(notDefaultValue_);
             mw.goto_(endWriteValue_);
         }
         mw.visitLabel(notDefaultValue_);
-
         if (fieldClass == long.class) {
             boolean writeDate = "iso8601".equals(format) || fieldWriter instanceof FieldWriterDate;
             if (writeDate || (fieldWriter.features & (WriteNonStringValueAsString.mask | WriteLongAsString.mask | BrowserCompatible.mask)) != 0) {
                 mw.aload(THIS);
                 mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
-
                 mw.aload(JSON_WRITER);
                 mw.lload(FIELD_VALUE);
-
                 mw.invokevirtual(TYPE_FIELD_WRITER, writeDate ? "writeDate" : "writeInt64", METHOD_DESC_WRITE_J);
             } else {
                 gwFieldName(mwc, fieldWriter, i);
@@ -4054,208 +2800,107 @@ public class ObjectWriterCreatorASM
         } else {
             throw new UnsupportedOperationException();
         }
-
         mw.visitLabel(endWriteValue_);
     }
 
-    void gwFieldValueIntVA(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i,
-            boolean jsonb
-    ) {
-        MethodWriter mw = mwc.mw;
-        Class<?> fieldClass = fieldWriter.fieldClass;
-
-        int FIELD_VALUE = mwc.var(fieldClass);
-
-        Label endIfNull_ = new Label(), notNull_ = new Label(), writeNullValue_ = new Label();
-
-        genGetObject(mwc, fieldWriter, i, OBJECT);
-        mw.dup();
-        mw.astore(FIELD_VALUE);
-
-        mw.ifnonnull(notNull_);
-
-        mw.iload(mwc.var(WRITE_NULLS));
-        mw.ifne(writeNullValue_);
-
-        mw.goto_(endIfNull_);
-
-        mw.visitLabel(writeNullValue_);
-
-        gwFieldName(mwc, fieldWriter, i);
-
-        // TODO if ((features & (JSONWriter.Feature.WriteNulls.mask | JSONWriter.Feature.NullAsEmpty.mask)) == 0) {
-        mw.aload(JSON_WRITER);
-        mw.invokevirtual(TYPE_JSON_WRITER, "writeArrayNull", "()V");
-
-        mw.goto_(endIfNull_);
-
-        mw.visitLabel(notNull_);
-
-        gwFieldName(mwc, fieldWriter, i);
-
-        boolean writeAsString = (fieldWriter.features & WriteNonStringValueAsString.mask) != 0;
-
-        mw.aload(JSON_WRITER);
-        mw.aload(FIELD_VALUE);
-        mw.invokevirtual(TYPE_JSON_WRITER, writeAsString ? "writeString" : "writeInt32", "([I)V");
-
-        mw.visitLabel(endIfNull_);
+    void gwFieldValueIntVA(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i, boolean jsonb) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private void gwFieldValueInt32V(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i,
-            boolean jsonb
-    ) {
+    private void gwFieldValueInt32V(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i, boolean jsonb) {
         MethodWriter mw = mwc.mw;
         String format = fieldWriter.format;
         String classNameType = mwc.classNameType;
         Class<?> fieldClass = fieldWriter.fieldClass;
-
         int FIELD_VALUE = mwc.var(fieldClass);
         int WRITE_DEFAULT_VALUE = mwc.var(NOT_WRITE_DEFAULT_VALUE);
         Label notDefaultValue_ = new Label(), endWriteValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup(fieldClass);
         mw.storeLocal(fieldClass, FIELD_VALUE);
         mw.cmpWithZero(fieldClass);
         mw.ifne(notDefaultValue_);
-
         if (fieldWriter.defaultValue == null) {
             mw.iload(WRITE_DEFAULT_VALUE);
             mw.ifeq(notDefaultValue_);
             mw.goto_(endWriteValue_);
         }
         mw.visitLabel(notDefaultValue_);
-
         gwFieldName(mwc, fieldWriter, i);
-
         gwValue(mwc, fieldWriter, OBJECT, i, FIELD_VALUE);
-
         mw.visitLabel(endWriteValue_);
     }
 
-    private void gwFieldValueBooleanV(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i,
-            boolean jsonb
-    ) {
+    private void gwFieldValueBooleanV(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i, boolean jsonb) {
         MethodWriter mw = mwc.mw;
         String classNameType = mwc.classNameType;
-
         int FIELD_VALUE = mwc.var(boolean.class);
         int WRITE_DEFAULT_VALUE = mwc.var(NOT_WRITE_DEFAULT_VALUE);
         Label notDefaultValue_ = new Label(), endWriteValue_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
         mw.dup();
         mw.istore(FIELD_VALUE);
         mw.ifne(notDefaultValue_);
-
         if (fieldWriter.defaultValue == null) {
             mw.iload(WRITE_DEFAULT_VALUE);
             mw.ifeq(notDefaultValue_);
             mw.goto_(endWriteValue_);
         }
         mw.visitLabel(notDefaultValue_);
-
         mw.aload(THIS);
         mw.getfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
         mw.aload(JSON_WRITER);
         mw.iload(FIELD_VALUE);
         mw.invokevirtual(TYPE_FIELD_WRITER, "writeBool", METHOD_DESC_WRITE_Z);
-
         mw.visitLabel(endWriteValue_);
     }
 
-    private void gwFieldValueString(
-            MethodWriterContext mwc,
-            FieldWriter fieldWriter,
-            int OBJECT,
-            int i
-    ) {
+    private void gwFieldValueString(MethodWriterContext mwc, FieldWriter fieldWriter, int OBJECT, int i) {
         boolean jsonb = mwc.jsonb;
         long features = fieldWriter.features | mwc.objectFeatures;
         MethodWriter mw = mwc.mw;
         Class<?> fieldClass = fieldWriter.fieldClass;
         String format = fieldWriter.format;
-
         int FIELD_VALUE = mwc.var(fieldClass);
-
         Label null_ = new Label(), endIfNull_ = new Label();
-
         genGetObject(mwc, fieldWriter, i, OBJECT);
-
         mw.dup();
         mw.astore(FIELD_VALUE);
-
         mw.ifnull(null_);
-
         if ("trim".equals(format)) {
             mw.aload(FIELD_VALUE);
             mw.invokevirtual("java/lang/String", "trim", "()Ljava/lang/String;");
             mw.astore(FIELD_VALUE);
         }
-
         Label ignoreEmptyEnd_ = null;
         if ((features & IgnoreEmpty.mask) == 0) {
             ignoreEmptyEnd_ = new Label();
             mwc.genIsEnabled(IgnoreEmpty.mask, ignoreEmptyEnd_);
         }
-
         mw.aload(FIELD_VALUE);
         mw.invokevirtual("java/lang/String", "isEmpty", "()Z");
         mw.ifne(endIfNull_);
-
         if (ignoreEmptyEnd_ != null) {
             mw.visitLabel(ignoreEmptyEnd_);
         }
-
         // void writeFieldName(JSONWriter w)
         gwFieldName(mwc, fieldWriter, i);
-
         final boolean symbol = jsonb && "symbol".equals(format);
         gwString(mwc, symbol, false, FIELD_VALUE);
-
         mw.goto_(endIfNull_);
-
         mw.visitLabel(null_);
-
         Label writeNullValue_ = new Label(), writeNull_ = new Label();
-
-        final long defaultValueMask = NullAsDefaultValue.mask
-                | WriteNullNumberAsZero.mask
-                | WriteNullBooleanAsFalse.mask
-                | WriteNullListAsEmpty.mask
-                | WriteNullStringAsEmpty.mask;
-
+        final long defaultValueMask = NullAsDefaultValue.mask | WriteNullNumberAsZero.mask | WriteNullBooleanAsFalse.mask | WriteNullListAsEmpty.mask | WriteNullStringAsEmpty.mask;
         // if (!jw.isWriteNulls())
         if ((features & (JSONWriter.Feature.WriteNulls.mask | defaultValueMask)) == 0) {
-            mwc.genIsEnabled(
-                    WriteNulls.mask | NullAsDefaultValue.mask | WriteNullStringAsEmpty.mask,
-                    writeNull_,
-                    endIfNull_
-            );
+            mwc.genIsEnabled(WriteNulls.mask | NullAsDefaultValue.mask | WriteNullStringAsEmpty.mask, writeNull_, endIfNull_);
         }
-
         mw.visitLabel(writeNull_);
-
         if (fieldWriter.defaultValue == null) {
             mwc.genIsDisabled(NotWriteDefaultValue.mask, endIfNull_);
         }
-
         // writeFieldName(w);
         gwFieldName(mwc, fieldWriter, i);
-
         if ((features & defaultValueMask) == 0) {
             long mask = NullAsDefaultValue.mask;
             if (fieldClass == String.class) {
@@ -4267,36 +2912,24 @@ public class ObjectWriterCreatorASM
             } else if (Collection.class.isAssignableFrom(fieldClass)) {
                 mask |= WriteNullListAsEmpty.mask;
             }
-
             mw.aload(JSON_WRITER);
             mw.visitLdcInsn(mask);
             mw.invokevirtual(TYPE_JSON_WRITER, "isEnabled", "(J)Z");
             mw.ifeq(writeNullValue_);
         }
-
         mw.aload(JSON_WRITER);
         mw.visitLdcInsn("");
         mw.invokevirtual(TYPE_JSON_WRITER, "writeString", "(Ljava/lang/String;)V");
         mw.goto_(endIfNull_);
-
         // jw.writeNull
         mw.visitLabel(writeNullValue_);
         mw.aload(JSON_WRITER);
         mw.invokevirtual(TYPE_JSON_WRITER, "writeStringNull", "()V");
-
         mw.visitLabel(endIfNull_);
     }
 
-    private void genMethodInit(List<FieldWriter> fieldWriters,
-                               ClassWriter cw,
-                               String classNameType,
-                               String objectWriterSupper) {
-        MethodWriter mw = cw.visitMethod(
-                Opcodes.ACC_PUBLIC,
-                "<init>",
-                "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;JLjava/util/List;)V",
-                64
-        );
+    private void genMethodInit(List<FieldWriter> fieldWriters, ClassWriter cw, String classNameType, String objectWriterSupper) {
+        MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC, "<init>", "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;JLjava/util/List;)V", 64);
         mw.aload(THIS);
         mw.aload(1);
         mw.aload(2);
@@ -4304,20 +2937,18 @@ public class ObjectWriterCreatorASM
         mw.lload(4);
         mw.aload(6);
         mw.invokespecial(objectWriterSupper, "<init>", "(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;JLjava/util/List;)V");
-
         if (objectWriterSupper == TYPE_OBJECT_WRITER_ADAPTER) {
             for (int i = 0; i < fieldWriters.size(); i++) {
                 mw.aload(THIS);
                 mw.dup();
-
                 mw.getfield(TYPE_OBJECT_WRITER_ADAPTER, "fieldWriterArray", DESC_FIELD_WRITER_ARRAY);
                 mw.iconst_n(i);
-                mw.aaload(); // fieldWriterArray
+                // fieldWriterArray
+                mw.aaload();
                 mw.checkcast(TYPE_FIELD_WRITER);
                 mw.putfield(classNameType, fieldWriter(i), DESC_FIELD_WRITER);
             }
         }
-
         mw.return_();
         mw.visitMaxs(7, 7);
     }
@@ -4326,270 +2957,25 @@ public class ObjectWriterCreatorASM
         if (objectWriterSupper != TYPE_OBJECT_WRITER_ADAPTER) {
             return;
         }
-
         for (int i = 0; i < fieldWriters.size(); i++) {
-            cw.visitField(
-                    Opcodes.ACC_PUBLIC,
-                    fieldWriter(i),
-                    DESC_FIELD_WRITER
-            );
+            cw.visitField(Opcodes.ACC_PUBLIC, fieldWriter(i), DESC_FIELD_WRITER);
         }
     }
 
     @Override
-    public <T> FieldWriter<T> createFieldWriter(
-            ObjectWriterProvider provider,
-            String fieldName,
-            int ordinal,
-            long features,
-            String format,
-            Locale locale,
-            String label,
-            Field field,
-            ObjectWriter initObjectWriter,
-            Class<?> contentAs
-    ) {
-        Class<?> declaringClass = field.getDeclaringClass();
-        if (Throwable.class.isAssignableFrom(declaringClass)
-                || declaringClass.getName().startsWith("java.lang")
-        ) {
-            return super.createFieldWriter(provider, fieldName, ordinal, features, format, locale, label, field, initObjectWriter, contentAs);
-        }
-
-        Class<?> fieldClass = field.getType();
-        Type fieldType = field.getGenericType();
-
-        if (initObjectWriter != null) {
-            if (fieldClass == byte.class) {
-                fieldType = fieldClass = Byte.class;
-            } else if (fieldClass == short.class) {
-                fieldType = fieldClass = Short.class;
-            } else if (fieldClass == float.class) {
-                fieldType = fieldClass = Float.class;
-            } else if (fieldClass == double.class) {
-                fieldType = fieldClass = Double.class;
-            } else if (fieldClass == boolean.class) {
-                fieldType = fieldClass = Boolean.class;
-            }
-
-            FieldWriterObject objImp = new FieldWriterObject(
-                    fieldName,
-                    ordinal,
-                    features,
-                    format,
-                    locale,
-                    label,
-                    fieldType,
-                    fieldClass,
-                    field,
-                    null,
-                    null
-            );
-            objImp.initValueClass = fieldClass;
-            if (initObjectWriter != ObjectWriterBaseModule.VoidObjectWriter.INSTANCE) {
-                objImp.initObjectWriter = initObjectWriter;
-            }
-            return objImp;
-        }
-
-        if (fieldClass == boolean.class) {
-            return new FieldWriterBoolValue<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == byte.class) {
-            return new FieldWriterInt8Value<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == short.class) {
-            return new FieldWriterInt16Value<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == int.class) {
-            return new FieldWriterInt32Value<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == long.class) {
-            if (format == null || format.isEmpty() || "string".equals(format)) {
-                return new FieldWriterInt64Value<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-            }
-            return new FieldWriterMillis<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == float.class) {
-            return new FieldWriterFloatValue<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == Float.class) {
-            return new FieldWriterFloat<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == double.class) {
-            return new FieldWriterDoubleValue<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == Double.class) {
-            return new FieldWriterDouble<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == char.class) {
-            return new FieldWriterCharValue<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == Character.class) {
-            return new FieldWriterChar<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == BigInteger.class) {
-            return new FieldWriterBigInt(fieldName, ordinal, features, format, locale, label, field, null, null);
-        }
-
-        if (fieldClass == BigDecimal.class) {
-            return new FieldWriterBigDecimal(fieldName, ordinal, features, format, locale, label, field, null, null);
-        }
-
-        if (fieldClass == java.util.Date.class) {
-            if (format != null) {
-                format = format.trim();
-
-                if (format.isEmpty()) {
-                    format = null;
-                }
-            }
-
-            return new FieldWriterDate<>(fieldName, ordinal, features, format, locale, label, fieldClass, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == LocalDate.class) {
-            return new FieldWriterLocalDate(fieldName, ordinal, features, format, locale, label, fieldType, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == OffsetDateTime.class) {
-            return new FieldWriterOffsetDateTime(fieldName, ordinal, features, format, locale, label, fieldType, fieldClass, field, null, null);
-        }
-
-        if (fieldClass == String.class) {
-            return new FieldWriterString<>(fieldName, ordinal, features, format, locale, label, field, null, null);
-        }
-
-        if (fieldClass.isEnum()) {
-            BeanInfo beanInfo = provider.createBeanInfo();
-            provider.getBeanInfo(beanInfo, fieldClass);
-
-            boolean writeEnumAsJavaBean = beanInfo.writeEnumAsJavaBean;
-            if (!writeEnumAsJavaBean) {
-                ObjectWriter objectWriter = provider.cache.get(fieldClass);
-                if (objectWriter != null && !(objectWriter instanceof ObjectWriterImplEnum)) {
-                    writeEnumAsJavaBean = true;
-                }
-            }
-
-            Member enumValueField = BeanUtils.getEnumValueField(fieldClass, provider);
-
-            if (enumValueField == null && !writeEnumAsJavaBean) {
-                String[] enumAnnotationNames = BeanUtils.getEnumAnnotationNames(fieldClass);
-                if (enumAnnotationNames == null) {
-                    return new FieldWriterEnum(fieldName, ordinal, features, format, locale, label, fieldClass, (Class<? extends Enum>) fieldClass, field, null, null);
-                }
-            }
-        }
-
-        if (fieldClass == List.class || fieldClass == ArrayList.class) {
-            Type itemType = null;
-            if (fieldType instanceof ParameterizedType) {
-                itemType = ((ParameterizedType) fieldType).getActualTypeArguments()[0];
-            }
-            return createFieldWriterList(provider, fieldName, ordinal, features, format, locale, label, field, contentAs, itemType, fieldType, fieldClass);
-        }
-
-        if (Map.class.isAssignableFrom(fieldClass)) {
-            return new FieldWriterMap(fieldName, ordinal, features, format, locale, label, field.getGenericType(), fieldClass, field, null, null, contentAs);
-        }
-
-        if (fieldClass.isArray()) {
-            Class<?> itemClass = fieldClass.getComponentType();
-
-            if (declaringClass == Throwable.class && "stackTrace".equals(fieldName)) {
-                try {
-                    Method method = Throwable.class.getMethod("getStackTrace");
-                    return new FieldWriterObjectArray(fieldName, itemClass, ordinal, features, format, label, fieldType, fieldClass, field, method, null);
-                } catch (NoSuchMethodException ignored) {
-                }
-            }
-//
-//            boolean base64 = fieldClass == byte[].class && "base64".equals(format);
-//            if (!base64) {
-//                return new FieldWriterObjectArrayField(fieldName, itemClass, ordinal, features, format, label, fieldType, fieldClass, field);
-//            }
-        }
-
-        if (fieldClass == BigDecimal[].class) {
-            return new FieldWriterObjectArray<>(fieldName, BigDecimal.class, ordinal, features, format, label, BigDecimal[].class, BigDecimal[].class, field, null, null);
-        }
-
-        if (fieldClass == Float[].class) {
-            return new FieldWriterObjectArray<>(fieldName, Float.class, ordinal, features, format, label, Float[].class, Float[].class, field, null, null);
-        }
-
-        if (fieldClass == Double[].class) {
-            return new FieldWriterObjectArray<>(fieldName, Double.class, ordinal, features, format, label, Double[].class, Double[].class, field, null, null);
-        }
-
-        if (isFunction(fieldClass)) {
-            return null;
-        }
-
-        return new FieldWriterObject(fieldName, ordinal, features, format, locale, label, field.getGenericType(), fieldClass, field, null, null);
+    public <T> FieldWriter<T> createFieldWriter(ObjectWriterProvider provider, String fieldName, int ordinal, long features, String format, Locale locale, String label, Field field, ObjectWriter initObjectWriter, Class<?> contentAs) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private FieldWriter createFieldWriterList(
-            ObjectWriterProvider provider,
-            String fieldName,
-            int ordinal,
-            long features,
-            String format,
-            Locale locale,
-            String label,
-            Field field,
-            Class<?> contentAs,
-            Type itemType,
-            Type fieldType,
-            Class<?> fieldClass
-    ) {
+    private FieldWriter createFieldWriterList(ObjectWriterProvider provider, String fieldName, int ordinal, long features, String format, Locale locale, String label, Field field, Class<?> contentAs, Type itemType, Type fieldType, Class<?> fieldClass) {
         FieldWriter fieldWriter = jitFieldWriterList(provider, fieldName, ordinal, features, format, locale, label, field, contentAs, itemType, fieldType, fieldClass);
         if (fieldWriter == null) {
-            fieldWriter = new FieldWriterList(
-                    fieldName,
-                    itemType,
-                    ordinal,
-                    features,
-                    format,
-                    locale,
-                    label,
-                    fieldType,
-                    fieldClass,
-                    field,
-                    null,
-                    null,
-                    contentAs
-            );
+            fieldWriter = new FieldWriterList(fieldName, itemType, ordinal, features, format, locale, label, fieldType, fieldClass, field, null, null, contentAs);
         }
         return fieldWriter;
     }
 
-    private FieldWriter jitFieldWriterList(
-            ObjectWriterProvider provider,
-            String fieldName,
-            int ordinal,
-            long features,
-            String format,
-            Locale locale,
-            String label,
-            Field field,
-            Class<?> contentAs,
-            Type itemType,
-            Type fieldType,
-            Class<?> fieldClass
-    ) {
+    private FieldWriter jitFieldWriterList(ObjectWriterProvider provider, String fieldName, int ordinal, long features, String format, Locale locale, String label, Field field, Class<?> contentAs, Type itemType, Type fieldType, Class<?> fieldClass) {
         boolean direct = false;
         List<FieldWriter> fieldWriters = null;
         Class<?> itemClass = TypeUtils.getClass(itemType);
@@ -4603,43 +2989,27 @@ public class ObjectWriterCreatorASM
             if (groups.size() == 1 && groups.get(0).direct) {
                 direct = true;
             }
-
             for (FieldWriter fieldWriter : fieldWriters) {
                 if (fieldWriter.method == null && fieldWriter.field == null && fieldWriter.getFunction() == null) {
                     direct = false;
                     break;
                 }
                 Class cls = fieldWriter.fieldClass;
-                if (cls != boolean.class && cls != Boolean.class
-                        && cls != byte.class && cls != Byte.class
-                        && cls != short.class && cls != Short.class
-                        && cls != int.class && cls != Integer.class
-                        && cls != long.class && cls != Long.class
-                        && cls != float.class && cls != Float.class
-                        && cls != double.class && cls != Double.class
-                        && cls != LocalDate.class && cls != LocalTime.class && cls != LocalDateTime.class
-                        && cls != OffsetDateTime.class && cls != OffsetTime.class
-                        && cls != Instant.class
-                        && cls != UUID.class
-                ) {
+                if (cls != boolean.class && cls != Boolean.class && cls != byte.class && cls != Byte.class && cls != short.class && cls != Short.class && cls != int.class && cls != Integer.class && cls != long.class && cls != Long.class && cls != float.class && cls != Float.class && cls != double.class && cls != Double.class && cls != LocalDate.class && cls != LocalTime.class && cls != LocalDateTime.class && cls != OffsetDateTime.class && cls != OffsetTime.class && cls != Instant.class && cls != UUID.class) {
                     direct = false;
                     break;
                 }
             }
         }
-
         if (direct) {
             int capacity = 6;
             for (FieldWriter fieldWriter : fieldWriters) {
                 capacity += fieldCapacity(fieldWriter.fieldClass);
             }
-
             ClassWriter cw = new ClassWriter(null);
-
             String className = "OWF_" + seed.incrementAndGet() + "_" + fieldWriters.size() + "_" + itemClass.getSimpleName();
             String classNameType;
             String classNameFull;
-
             Package pkg = ObjectWriterCreatorASM.class.getPackage();
             if (pkg != null) {
                 String packageName = pkg.getName();
@@ -4650,7 +3020,6 @@ public class ObjectWriterCreatorASM
                 chars[packageNameLength] = '.';
                 className.getChars(0, className.length(), chars, packageNameLength + 1);
                 classNameFull = new String(chars);
-
                 chars[packageNameLength] = '/';
                 for (int i = 0; i < packageNameLength; ++i) {
                     if (chars[i] == '.') {
@@ -4662,23 +3031,11 @@ public class ObjectWriterCreatorASM
                 classNameType = className;
                 classNameFull = className;
             }
-
             String supperType = type(FieldWriterList.class);
-            cw.visit(Opcodes.V1_8,
-                    Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL + Opcodes.ACC_SUPER,
-                    classNameType,
-                    supperType,
-                    INTERFACES
-            );
-
+            cw.visit(Opcodes.V1_8, Opcodes.ACC_PUBLIC + Opcodes.ACC_FINAL + Opcodes.ACC_SUPER, classNameType, supperType, INTERFACES);
             {
                 String initDesc = "(Ljava/lang/String;Ljava/lang/reflect/Type;IJLjava/lang/String;Ljava/util/Locale;Ljava/lang/String;Ljava/lang/reflect/Type;Ljava/lang/Class;Ljava/lang/reflect/Field;Ljava/lang/reflect/Method;Ljava/util/function/Function;Ljava/lang/Class;)V";
-                MethodWriter mw = cw.visitMethod(
-                        Opcodes.ACC_PUBLIC,
-                        "<init>",
-                        initDesc,
-                        64
-                );
+                MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC, "<init>", initDesc, 64);
                 mw.aload(THIS);
                 mw.aload(1);
                 mw.aload(2);
@@ -4694,19 +3051,11 @@ public class ObjectWriterCreatorASM
                 mw.aload(13);
                 mw.aload(14);
                 mw.invokespecial(supperType, "<init>", initDesc);
-
                 mw.return_();
                 mw.visitMaxs(14, 14);
             }
-
-            MethodWriter mw = cw.visitMethod(
-                    Opcodes.ACC_PUBLIC,
-                    "writeListValueJSONB",
-                    METHOD_DESC_WRITE_LIST_VALUE_JSONB,
-                    fieldWriters.size() < 6 ? 512 : 1024
-            );
+            MethodWriter mw = cw.visitMethod(Opcodes.ACC_PUBLIC, "writeListValueJSONB", METHOD_DESC_WRITE_LIST_VALUE_JSONB, fieldWriters.size() < 6 ? 512 : 1024);
             MethodWriterContext mwc = new MethodWriterContext(provider, itemClass, features, classNameType, mw, 8, false);
-
             int LIST = 2;
             int OFFSET = mwc.var("offset");
             int BYTES = mwc.var("bytes");
@@ -4718,11 +3067,9 @@ public class ObjectWriterCreatorASM
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "getOffset", "()I");
             mw.istore(OFFSET);
-
             mw.aload(JSON_WRITER);
             mw.invokevirtual(TYPE_JSON_WRITER, "getFeatures", "()J");
             mw.lstore(FEATURES);
-
             Label L_SUPPER = new Label();
             if (!provider.isDisableReferenceDetect()) {
                 /*
@@ -4737,16 +3084,13 @@ public class ObjectWriterCreatorASM
                 mw.lcmp();
                 mw.ifne(L_SUPPER);
             }
-
             mw.aload(JSON_WRITER);
             mw.getfield(TYPE_JSON_WRITER, "symbolTable", DESC_SYMBOL);
             mw.astore(symbolTable);
-
             int SIZE = mwc.var("size");
             mw.aload(LIST);
             mw.invokeinterface("java/util/List", "size", "()I");
             mw.istore(SIZE);
-
             /*
              * byte[] bytes = (byte[]) ensureCapacity(offset + 5 + size * capacity);
              */
@@ -4761,7 +3105,6 @@ public class ObjectWriterCreatorASM
             mw.invokevirtual(TYPE_JSON_WRITER, "ensureCapacity", "(I)Ljava/lang/Object;");
             mw.checkcast("[B");
             mw.astore(BYTES);
-
             /*
              * offset = JSONB.IO.startArray(bytes, offset, size);
              */
@@ -4770,30 +3113,24 @@ public class ObjectWriterCreatorASM
             mw.iload(SIZE);
             mw.invokestatic(TYPE_JSONB_IO, "startArray", "([BII)I", true);
             mw.istore(OFFSET);
-
             Label L0 = new Label(), L1 = new Label(), L3 = new Label();
             int I = mwc.var("I");
             mw.iconst_0();
             mw.istore(I);
-
             mw.visitLabel(L0);
             mw.iload(I);
             mw.iload(SIZE);
             mw.if_icmpge(L3);
-
             mw.aload(BYTES);
             mw.iload(OFFSET);
             mw.visitLdcInsn(fieldWriters.size());
             mw.invokestatic(TYPE_JSONB_IO, "startArray", "([BII)I", true);
             mw.istore(OFFSET);
-
             int ITEM = mwc.var("ITEM");
-
             mw.aload(LIST);
             mw.iload(I);
             mw.invokeinterface("java/util/List", "get", "(I)Ljava/lang/Object;");
             mw.astore(ITEM);
-
             {
                 /*
                  * if (item == null) {
@@ -4809,10 +3146,8 @@ public class ObjectWriterCreatorASM
                 mw.bastore();
                 mw.visitIincInsn(OFFSET, 1);
                 mw.goto_(L0);
-
                 mw.visitLabel(L1);
             }
-
             {
                 mw.aload(ITEM);
                 mw.invokevirtual(TYPE_OBJECT, "getClass", "()Ljava/lang/Class;");
@@ -4820,66 +3155,29 @@ public class ObjectWriterCreatorASM
                 mw.getfield(TYPE_FIELD_WRITER, "fieldClass", "Ljava/lang/Class;");
                 mw.if_acmpeq(L_SUPPER);
             }
-
             for (int i = 0; i < fieldWriters.size(); i++) {
                 FieldWriter fieldWriter = fieldWriters.get(i);
                 writeFieldValueDirectJSONB(features, classNameType, mwc, fieldWriter, i, mw, BYTES, OFFSET, ITEM, FEATURES, symbolTable, false);
             }
-
             mw.visitIincInsn(I, 1);
             mw.goto_(L0);
-
             mw.visitLabel(L3);
-
             mw.aload(JSON_WRITER);
             mw.iload(OFFSET);
             mw.invokevirtual(TYPE_JSON_WRITER, "setOffset", "(I)V");
             mw.return_();
-
             mw.visitLabel(L_SUPPER);
             mw.aload(THIS);
             mw.aload(JSON_WRITER);
             mw.aload(LIST);
             mw.invokespecial(type(FieldWriterList.class), "writeListValueJSONB", METHOD_DESC_WRITE_LIST_VALUE_JSONB);
             mw.return_();
-
             mw.visitMaxs(mwc.maxVariant + 1, mwc.maxVariant + 1);
-
             byte[] code = cw.toByteArray();
-
             Class<?> deserClass = classLoader.defineClassPublic(classNameFull, code, 0, code.length);
-
             try {
-                Constructor<?> constructor = deserClass.getConstructor(
-                        String.class,
-                        Type.class,
-                        int.class,
-                        long.class,
-                        String.class,
-                        Locale.class,
-                        String.class,
-                        Type.class,
-                        Class.class,
-                        Field.class,
-                        Method.class,
-                        Function.class,
-                        Class.class
-                );
-                return (FieldWriterList) constructor.newInstance(
-                        fieldName,
-                        itemType,
-                        ordinal,
-                        features,
-                        format,
-                        locale,
-                        label,
-                        fieldType,
-                        fieldClass,
-                        field,
-                        null,
-                        null,
-                        contentAs
-                );
+                Constructor<?> constructor = deserClass.getConstructor(String.class, Type.class, int.class, long.class, String.class, Locale.class, String.class, Type.class, Class.class, Field.class, Method.class, Function.class, Class.class);
+                return (FieldWriterList) constructor.newInstance(fieldName, itemType, ordinal, features, format, locale, label, fieldType, fieldClass, field, null, null, contentAs);
             } catch (Throwable e) {
                 throw new JSONException("create objectWriter error, objectType " + itemClass, e);
             }
@@ -4888,118 +3186,28 @@ public class ObjectWriterCreatorASM
     }
 
     void genGetObject(MethodWriterContext mwc, FieldWriter fieldWriter, int i, int OBJECT) {
-        MethodWriter mw = mwc.mw;
-        Class objectClass = mwc.objectClass;
-        final String TYPE_OBJECT = objectClass == null ? "java/lang/Object" : ASMUtils.type(objectClass);
-        Class fieldClass = fieldWriter.fieldClass;
-        Member member = fieldWriter.method != null ? fieldWriter.method : fieldWriter.field;
-        Function function = fieldWriter.getFunction();
-
-        if (member == null && function != null) {
-            mw.aload(THIS);
-            mw.getfield(mwc.classNameType, fieldWriter(i), DESC_FIELD_WRITER);
-            mw.invokevirtual(TYPE_FIELD_WRITER, "getFunction", "()Ljava/util/function/Function;");
-            mw.aload(OBJECT);
-            mw.invokeinterface(type(Function.class), "apply", "(Ljava/lang/Object;)Ljava/lang/Object;");
-            mw.checkcast(type(fieldClass));
-            return;
-        }
-
-        if (member instanceof Method) {
-            mw.aload(OBJECT);
-            mw.checkcast(TYPE_OBJECT);
-            if (objectClass.isInterface()) {
-                mw.invokeinterface(TYPE_OBJECT, member.getName(), "()" + ASMUtils.desc(fieldClass));
-            } else {
-                mw.invokevirtual(TYPE_OBJECT, member.getName(), "()" + ASMUtils.desc(fieldClass));
-            }
-            return;
-        }
-
-        if (Modifier.isPublic(objectClass.getModifiers())
-                && Modifier.isPublic(member.getModifiers())
-                && !classLoader.isExternalClass(objectClass)
-        ) {
-            mw.aload(OBJECT);
-            mw.checkcast(TYPE_OBJECT);
-            mw.getfield(TYPE_OBJECT, member.getName(), ASMUtils.desc(fieldClass));
-            return;
-        }
-
-        Field field = (Field) member;
-
-        String methodName, methodDes, castToType = null;
-        if (fieldClass == int.class) {
-            methodName = "getInt";
-            methodDes = "(Ljava/lang/Object;J)I";
-        } else if (fieldClass == long.class) {
-            methodName = "getLong";
-            methodDes = "(Ljava/lang/Object;J)J";
-        } else if (fieldClass == float.class) {
-            methodName = "getFloat";
-            methodDes = "(Ljava/lang/Object;J)F";
-        } else if (fieldClass == double.class) {
-            methodName = "getDouble";
-            methodDes = "(Ljava/lang/Object;J)D";
-        } else if (fieldClass == char.class) {
-            methodName = "getChar";
-            methodDes = "(Ljava/lang/Object;J)C";
-        } else if (fieldClass == byte.class) {
-            methodName = "getByte";
-            methodDes = "(Ljava/lang/Object;J)B";
-        } else if (fieldClass == short.class) {
-            methodName = "getShort";
-            methodDes = "(Ljava/lang/Object;J)S";
-        } else if (fieldClass == boolean.class) {
-            methodName = "getBoolean";
-            methodDes = "(Ljava/lang/Object;J)Z";
-        } else {
-            methodName = "getObject";
-            methodDes = "(Ljava/lang/Object;J)Ljava/lang/Object;";
-            if (fieldClass.isEnum()) {
-                castToType = "java/lang/Enum";
-            } else if (ObjectWriterProvider.isPrimitiveOrEnum(fieldClass)) {
-                castToType = ASMUtils.type(fieldClass);
-            } else if (fieldClass.isArray() && ObjectWriterProvider.isPrimitiveOrEnum(fieldClass.getComponentType())) {
-                castToType = ASMUtils.type(fieldClass);
-            } else if (Map.class.isAssignableFrom(fieldClass)) {
-                castToType = "java/util/Map";
-            } else if (List.class.isAssignableFrom(fieldClass)) {
-                castToType = "java/util/List";
-            } else if (Collection.class.isAssignableFrom(fieldClass)) {
-                castToType = "java/util/Collection";
-            }
-        }
-
-        mw.getstatic(ObjectWriterCreatorASMUtils.TYPE_UNSAFE_UTILS, "UNSAFE", "Lsun/misc/Unsafe;");
-        mw.aload(OBJECT);
-        mw.visitLdcInsn(
-                UNSAFE.objectFieldOffset(field));
-        mw.invokevirtual("sun/misc/Unsafe", methodName, methodDes);
-        if (castToType != null) {
-            mw.checkcast(castToType);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static class MethodWriterContext {
+
         final ObjectWriterProvider provider;
+
         final Class objectClass;
+
         final long objectFeatures;
+
         final String classNameType;
+
         final MethodWriter mw;
+
         final Map<Object, Integer> variants = new LinkedHashMap<>();
+
         final boolean jsonb;
+
         int maxVariant;
 
-        public MethodWriterContext(
-                ObjectWriterProvider provider,
-                Class objectClass,
-                long objectFeatures,
-                String classNameType,
-                MethodWriter mw,
-                int maxVariant,
-                boolean jsonb
-        ) {
+        public MethodWriterContext(ObjectWriterProvider provider, Class objectClass, long objectFeatures, String classNameType, MethodWriter mw, int maxVariant, boolean jsonb) {
             this.provider = provider;
             this.objectClass = objectClass;
             this.objectFeatures = objectFeatures;
@@ -5010,149 +3218,35 @@ public class ObjectWriterCreatorASM
         }
 
         int var(Object key) {
-            Integer var = variants.get(key);
-            if (var == null) {
-                var = maxVariant;
-                variants.put(key, var);
-                if (key == long.class || key == double.class) {
-                    maxVariant += 2;
-                } else {
-                    maxVariant += 1;
-                }
-            }
-            return var;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         int var2(Object key) {
-            Integer var = variants.get(key);
-            if (var == null) {
-                var = maxVariant;
-                variants.put(key, var);
-                maxVariant += 2;
-            }
-            return var;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void genVariantsMethodBefore(boolean jsonb) {
-            Label notDefault_ = new Label(), LEnd = new Label();
-
-            mw.aload(JSON_WRITER);
-            mw.invokevirtual(TYPE_JSON_WRITER, "getFeatures", "()J");
-            mw.lstore(var2(CONTEXT_FEATURES));
-
-            if (!jsonb) {
-                Label l1 = new Label(), l2 = new Label();
-
-                mw.aload(JSON_WRITER);
-                mw.getfield(TYPE_JSON_WRITER, "useSingleQuote", "Z");
-                mw.ifne(l1);
-
-                mw.lload(var2(CONTEXT_FEATURES));
-                mw.visitLdcInsn(UnquoteFieldName.mask | UseSingleQuotes.mask);
-                mw.land();
-                mw.lconst_0();
-                mw.lcmp();
-                mw.ifne(l1);
-                mw.iconst_1();
-                mw.goto_(l2);
-
-                mw.visitLabel(l1);
-                mw.iconst_0();
-
-                mw.visitLabel(l2);
-                mw.istore(var2(NAME_DIRECT));
-            } else {
-                Label l1 = new Label(), l2 = new Label();
-
-                mw.aload(JSON_WRITER);
-                mw.getfield(TYPE_JSON_WRITER, "symbolTable", DESC_SYMBOL);
-                mw.ifnonnull(l1);
-
-                mw.lload(var2(CONTEXT_FEATURES));
-                mw.visitLdcInsn(WriteNameAsSymbol.mask);
-                mw.land();
-                mw.lconst_0();
-                mw.lcmp();
-                mw.ifne(l1);
-                mw.iconst_1();
-                mw.goto_(l2);
-
-                mw.visitLabel(l1);
-                mw.iconst_0();
-
-                mw.visitLabel(l2);
-                mw.istore(var2(NAME_DIRECT));
-            }
-            // UTF8_DIRECT
-
-            genIsEnabledAndAssign(NotWriteDefaultValue.mask, var(NOT_WRITE_DEFAULT_VALUE));
-            mw.iload(var(NOT_WRITE_DEFAULT_VALUE));
-            mw.ifeq(notDefault_);
-
-            mw.iconst_0();
-            mw.istore(var(WRITE_NULLS));
-            mw.goto_(LEnd);
-
-            mw.visitLabel(notDefault_);
-
-            long features = WriteNulls.mask | NullAsDefaultValue.mask;
-//            genIsEnabled(features);
-//            mw.istore(var(WRITE_NULLS));
-            genIsEnabledAndAssign(features, var(WRITE_NULLS));
-
-            mw.visitLabel(LEnd);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void genIsEnabled(long features, Label elseLabel) {
-            mw.lload(var2(CONTEXT_FEATURES));
-            mw.visitLdcInsn(features);
-            mw.land();
-            mw.lconst_0();
-            mw.lcmp();
-            if (elseLabel != null) {
-                mw.ifeq(elseLabel);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void genIsEnabled(long fieldFeatures, long features, Label elseLabel) {
-            mw.lload(var2(CONTEXT_FEATURES));
-            mw.visitLdcInsn(fieldFeatures);
-            mw.lor();
-            mw.visitLdcInsn(features);
-            mw.land();
-            mw.lconst_0();
-            mw.lcmp();
-            if (elseLabel != null) {
-                mw.ifeq(elseLabel);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void genIsDisabled(long features, Label elseLabel) {
-            mw.lload(var2(CONTEXT_FEATURES));
-            mw.visitLdcInsn(features);
-            mw.land();
-            mw.lconst_0();
-            mw.lcmp();
-            mw.ifne(elseLabel);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void genIsEnabled(long features, Label trueLabel, Label falseLabel) {
-            mw.lload(var2(CONTEXT_FEATURES));
-            mw.visitLdcInsn(features);
-            mw.land();
-            mw.lconst_0();
-            mw.lcmp();
-            mw.ifeq(falseLabel);
-            mw.goto_(trueLabel);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         void genIsEnabledAndAssign(long features, int var) {
-            mw.lload(var2(CONTEXT_FEATURES));
-            mw.visitLdcInsn(features);
-            mw.land();
-            mw.lconst_0();
-            mw.lcmp();
-            mw.istore(var);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void loadFieldType(int fieldIndex, Type fieldType) {
@@ -5180,44 +3274,45 @@ public class ObjectWriterCreatorASM
                 mw.visitLdcInsn(name1);
                 return;
             }
-
             Label L1 = new Label(), L2 = new Label();
             mw.iload(var(varName));
             mw.ifeq(L1);
-
             mw.visitLdcInsn(name1);
             mw.goto_(L2);
-
             mw.visitLabel(L1);
             mw.visitLdcInsn(name1SQ);
             mw.visitLabel(L2);
         }
 
         public boolean disableSupportArrayMapping() {
-            return (objectFeatures & FieldInfo.DISABLE_ARRAY_MAPPING) != 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean disableReferenceDetect() {
-            return (objectFeatures & FieldInfo.DISABLE_REFERENCE_DETECT) != 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean disableSmartMatch() {
-            return (objectFeatures & FieldInfo.DISABLE_SMART_MATCH) != 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean disableAutoType() {
-            return (objectFeatures & FieldInfo.DISABLE_AUTO_TYPE) != 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public boolean disableJSONB() {
-            return (objectFeatures & FieldInfo.DISABLE_JSONB) != 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     static class FieldWriterGroup {
+
         final boolean start;
+
         final boolean direct;
+
         boolean end;
+
         final List<FieldWriterRecord> fieldWriters = new ArrayList<>();
 
         public FieldWriterGroup(boolean start, boolean direct) {
@@ -5227,7 +3322,9 @@ public class ObjectWriterCreatorASM
     }
 
     static final class FieldWriterRecord {
+
         final FieldWriter fieldWriter;
+
         final int ordinal;
 
         public FieldWriterRecord(FieldWriter fieldWriter, int ordinal) {
@@ -5236,70 +3333,16 @@ public class ObjectWriterCreatorASM
         }
 
         static List<FieldWriterRecord> of(List<FieldWriter> fieldWriters) {
-            List<FieldWriterRecord> records = new ArrayList<>();
-            for (int i = 0; i < fieldWriters.size(); i++) {
-                records.add(new FieldWriterRecord(fieldWriters.get(i), i));
-            }
-            return records;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @SuppressWarnings("rawtypes")
     static List<FieldWriterGroup> buildGroups(long beanFeatures, List<FieldWriter> fieldWriters) {
-        List<FieldWriterGroup> groups = new ArrayList<>();
-
-        if (fieldWriters.isEmpty()) {
-            FieldWriterGroup group = new FieldWriterGroup(true, false);
-            group.end = true;
-            groups.add(group);
-            return groups;
-        }
-
-        FieldWriterGroup group = null;
-        for (int i = 0; i < fieldWriters.size(); i++) {
-            FieldWriter item = fieldWriters.get(i);
-            boolean direct = supportDirectWrite(beanFeatures, item);
-            if (group == null || group.direct != direct) {
-                group = new FieldWriterGroup(i == 0, direct);
-                groups.add(group);
-            }
-            group.fieldWriters.add(new FieldWriterRecord(item, i));
-            if (i == fieldWriters.size() - 1) {
-                group.end = true;
-            }
-        }
-
-        return groups;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static boolean supportDirectWrite(long beanFeatures, FieldWriter fieldWriter) {
-        if (WriteNonStringValueAsString.mask == (beanFeatures & WriteNonStringValueAsString.mask)
-                || fieldWriter.format != null
-        ) {
-            return false;
-        }
-        Class fieldClass = fieldWriter.fieldClass;
-
-        if (Collection.class.isAssignableFrom(fieldClass)) {
-            Class itemClass = fieldWriter.getItemClass();
-            return itemClass == String.class || itemClass == Long.class;
-        }
-
-        return fieldClass == byte.class || fieldClass == Byte.class
-                || fieldClass == short.class || fieldClass == Short.class
-                || fieldClass == int.class || fieldClass == Integer.class
-                || fieldClass == long.class || fieldClass == Long.class
-                || fieldClass == float.class || fieldClass == Float.class
-                || fieldClass == double.class || fieldClass == Double.class
-                || fieldClass == boolean.class || fieldClass == Boolean.class
-                || fieldClass == String.class || fieldClass == String[].class
-                || fieldClass == UUID.class
-                || fieldClass == LocalDate.class
-                || fieldClass == LocalDateTime.class
-                || fieldClass == LocalTime.class
-                || fieldClass == OffsetDateTime.class
-                || fieldClass == OffsetTime.class
-                || fieldClass == Instant.class
-                || fieldWriter instanceof FieldWriterEnum;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -4,49 +4,54 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SkillFire_S2C_Msg {
+
     private Long attackerId;
+
     private SkillCategory skillCategory;
+
     private int index;
+
     private List<HarmDTO> harmList = new ArrayList<>();
+
     private List<Long> param1 = new ArrayList<>();
 
     public Long getAttackerId() {
-        return attackerId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAttackerId(Long attackerId) {
-        this.attackerId = attackerId;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SkillCategory getSkillCategory() {
-        return skillCategory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setSkillCategory(SkillCategory skillCategory) {
-        this.skillCategory = skillCategory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getIndex() {
-        return index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIndex(int index) {
-        this.index = index;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<HarmDTO> getHarmList() {
-        return harmList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setHarmList(List<HarmDTO> harmList) {
-        this.harmList = harmList;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<Long> getParam1() {
-        return param1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setParam1(List<Long> param1) {
-        this.param1 = param1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

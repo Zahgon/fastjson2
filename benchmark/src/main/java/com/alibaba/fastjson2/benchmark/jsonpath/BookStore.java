@@ -9,12 +9,13 @@ import org.openjdk.jmh.infra.Blackhole;
 import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class BookStore {
+
     private static String str;
+
     static {
         try {
             InputStream is = BookStore.class.getClassLoader().getResourceAsStream("data/bookstore.json");
@@ -26,25 +27,15 @@ public class BookStore {
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(
-                JSONPath.extract(str, "$.store.book[*].author")
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jayway(Blackhole bh) {
-        bh.consume(
-                JsonPath.read(str, "$.store.book[*].author")
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws Exception {
-        Options options = new OptionsBuilder()
-                .include(BookStore.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -14,17 +14,21 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
 public class ClientsParseCNBytes {
+
     static byte[] utf8Bytes;
+
     static final ObjectMapper mapper = new ObjectMapper();
+
     static final Gson gson = new Gson();
+
     static final DslJson<Object> dslJson = new DslJson<>(Settings.withRuntime().includeServiceLoader());
+
     static {
         try {
             InputStream is = ClientsParseCNBytes.class.getClassLoader().getResourceAsStream("data/jjb/client_cn.json");
@@ -36,43 +40,30 @@ public class ClientsParseCNBytes {
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        bh.consume(JSON.parseObject(utf8Bytes, Clients.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void dsljson(Blackhole bh) throws IOException {
-        bh.consume(dslJson.deserialize(Clients.class, utf8Bytes, utf8Bytes.length));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Benchmark
+    //    @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        bh.consume(mapper.readValue(utf8Bytes, Clients.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-//    @Benchmark
+    //    @Benchmark
     public void gson(Blackhole bh) throws Exception {
-        bh.consume(gson
-                .fromJson(
-                        new String(utf8Bytes, 0, utf8Bytes.length, StandardCharsets.UTF_8),
-                        Clients.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void wast(Blackhole bh) {
-        bh.consume(io.github.wycst.wast.json.JSON.parseObject(utf8Bytes, Clients.class));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(ClientsParseCNBytes.class.getName())
-                .exclude(EishayParseUTF8BytesPretty.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(2)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

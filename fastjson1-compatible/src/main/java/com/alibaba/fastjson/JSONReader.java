@@ -1,16 +1,16 @@
 package com.alibaba.fastjson;
 
 import com.alibaba.fastjson.parser.Feature;
-
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.Locale;
 import java.util.TimeZone;
 
-public class JSONReader
-        implements Closeable {
+public class JSONReader implements Closeable {
+
     private final Reader input;
+
     private final com.alibaba.fastjson2.JSONReader raw;
 
     public JSONReader(Reader reader) {
@@ -29,116 +29,71 @@ public class JSONReader
     }
 
     public void setLocale(Locale locale) {
-        raw.getContext().setLocale(locale);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimzeZone(TimeZone timezone) {
-        raw.getContext().setTimeZone(timezone);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T> T readObject(Class<T> type) {
-        raw.nextIfMatch(':');
-        try {
-            return raw.read(type);
-        } catch (com.alibaba.fastjson2.JSONException ex) {
-            throw new JSONException(ex.getMessage(), ex.getCause());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Object readObject() {
-        raw.nextIfMatch(':');
-        return raw.readAny();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void readObject(Object object) {
-        raw.nextIfMatch(':');
-        raw.readObject(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Integer readInteger() {
-        raw.nextIfMatch(':');
-        return raw.readInt32();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Long readLong() {
-        raw.nextIfMatch(':');
-        return raw.readInt64();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String readString() {
-        raw.nextIfMatch(':');
-        return raw.readString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean hasNext() {
-        if (raw.isEnd()) {
-            return false;
-        }
-
-        char ch = raw.current();
-        return ch != ']' && ch != '}';
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void startArray() {
-        raw.nextIfMatch(':');
-        if (!raw.nextIfArrayStart()) {
-            throw new JSONException("not support operation");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void endArray() {
-        if (!raw.nextIfArrayEnd()) {
-            throw new JSONException("not support operation");
-        }
-        raw.nextIfComma();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void startObject() {
-        raw.nextIfMatch(':');
-        if (!raw.nextIfObjectStart()) {
-            throw new JSONException("not support operation");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void endObject() {
-        if (!raw.nextIfObjectEnd()) {
-            throw new JSONException(raw.info("not support operation"));
-        }
-        raw.nextIfComma();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Locale getLocal() {
-        return raw.getContext().getLocale();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TimeZone getTimeZone() {
-        return raw.getContext().getTimeZone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void config(Feature feature, boolean state) {
-        com.alibaba.fastjson2.JSONReader.Feature rawFeature = null;
-        switch (feature) {
-            case SupportArrayToBean:
-                rawFeature = com.alibaba.fastjson2.JSONReader.Feature.SupportArrayToBean;
-                break;
-            case UseNativeJavaObject:
-                rawFeature = com.alibaba.fastjson2.JSONReader.Feature.UseNativeObject;
-                break;
-            case SupportAutoType:
-                rawFeature = com.alibaba.fastjson2.JSONReader.Feature.SupportAutoType;
-                break;
-            default:
-                break;
-        }
-
-        if (rawFeature == null) {
-            return;
-        }
-        raw.getContext().config(rawFeature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void close() throws IOException {
-        input.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

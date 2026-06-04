@@ -4,22 +4,26 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson2.JSONWriter;
 import com.alibaba.fastjson2.filter.LabelFilter;
 import com.alibaba.fastjson2.filter.PropertyPreFilter;
-
 import java.io.IOException;
 import java.io.Writer;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SerializeWriter
-        implements Cloneable {
+public class SerializeWriter implements Cloneable {
+
     SerializeConfig config;
+
     final JSONWriter raw;
 
     final ListWrapper<PropertyFilter> propertyFilters;
+
     final ListWrapper<ValueFilter> valueFilters;
+
     final ListWrapper<NameFilter> nameFilters;
+
     final ListWrapper<BeforeFilter> beforeFilters;
+
     final ListWrapper<AfterFilter> afterFilters;
 
     public SerializeWriter() {
@@ -27,27 +31,11 @@ public class SerializeWriter
     }
 
     public SerializeWriter(SerializerFeature... features) {
-        this(
-                JSONWriter.of(
-                        JSON.createWriteContext(
-                                SerializeConfig.global,
-                                JSON.DEFAULT_GENERATE_FEATURE,
-                                features
-                        )
-                )
-        );
+        this(JSONWriter.of(JSON.createWriteContext(SerializeConfig.global, JSON.DEFAULT_GENERATE_FEATURE, features)));
     }
 
     public SerializeWriter(SerializeConfig config, SerializerFeature... features) {
-        this(
-                JSONWriter.of(
-                        JSON.createWriteContext(
-                                config,
-                                JSON.DEFAULT_GENERATE_FEATURE,
-                                features
-                        )
-                )
-        );
+        this(JSONWriter.of(JSON.createWriteContext(config, JSON.DEFAULT_GENERATE_FEATURE, features)));
         this.config = config;
     }
 
@@ -61,206 +49,107 @@ public class SerializeWriter
     }
 
     public void writeNull() {
-        this.raw.writeNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeNull(SerializerFeature feature) {
-        this.raw.writeNull();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeString(String text) {
-        this.raw.writeString(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void write(String text) {
-        this.raw.writeRaw(text);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<PropertyFilter> getPropertyFilters() {
-        return propertyFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<ValueFilter> getValueFilters() {
-        return valueFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<NameFilter> getNameFilters() {
-        return nameFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<BeforeFilter> getBeforeFilters() {
-        return beforeFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<AfterFilter> getAfterFilters() {
-        return afterFilters;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    class ListWrapper<T>
-            extends ArrayList<T> {
+    class ListWrapper<T> extends ArrayList<T> {
+
         @Override
         public boolean add(T filter) {
-            JSONWriter.Context context = raw.getContext();
-
-            if (filter instanceof PropertyFilter) {
-                context.setPropertyFilter((PropertyFilter) filter);
-            }
-
-            if (filter instanceof ValueFilter) {
-                context.setValueFilter((ValueFilter) filter);
-            }
-
-            if (filter instanceof NameFilter) {
-                context.setNameFilter((NameFilter) filter);
-            }
-
-            if (filter instanceof PropertyPreFilter) {
-                context.setPropertyPreFilter((PropertyPreFilter) filter);
-            }
-
-            if (filter instanceof BeforeFilter) {
-                context.setBeforeFilter((BeforeFilter) filter);
-            }
-
-            if (filter instanceof AfterFilter) {
-                context.setAfterFilter((AfterFilter) filter);
-            }
-
-            if (filter instanceof LabelFilter) {
-                context.setLabelFilter((LabelFilter) filter);
-            }
-
-            return super.add(filter);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     public void write(int c) {
-        raw.writeRaw((char) c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void write(char c) {
-        raw.writeRaw(c);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeInt(int i) {
-        raw.writeInt32(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeLong(long i) {
-        raw.writeInt64(i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeFieldName(String key) {
-        raw.writeName(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return raw.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] toBytes(Charset charset) {
-        return raw.getBytes(charset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public byte[] toBytes(String charsetName) {
-        return raw.getBytes(Charset.forName(charsetName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void close() {
-        raw.close();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeTo(Writer out) throws IOException {
-        raw.flushTo(out);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isEnabled(SerializerFeature feature) {
-        JSONWriter.Feature rawFeature = null;
-        switch (feature) {
-            case BeanToArray:
-                rawFeature = JSONWriter.Feature.BeanToArray;
-                break;
-            case WriteMapNullValue:
-                rawFeature = JSONWriter.Feature.WriteMapNullValue;
-                break;
-            case WriteEnumUsingToString:
-                rawFeature = JSONWriter.Feature.WriteEnumUsingToString;
-                break;
-            case WriteEnumUsingName:
-                rawFeature = JSONWriter.Feature.WriteEnumsUsingName;
-                break;
-            case WriteNullListAsEmpty:
-                rawFeature = JSONWriter.Feature.WriteNullListAsEmpty;
-                break;
-            case WriteNullStringAsEmpty:
-                rawFeature = JSONWriter.Feature.WriteNullStringAsEmpty;
-                break;
-            case WriteNullNumberAsZero:
-                rawFeature = JSONWriter.Feature.WriteNullNumberAsZero;
-                break;
-            case WriteNullBooleanAsFalse:
-                rawFeature = JSONWriter.Feature.WriteNullBooleanAsFalse;
-                break;
-            case WriteClassName:
-                rawFeature = JSONWriter.Feature.WriteClassName;
-                break;
-            case NotWriteRootClassName:
-                rawFeature = JSONWriter.Feature.NotWriteRootClassName;
-                break;
-            case WriteNonStringKeyAsString:
-                rawFeature = JSONWriter.Feature.WriteNonStringKeyAsString;
-                break;
-            case NotWriteDefaultValue:
-                rawFeature = JSONWriter.Feature.NotWriteDefaultValue;
-                break;
-            case BrowserCompatible:
-                rawFeature = JSONWriter.Feature.BrowserCompatible;
-                break;
-            case BrowserSecure:
-                rawFeature = JSONWriter.Feature.BrowserSecure;
-                break;
-            case IgnoreNonFieldGetter:
-                rawFeature = JSONWriter.Feature.IgnoreNonFieldGetter;
-                break;
-            case WriteNonStringValueAsString:
-                rawFeature = JSONWriter.Feature.WriteNonStringValueAsString;
-                break;
-            case IgnoreErrorGetter:
-                rawFeature = JSONWriter.Feature.IgnoreErrorGetter;
-                break;
-            case WriteBigDecimalAsPlain:
-                rawFeature = JSONWriter.Feature.WriteBigDecimalAsPlain;
-                break;
-            default:
-                break;
-        }
-
-        if (rawFeature != null) {
-            return raw.isEnabled(rawFeature);
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SerializeWriter append(char c) {
-        raw.writeRaw(c);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONWriter getJSONWriter() {
-        return raw;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SerializeWriter append(CharSequence csq) {
-        String s = (csq == null ? "null" : csq.toString());
-        raw.writeRaw(s);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SerializeWriter append(CharSequence csq, int start, int end) {
-        String s = (csq == null ? "null" : csq).subSequence(start, end).toString();
-        raw.writeRaw(s);
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

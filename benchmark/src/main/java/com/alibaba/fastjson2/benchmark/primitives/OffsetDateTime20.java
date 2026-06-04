@@ -12,12 +12,13 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class OffsetDateTime20 {
+
     static ObjectMapper mapper = new ObjectMapper();
+
     static OffsetDateTime20Field object = new OffsetDateTime20Field();
 
     public OffsetDateTime20() {
@@ -32,36 +33,20 @@ public class OffsetDateTime20 {
 
     @Benchmark
     public void fastjson2(Blackhole bh) {
-        String str = JSON.toJSONString(object);
-        bh.consume(
-                JSON.parseObject(str, OffsetDateTime20Field.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fastjson2_jsonb(Blackhole bh) {
-        byte[] jsonbBytes = JSONB.toBytes(object);
-        bh.consume(
-                JSONB.parseObject(jsonbBytes, OffsetDateTime20Field.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void jackson(Blackhole bh) throws Exception {
-        String str = mapper.writeValueAsString(object);
-        bh.consume(
-                mapper.readValue(str, OffsetDateTime20Field.class)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(OffsetDateTime20.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

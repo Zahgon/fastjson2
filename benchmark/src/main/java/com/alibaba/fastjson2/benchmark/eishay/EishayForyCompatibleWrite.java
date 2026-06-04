@@ -12,39 +12,24 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.util.concurrent.TimeUnit;
 
 public class EishayForyCompatibleWrite {
+
     static MediaContent mc;
 
-    static JSONWriter.Feature[] features = {
-            JSONWriter.Feature.WriteClassName,
-            JSONWriter.Feature.IgnoreNoneSerializable,
-            JSONWriter.Feature.FieldBased,
-            JSONWriter.Feature.ReferenceDetection,
-            JSONWriter.Feature.WriteNulls,
-            JSONWriter.Feature.NotWriteDefaultValue,
-            JSONWriter.Feature.NotWriteHashMapArrayListClassName
-    };
-    static JSONWriter.Context context = new JSONWriter.Context(
-            JSONFactory.getDefaultObjectWriterProvider(), features
-    );
+    static JSONWriter.Feature[] features = { JSONWriter.Feature.WriteClassName, JSONWriter.Feature.IgnoreNoneSerializable, JSONWriter.Feature.FieldBased, JSONWriter.Feature.ReferenceDetection, JSONWriter.Feature.WriteNulls, JSONWriter.Feature.NotWriteDefaultValue, JSONWriter.Feature.NotWriteHashMapArrayListClassName };
 
-    static ThreadSafeFory foryCompatible = Fory.builder()
-            .withLanguage(org.apache.fory.config.Language.JAVA)
-            .withRefTracking(true)
-            .requireClassRegistration(false)
-            .withCompatibleMode(org.apache.fory.config.CompatibleMode.COMPATIBLE)
-            .buildThreadSafeFory();
+    static JSONWriter.Context context = new JSONWriter.Context(JSONFactory.getDefaultObjectWriterProvider(), features);
+
+    static ThreadSafeFory foryCompatible = Fory.builder().withLanguage(org.apache.fory.config.Language.JAVA).withRefTracking(true).requireClassRegistration(false).withCompatibleMode(org.apache.fory.config.CompatibleMode.COMPATIBLE).buildThreadSafeFory();
 
     static {
         try {
             InputStream is = EishayForyCompatibleWrite.class.getClassLoader().getResourceAsStream("data/eishay.json");
             String str = IOUtils.toString(is, "UTF-8");
-            mc = JSONReader.of(str)
-                    .read(MediaContent.class);
+            mc = JSONReader.of(str).read(MediaContent.class);
         } catch (Throwable ex) {
             ex.printStackTrace();
         }
@@ -52,34 +37,23 @@ public class EishayForyCompatibleWrite {
 
     @Benchmark
     public void jsonb(Blackhole bh) {
-        byte[] bytes = JSONB.toBytes(mc, context);
-        bh.consume(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int jsonbSize() {
-        return JSONB.toBytes(mc, context).length;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void fory(Blackhole bh) {
-        byte[] bytes = foryCompatible.serialize(mc);
-        bh.consume(bytes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int forySize() {
-        return foryCompatible.serialize(mc).length;
-//        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(EishayForyCompatibleWrite.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .threads(16)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

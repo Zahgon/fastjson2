@@ -1,13 +1,13 @@
 package com.alibaba.fastjson2.filter;
 
 import com.alibaba.fastjson2.codec.FieldInfo;
-
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
 
 public class BeanContext {
+
     private final Class beanClass;
 
     private final Method method;
@@ -19,22 +19,14 @@ public class BeanContext {
     private final String label;
 
     private final Class fieldClass;
+
     private final Type fieldType;
 
     private final long features;
 
     private final String format;
 
-    public BeanContext(
-            Class beanClass,
-            Method method,
-            Field field,
-            String name,
-            String label,
-            Class fieldClass,
-            Type fieldType,
-            long features,
-            String format) {
+    public BeanContext(Class beanClass, Method method, Field field, String name, String label, Class fieldClass, Type fieldType, long features, String format) {
         this.beanClass = beanClass;
         this.method = method;
         this.field = field;
@@ -47,55 +39,46 @@ public class BeanContext {
     }
 
     public Class<?> getBeanClass() {
-        return beanClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Method getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Field getField() {
-        return field;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLabel() {
-        return label;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Class<?> getFieldClass() {
-        return fieldClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Type getFieldType() {
-        return fieldType;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public long getFeatures() {
-        return features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isJsonDirect() {
-        return (features & FieldInfo.RAW_VALUE_MASK) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <T extends Annotation> T getAnnotation(Class<T> annotationClass) {
-        T annotation = null;
-        if (method != null) {
-            annotation = method.getAnnotation(annotationClass);
-        }
-
-        if (annotation == null && field != null) {
-            annotation = field.getAnnotation(annotationClass);
-        }
-
-        return annotation;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFormat() {
-        return format;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -36,6 +36,7 @@ package com.alibaba.fastjson2.internal.asm;
  * @author Eric Bruneton
  */
 public class Label {
+
     /**
      * A flag indicating that a label is only used for debug attributes. Such a label is not the start
      * of a basic block, the target of a jump instruction, or an exception handler. It can be safely
@@ -159,7 +160,6 @@ public class Label {
     // -----------------------------------------------------------------------------------------------
     // Constructor and accessors
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Constructs a new label.
      */
@@ -168,13 +168,12 @@ public class Label {
     }
 
     final Label getCanonicalInstance() {
-        return frame == null ? this : frame.owner;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -----------------------------------------------------------------------------------------------
     // Methods to compute offsets and to manage forward references
     // -----------------------------------------------------------------------------------------------
-
     /**
      * Puts a reference to this label in the bytecode of a method. If the bytecode offset of the label
      * is known, the relative bytecode offset between the label and the instruction referencing it is
@@ -186,23 +185,8 @@ public class Label {
      *                                 reference to be appended.
      * @param wideReference            whether the reference must be stored in 4 bytes (instead of 2 bytes).
      */
-    final void put(
-            final ByteVector code, final int sourceInsnBytecodeOffset, final boolean wideReference) {
-        if ((flags & FLAG_RESOLVED) == 0) {
-            if (wideReference) {
-                addForwardReference(sourceInsnBytecodeOffset, FORWARD_REFERENCE_TYPE_WIDE, code.length);
-                code.putInt(-1);
-            } else {
-                addForwardReference(sourceInsnBytecodeOffset, FORWARD_REFERENCE_TYPE_SHORT, code.length);
-                code.putShort(-1);
-            }
-        } else {
-            if (wideReference) {
-                code.putInt(bytecodeOffset - sourceInsnBytecodeOffset);
-            } else {
-                code.putShort(bytecodeOffset - sourceInsnBytecodeOffset);
-            }
-        }
+    final void put(final ByteVector code, final int sourceInsnBytecodeOffset, final boolean wideReference) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,8 +201,7 @@ public class Label {
      * @param referenceHandle          the offset in the bytecode where the forward reference value must be
      *                                 stored.
      */
-    private void addForwardReference(
-            final int sourceInsnBytecodeOffset, final int referenceType, final int referenceHandle) {
+    private void addForwardReference(final int sourceInsnBytecodeOffset, final int referenceType, final int referenceHandle) {
         if (forwardReferences == null) {
             forwardReferences = new int[FORWARD_REFERENCES_CAPACITY_INCREMENT];
         }
@@ -248,40 +231,6 @@ public class Label {
      * bytes instead of 2), in ClassReader.
      */
     final boolean resolve(final byte[] code, final int bytecodeOffset) {
-        this.flags |= FLAG_RESOLVED;
-        this.bytecodeOffset = bytecodeOffset;
-        if (forwardReferences == null) {
-            return false;
-        }
-        boolean hasAsmInstructions = false;
-        for (int i = forwardReferences[0]; i > 0; i -= 2) {
-            final int sourceInsnBytecodeOffset = forwardReferences[i - 1];
-            final int reference = forwardReferences[i];
-            final int relativeOffset = bytecodeOffset - sourceInsnBytecodeOffset;
-            int handle = reference & FORWARD_REFERENCE_HANDLE_MASK;
-            if ((reference & FORWARD_REFERENCE_TYPE_MASK) == FORWARD_REFERENCE_TYPE_SHORT) {
-                if (relativeOffset < Short.MIN_VALUE || relativeOffset > Short.MAX_VALUE) {
-                    // Change the opcode of the jump instruction, in order to be able to find it later in
-                    // ClassReader. These ASM specific opcodes are similar to jump instruction opcodes, except
-                    // that the 2 bytes offset is unsigned (and can therefore represent values from 0 to
-                    // 65535, which is sufficient since the size of a method is limited to 65535 bytes).
-                    int opcode = code[sourceInsnBytecodeOffset] & 0xFF;
-                    if (opcode < Opcodes.IFNULL) {
-                        // Change IFEQ ... JSR to ASM_IFEQ ... ASM_JSR.
-                        code[sourceInsnBytecodeOffset] = (byte) (opcode + Constants.ASM_OPCODE_DELTA);
-                    } else {
-                        // Change IFNULL and IFNONNULL to ASM_IFNULL and ASM_IFNONNULL.
-                        code[sourceInsnBytecodeOffset] = (byte) (opcode + Constants.ASM_IFNULL_OPCODE_DELTA);
-                    }
-                    hasAsmInstructions = true;
-                }
-            } else {
-                code[handle++] = (byte) (relativeOffset >>> 24);
-                code[handle++] = (byte) (relativeOffset >>> 16);
-            }
-            code[handle++] = (byte) (relativeOffset >>> 8);
-            code[handle] = (byte) relativeOffset;
-        }
-        return hasAsmInstructions;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

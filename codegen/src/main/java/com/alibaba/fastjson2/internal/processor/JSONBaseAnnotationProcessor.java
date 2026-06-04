@@ -3,33 +3,24 @@ package com.alibaba.fastjson2.internal.processor;
 import javax.annotation.processing.*;
 import javax.lang.model.SourceVersion;
 import javax.lang.model.element.TypeElement;
-
 import java.lang.reflect.Method;
 import java.util.Set;
-
 import static com.alibaba.fastjson2.internal.processor.CodeGenUtils.JVM_VERSION;
 import static com.alibaba.fastjson2.internal.processor.JavacTreeUtils.unwrapProcessingEnv;
 import static com.alibaba.fastjson2.util.JDKUtils.UNSAFE;
 
 @SupportedSourceVersion(SourceVersion.RELEASE_8)
-@SupportedAnnotationTypes({
-        "com.alibaba.fastjson2.annotation.JSONCompiled",
-        "com.alibaba.fastjson2.annotation.JSONBuilder",
-        "com.alibaba.fastjson2.annotation.JSONCreator",
-        "com.alibaba.fastjson2.annotation.JSONField",
-        "com.alibaba.fastjson2.annotation.JSONType"
-})
-public class JSONBaseAnnotationProcessor
-        extends AbstractProcessor {
+@SupportedAnnotationTypes({ "com.alibaba.fastjson2.annotation.JSONCompiled", "com.alibaba.fastjson2.annotation.JSONBuilder", "com.alibaba.fastjson2.annotation.JSONCreator", "com.alibaba.fastjson2.annotation.JSONField", "com.alibaba.fastjson2.annotation.JSONType" })
+public class JSONBaseAnnotationProcessor extends AbstractProcessor {
+
     @Override
     public synchronized void init(ProcessingEnvironment processingEnv) {
-        addOpensSinceJava9();
-        super.init(unwrapProcessingEnv(processingEnv));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static void addOpensSinceJava9() {
@@ -42,19 +33,7 @@ public class JSONBaseAnnotationProcessor
             }
             Object jdkCompilerModule = getJdkCompilerModule();
             Object ownModule = getOwnModule();
-            String[] allPkgs = {
-                    "com.sun.tools.javac.api",
-                    "com.sun.tools.javac.code",
-                    "com.sun.tools.javac.comp",
-                    "com.sun.tools.javac.file",
-                    "com.sun.tools.javac.main",
-                    "com.sun.tools.javac.model",
-                    "com.sun.tools.javac.parser",
-                    "com.sun.tools.javac.processing",
-                    "com.sun.tools.javac.tree",
-                    "com.sun.tools.javac.util"
-            };
-
+            String[] allPkgs = { "com.sun.tools.javac.api", "com.sun.tools.javac.code", "com.sun.tools.javac.comp", "com.sun.tools.javac.file", "com.sun.tools.javac.main", "com.sun.tools.javac.model", "com.sun.tools.javac.parser", "com.sun.tools.javac.processing", "com.sun.tools.javac.tree", "com.sun.tools.javac.util" };
             try {
                 Method m = cModule.getDeclaredMethod("implAddOpens", String.class, cModule);
                 long firstFieldOffset = UNSAFE.objectFieldOffset(Parent.class.getDeclaredField("first"));
@@ -93,6 +72,7 @@ public class JSONBaseAnnotationProcessor
     }
 
     private static class Parent {
+
         boolean first;
     }
 }

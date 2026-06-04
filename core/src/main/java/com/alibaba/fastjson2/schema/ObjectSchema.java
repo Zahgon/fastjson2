@@ -6,39 +6,56 @@ import com.alibaba.fastjson2.util.Fnv;
 import com.alibaba.fastjson2.writer.FieldWriter;
 import com.alibaba.fastjson2.writer.ObjectWriter;
 import com.alibaba.fastjson2.writer.ObjectWriterAdapter;
-
 import java.util.*;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
-public final class ObjectSchema
-        extends JSONSchema {
+public final class ObjectSchema extends JSONSchema {
+
     final boolean typed;
+
     final Map<String, JSONSchema> definitions;
+
     final Map<String, JSONSchema> defs;
+
     final Map<String, JSONSchema> properties;
+
     final Set<String> required;
+
     final boolean additionalProperties;
+
     final JSONSchema additionalPropertySchema;
+
     final long[] requiredHashCode;
 
     final PatternProperty[] patternProperties;
+
     final JSONSchema propertyNames;
+
     final int minProperties;
+
     final int maxProperties;
 
     final Map<String, String[]> dependentRequired;
+
     final Map<Long, long[]> dependentRequiredHashCodes;
 
     final Map<String, JSONSchema> dependentSchemas;
+
     final Map<Long, JSONSchema> dependentSchemasHashMapping;
 
     final JSONSchema ifSchema;
+
     final JSONSchema thenSchema;
+
     final JSONSchema elseSchema;
+
     final AllOf allOf;
+
     final AnyOf anyOf;
+
     final OneOf oneOf;
+
     final boolean encoded;
 
     transient List<UnresolvedReference.ResolveTask> resolveTasks;
@@ -49,13 +66,11 @@ public final class ObjectSchema
 
     public ObjectSchema(JSONObject input, JSONSchema root) {
         super(input);
-
         this.typed = "object".equalsIgnoreCase(input.getString("type"));
         this.properties = new LinkedHashMap<>();
         this.definitions = new LinkedHashMap<>();
         this.defs = new LinkedHashMap<>();
         this.encoded = input.getBooleanValue("encoded", false);
-
         JSONObject definitions = input.getJSONObject("definitions");
         if (definitions != null) {
             for (Map.Entry<String, Object> entry : definitions.entrySet()) {
@@ -65,7 +80,6 @@ public final class ObjectSchema
                 this.definitions.put(entryKey, schema);
             }
         }
-
         JSONObject defs = input.getJSONObject("$defs");
         if (defs != null) {
             for (Map.Entry<String, Object> entry : defs.entrySet()) {
@@ -80,7 +94,6 @@ public final class ObjectSchema
                 }
             }
         }
-
         JSONObject properties = input.getJSONObject("properties");
         if (properties != null) {
             for (Map.Entry<String, Object> entry : properties.entrySet()) {
@@ -97,18 +110,15 @@ public final class ObjectSchema
                 this.properties.put(entryKey, schema);
                 if (schema instanceof UnresolvedReference) {
                     String refName = ((UnresolvedReference) schema).refName;
-                    UnresolvedReference.PropertyResolveTask task
-                            = new UnresolvedReference.PropertyResolveTask(this.properties, entryKey, refName);
+                    UnresolvedReference.PropertyResolveTask task = new UnresolvedReference.PropertyResolveTask(this.properties, entryKey, refName);
                     JSONSchema resolveRoot = root == null ? this : root;
                     resolveRoot.addResolveTask(task);
                 }
             }
         }
-
         JSONObject patternProperties = input.getJSONObject("patternProperties");
         if (patternProperties != null) {
             this.patternProperties = new PatternProperty[patternProperties.size()];
-
             int index = 0;
             for (Map.Entry<String, Object> entry : patternProperties.entrySet()) {
                 String entryKey = entry.getKey();
@@ -119,13 +129,11 @@ public final class ObjectSchema
                 } else {
                     schema = JSONSchema.of((JSONObject) entryValue, root == null ? this : root);
                 }
-
                 this.patternProperties[index++] = new PatternProperty(Pattern.compile(entryKey), schema);
             }
         } else {
             this.patternProperties = new PatternProperty[0];
         }
-
         JSONArray required = input.getJSONArray("required");
         if (required == null || required.isEmpty()) {
             this.required = Collections.emptySet();
@@ -133,9 +141,7 @@ public final class ObjectSchema
         } else {
             this.required = new LinkedHashSet<>(required.size());
             for (int i = 0; i < required.size(); i++) {
-                this.required.add(
-                        required.getString(i)
-                );
+                this.required.add(required.getString(i));
             }
             this.requiredHashCode = new long[this.required.size()];
             int i = 0;
@@ -143,7 +149,6 @@ public final class ObjectSchema
                 this.requiredHashCode[i++] = Fnv.hashCode64(item);
             }
         }
-
         Object additionalProperties = input.get("additionalProperties");
         if (additionalProperties instanceof Boolean) {
             this.additionalPropertySchema = null;
@@ -157,7 +162,6 @@ public final class ObjectSchema
                 this.additionalProperties = true;
             }
         }
-
         Object propertyNames = input.get("propertyNames");
         if (propertyNames == null) {
             this.propertyNames = null;
@@ -166,10 +170,8 @@ public final class ObjectSchema
         } else {
             this.propertyNames = new StringSchema((JSONObject) propertyNames);
         }
-
         this.minProperties = input.getIntValue("minProperties", -1);
         this.maxProperties = input.getIntValue("maxProperties", -1);
-
         JSONObject dependentRequired = input.getJSONObject("dependentRequired");
         if (dependentRequired != null && !dependentRequired.isEmpty()) {
             this.dependentRequired = new LinkedHashMap<>(dependentRequired.size(), 1F);
@@ -188,7 +190,6 @@ public final class ObjectSchema
             this.dependentRequired = null;
             this.dependentRequiredHashCodes = null;
         }
-
         JSONObject dependentSchemas = input.getJSONObject("dependentSchemas");
         if (dependentSchemas != null && !dependentSchemas.isEmpty()) {
             this.dependentSchemas = new LinkedHashMap<>(dependentSchemas.size(), 1F);
@@ -203,11 +204,9 @@ public final class ObjectSchema
             this.dependentSchemas = null;
             this.dependentSchemasHashMapping = null;
         }
-
         this.ifSchema = input.getObject("if", JSONSchema::of);
         this.elseSchema = input.getObject("else", JSONSchema::of);
         this.thenSchema = input.getObject("then", JSONSchema::of);
-
         allOf = allOf(input, null);
         anyOf = anyOf(input, null);
         oneOf = oneOf(input, null);
@@ -215,382 +214,39 @@ public final class ObjectSchema
 
     @Override
     void addResolveTask(UnresolvedReference.ResolveTask task) {
-        if (resolveTasks == null) {
-            resolveTasks = new ArrayList<>();
-        }
-        resolveTasks.add(task);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Type getType() {
-        return Type.Object;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ValidateResult validate(Map map) {
-        for (String item : required) {
-            if (!map.containsKey(item)) {
-                return new ValidateResult(false, "required %s", item);
-            }
-        }
-
-        for (Map.Entry<String, JSONSchema> entry : properties.entrySet()) {
-            String key = entry.getKey();
-            JSONSchema schema = entry.getValue();
-
-            Object propertyValue = map.get(key);
-            if (propertyValue == null && !map.containsKey(key)) {
-                continue;
-            }
-
-            ValidateResult result = schema.validate(propertyValue);
-            if (!result.isSuccess()) {
-                return new ValidateResult(result, "property %s invalid", key);
-            }
-        }
-
-        for (PatternProperty patternProperty : patternProperties) {
-            for (Map.Entry entry : (Iterable<Map.Entry>) map.entrySet()) {
-                Object entryKey = entry.getKey();
-                if (entryKey instanceof String) {
-                    String strKey = (String) entryKey;
-                    if (patternProperty.pattern.matcher(strKey).find()) {
-                        ValidateResult result = patternProperty.schema.validate(entry.getValue());
-                        if (!result.isSuccess()) {
-                            return result;
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!additionalProperties) {
-            for_:
-            for (Map.Entry entry : (Set<Map.Entry>) map.entrySet()) {
-                Object key = entry.getKey();
-
-                if (properties.containsKey(key)) {
-                    continue;
-                }
-
-                for (PatternProperty patternProperty : patternProperties) {
-                    if (key instanceof String) {
-                        String strKey = (String) key;
-                        if (patternProperty.pattern.matcher(strKey).find()) {
-                            continue for_;
-                        }
-                    }
-                }
-
-                if (additionalPropertySchema != null) {
-                    ValidateResult result = additionalPropertySchema.validate(entry.getValue());
-                    if (!result.isSuccess()) {
-                        return result;
-                    }
-                    continue;
-                }
-
-                return new ValidateResult(false, "add additionalProperties %s", key);
-            }
-        }
-
-        if (propertyNames != null) {
-            for (Object key : map.keySet()) {
-                ValidateResult result = propertyNames.validate(key);
-                if (!result.isSuccess()) {
-                    return FAIL_PROPERTY_NAME;
-                }
-            }
-        }
-
-        if (minProperties >= 0) {
-            if (map.size() < minProperties) {
-                return new ValidateResult(false, "minProperties not match, expect %s, but %s", minProperties, map.size());
-            }
-        }
-
-        if (maxProperties >= 0) {
-            if (map.size() > maxProperties) {
-                return new ValidateResult(false, "maxProperties not match, expect %s, but %s", maxProperties, map.size());
-            }
-        }
-
-        if (dependentRequired != null) {
-            for (Map.Entry<String, String[]> entry : dependentRequired.entrySet()) {
-                String key = entry.getKey();
-                Object value = map.get(key);
-                if (value != null) {
-                    String[] dependentRequiredProperties = entry.getValue();
-                    for (String dependentRequiredProperty : dependentRequiredProperties) {
-                        if (!map.containsKey(dependentRequiredProperty)) {
-                            return new ValidateResult(false, "property %s, dependentRequired property %s", key, dependentRequiredProperty);
-                        }
-                    }
-                }
-            }
-        }
-
-        if (dependentSchemas != null) {
-            for (Map.Entry<String, JSONSchema> entry : dependentSchemas.entrySet()) {
-                String key = entry.getKey();
-                Object fieldValue = map.get(key);
-                if (fieldValue == null) {
-                    continue;
-                }
-
-                JSONSchema schema = entry.getValue();
-                ValidateResult result = schema.validate(map);
-                if (!result.isSuccess()) {
-                    return result;
-                }
-            }
-        }
-
-        if (ifSchema != null) {
-            ValidateResult ifResult = ifSchema.validate(map);
-            if (ifResult == SUCCESS) {
-                if (thenSchema != null) {
-                    ValidateResult thenResult = thenSchema.validate(map);
-                    if (!thenResult.isSuccess()) {
-                        return thenResult;
-                    }
-                }
-            } else {
-                if (elseSchema != null) {
-                    ValidateResult elseResult = elseSchema.validate(map);
-                    if (!elseResult.isSuccess()) {
-                        return elseResult;
-                    }
-                }
-            }
-        }
-
-        if (allOf != null) {
-            ValidateResult result = allOf.validate(map);
-            if (!result.isSuccess()) {
-                return result;
-            }
-        }
-
-        if (anyOf != null) {
-            ValidateResult result = anyOf.validate(map);
-            if (!result.isSuccess()) {
-                return result;
-            }
-        }
-
-        if (oneOf != null) {
-            ValidateResult result = oneOf.validate(map);
-            if (!result.isSuccess()) {
-                return result;
-            }
-        }
-
-        return SUCCESS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected ValidateResult validateInternal(Object value) {
-        if (value == null) {
-            return typed ? FAIL_INPUT_NULL : SUCCESS;
-        }
-
-        if (encoded) {
-            if (value instanceof String) {
-                try {
-                    value = JSON.parseObject((String) value);
-                } catch (JSONException e) {
-                    return FAIL_INPUT_NOT_ENCODED;
-                }
-            } else {
-                return FAIL_INPUT_NOT_ENCODED;
-            }
-        }
-
-        if (value instanceof Map) {
-            return validate((Map) value);
-        }
-
-        Class valueClass = value.getClass();
-        ObjectWriter objectWriter = JSONFactory.getDefaultObjectWriterProvider().getObjectWriter(valueClass);
-
-        if (!(objectWriter instanceof ObjectWriterAdapter)) {
-            return typed ? new ValidateResult(false, "expect type %s, but %s", Type.Object, valueClass) : SUCCESS;
-        }
-
-        for (int i = 0; i < this.requiredHashCode.length; i++) {
-            long nameHash = requiredHashCode[i];
-            FieldWriter fieldWriter = objectWriter.getFieldWriter(nameHash);
-
-            Object fieldValue = null;
-            if (fieldWriter != null) {
-                fieldValue = fieldWriter.getFieldValue(value);
-            }
-
-            if (fieldValue == null) {
-                String fieldName = null;
-                int j = 0;
-                for (String itemName : this.required) {
-                    if (j == i) {
-                        fieldName = itemName;
-                    }
-                    j++;
-                }
-                return new ValidateResult(false, "required property %s", fieldName);
-            }
-        }
-
-        for (Map.Entry<String, JSONSchema> entry : properties.entrySet()) {
-            String key = entry.getKey();
-            long keyHash = Fnv.hashCode64(key);
-
-            JSONSchema schema = entry.getValue();
-
-            FieldWriter fieldWriter = objectWriter.getFieldWriter(keyHash);
-            if (fieldWriter != null) {
-                Object propertyValue = fieldWriter.getFieldValue(value);
-                if (propertyValue == null) {
-                    continue;
-                }
-
-                ValidateResult result = schema.validate(propertyValue);
-                if (!result.isSuccess()) {
-                    return result;
-                }
-            }
-        }
-
-        if (minProperties >= 0 || maxProperties >= 0) {
-            int fieldValueCount = 0;
-            List<FieldWriter> fieldWriters = objectWriter.getFieldWriters();
-            for (FieldWriter fieldWriter : fieldWriters) {
-                Object fieldValue = fieldWriter.getFieldValue(value);
-                if (fieldValue != null) {
-                    fieldValueCount++;
-                }
-            }
-
-            if (minProperties >= 0) {
-                if (fieldValueCount < minProperties) {
-                    return new ValidateResult(false, "minProperties not match, expect %s, but %s", minProperties, fieldValueCount);
-                }
-            }
-
-            if (maxProperties >= 0) {
-                if (fieldValueCount > maxProperties) {
-                    return new ValidateResult(false, "maxProperties not match, expect %s, but %s", maxProperties, fieldValueCount);
-                }
-            }
-        }
-
-        if (dependentRequiredHashCodes != null) {
-            int propertyIndex = 0;
-            for (Map.Entry<Long, long[]> entry : dependentRequiredHashCodes.entrySet()) {
-                Long keyHash = entry.getKey();
-                long[] dependentRequiredProperties = entry.getValue();
-
-                FieldWriter fieldWriter = objectWriter.getFieldWriter(keyHash);
-                Object fieldValue = fieldWriter.getFieldValue(value);
-                if (fieldValue == null) {
-                    propertyIndex++;
-                    continue;
-                }
-
-                for (int requiredIndex = 0; requiredIndex < dependentRequiredProperties.length; requiredIndex++) {
-                    long dependentRequiredHash = dependentRequiredProperties[requiredIndex];
-                    FieldWriter dependentFieldWriter = objectWriter.getFieldWriter(dependentRequiredHash);
-
-                    if (dependentFieldWriter == null || dependentFieldWriter.getFieldValue(value) == null) {
-                        int i = 0;
-                        String property = null, dependentRequiredProperty = null;
-                        for (Iterator<Map.Entry<String, String[]>> it = this.dependentRequired.entrySet().iterator(); it.hasNext(); ++i) {
-                            if (propertyIndex == i) {
-                                Map.Entry<String, String[]> dependentRequiredEntry = it.next();
-                                property = dependentRequiredEntry.getKey();
-                                dependentRequiredProperty = dependentRequiredEntry.getValue()[requiredIndex];
-                            }
-                        }
-                        return new ValidateResult(false, "property %s, dependentRequired property %s", property, dependentRequiredProperty);
-                    }
-                }
-
-                propertyIndex++;
-            }
-        }
-
-        if (dependentSchemasHashMapping != null) {
-            for (Map.Entry<Long, JSONSchema> entry : dependentSchemasHashMapping.entrySet()) {
-                Long keyHash = entry.getKey();
-
-                FieldWriter fieldWriter = objectWriter.getFieldWriter(keyHash);
-                if (fieldWriter == null || fieldWriter.getFieldValue(value) == null) {
-                    continue;
-                }
-
-                JSONSchema schema = entry.getValue();
-                ValidateResult result = schema.validate(value);
-                if (!result.isSuccess()) {
-                    return result;
-                }
-            }
-        }
-
-        if (ifSchema != null) {
-            ValidateResult ifResult = ifSchema.validate(value);
-            if (ifResult.isSuccess()) {
-                if (thenSchema != null) {
-                    ValidateResult thenResult = thenSchema.validate(value);
-                    if (!thenResult.isSuccess()) {
-                        return thenResult;
-                    }
-                }
-            } else {
-                if (elseSchema != null) {
-                    ValidateResult elseResult = elseSchema.validate(value);
-                    if (!elseResult.isSuccess()) {
-                        return elseResult;
-                    }
-                }
-            }
-        }
-
-        if (allOf != null) {
-            ValidateResult result = allOf.validate(value);
-            if (!result.isSuccess()) {
-                return result;
-            }
-        }
-
-        if (anyOf != null) {
-            ValidateResult result = anyOf.validate(value);
-            if (!result.isSuccess()) {
-                return result;
-            }
-        }
-
-        if (oneOf != null) {
-            ValidateResult result = oneOf.validate(value);
-            if (!result.isSuccess()) {
-                return result;
-            }
-        }
-
-        return SUCCESS;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, JSONSchema> getProperties() {
-        return properties;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONSchema getProperty(String key) {
-        return properties.get(key);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Set<String> getRequired() {
-        return required;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static final class PatternProperty {
+
         final Pattern pattern;
+
         final JSONSchema schema;
 
         public PatternProperty(Pattern pattern, JSONSchema schema) {
@@ -601,88 +257,14 @@ public final class ObjectSchema
 
     @JSONField(value = true)
     public JSONObject toJSONObject() {
-        JSONObject object = new JSONObject();
-
-        object.put("type", "object");
-
-        if (title != null) {
-            object.put("title", title);
-        }
-
-        if (description != null) {
-            object.put("description", description);
-        }
-
-        if (!definitions.isEmpty()) {
-            object.put("definitions", definitions);
-        }
-
-        if (!defs.isEmpty()) {
-            object.put("defs", defs);
-        }
-
-        if (!properties.isEmpty()) {
-            object.put("properties", properties);
-        }
-
-        if (!required.isEmpty()) {
-            object.put("required", required);
-        }
-
-        if (!additionalProperties) {
-            if (additionalPropertySchema != null) {
-                object.put("additionalProperties", additionalPropertySchema);
-            } else {
-                object.put("additionalProperties", additionalProperties);
-            }
-        }
-
-        if (patternProperties != null && patternProperties.length != 0) {
-            object.put("patternProperties", patternProperties);
-        }
-
-        if (propertyNames != null) {
-            object.put("propertyNames", propertyNames);
-        }
-
-        if (minProperties != -1) {
-            object.put("minProperties", minProperties);
-        }
-
-        if (maxProperties != -1) {
-            object.put("maxProperties", maxProperties);
-        }
-
-        if (dependentRequired != null && !dependentRequired.isEmpty()) {
-            object.put("dependentRequired", dependentRequired);
-        }
-
-        if (dependentSchemas != null && !dependentSchemas.isEmpty()) {
-            object.put("dependentSchemas", dependentSchemas);
-        }
-
-        if (ifSchema != null) {
-            object.put("if", ifSchema);
-        }
-
-        if (thenSchema != null) {
-            object.put("then", thenSchema);
-        }
-
-        if (elseSchema != null) {
-            object.put("else", elseSchema);
-        }
-
-        return injectIfPresent(object, allOf, anyOf, oneOf);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void accept(Predicate<JSONSchema> v) {
-        if (v.test(this)) {
-            this.properties.values().forEach(v::test);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JSONSchema getDefs(String def) {
-        return this.defs.get(def);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

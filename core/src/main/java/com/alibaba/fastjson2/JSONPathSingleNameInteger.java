@@ -1,8 +1,9 @@
 package com.alibaba.fastjson2;
 
-final class JSONPathSingleNameInteger
-        extends JSONPathTyped {
+final class JSONPathSingleNameInteger extends JSONPathTyped {
+
     final long nameHashCode;
+
     final String name;
 
     public JSONPathSingleNameInteger(JSONPathSingleName jsonPath) {
@@ -13,38 +14,6 @@ final class JSONPathSingleNameInteger
 
     @Override
     public Object extract(JSONReader jsonReader) {
-        if (jsonReader.jsonb) {
-            if (jsonReader.isObject()) {
-                jsonReader.nextIfObjectStart();
-                while (!jsonReader.nextIfObjectEnd()) {
-                    long nameHashCode = jsonReader.readFieldNameHashCode();
-                    if (nameHashCode == 0) {
-                        continue;
-                    }
-
-                    boolean match = nameHashCode == this.nameHashCode;
-                    if (!match && (!jsonReader.isObject()) && !jsonReader.isArray()) {
-                        jsonReader.skipValue();
-                        continue;
-                    }
-
-                    return jsonReader.readInt32();
-                }
-            }
-        } else if (jsonReader.nextIfObjectStart()) {
-            while (!jsonReader.nextIfObjectEnd()) {
-                long nameHashCode = jsonReader.readFieldNameHashCode();
-                boolean match = nameHashCode == this.nameHashCode;
-
-                if (!match) {
-                    jsonReader.skipValue();
-                    continue;
-                }
-
-                return jsonReader.readInt32();
-            }
-        }
-
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

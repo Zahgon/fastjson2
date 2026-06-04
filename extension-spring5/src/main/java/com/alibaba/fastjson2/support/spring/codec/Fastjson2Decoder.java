@@ -17,7 +17,6 @@ import org.springframework.lang.Nullable;
 import org.springframework.util.MimeType;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -29,8 +28,8 @@ import java.util.Map;
  * @author 张治保
  * @since 2025/8/6
  */
-public final class Fastjson2Decoder
-        extends AbstractDecoder<Object> {
+public final class Fastjson2Decoder extends AbstractDecoder<Object> {
+
     private final FastJsonConfig config;
 
     /**
@@ -47,56 +46,26 @@ public final class Fastjson2Decoder
      * @param mimeTypes the mime types to support
      */
     public Fastjson2Decoder(FastJsonConfig config, MimeType... mimeTypes) {
-        super(mimeTypes == null || mimeTypes.length == 0
-                ? new MimeType[]{MediaType.APPLICATION_JSON, new MediaType("application", "*+json")}
-                : mimeTypes);
+        super(mimeTypes == null || mimeTypes.length == 0 ? new MimeType[] { MediaType.APPLICATION_JSON, new MediaType("application", "*+json") } : mimeTypes);
         this.config = config;
     }
 
     @Override
     @NonNull
     public Flux<Object> decode(@NonNull Publisher<DataBuffer> inputStream, @NonNull ResolvableType elementType, @Nullable MimeType mimeType, @Nullable Map<String, Object> hints) {
-        return Flux.from(inputStream)
-                .mapNotNull(dataBuffer -> decode(dataBuffer, elementType, mimeType, hints));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @Nullable
     public Object decode(@NonNull DataBuffer buffer, @NonNull ResolvableType targetType, MimeType mimeType, Map<String, Object> hints) throws DecodingException {
-        try (ByteArrayOutputStream os = new ByteArrayOutputStream();
-                InputStream in = buffer.asInputStream()) {
-            byte[] buf = new byte[1 << 16];
-            for (; ; ) {
-                int len = in.read(buf);
-                if (len == -1) {
-                    break;
-                }
-                if (len > 0) {
-                    os.write(buf, 0, len);
-                }
-            }
-            Object value = JSON.parseObject(os.toByteArray(),
-                    targetType.getType(),
-                    this.config.getDateFormat(),
-                    this.config.getReaderFilters(),
-                    this.config.getReaderFeatures());
-            logValue(value, hints);
-            return value;
-        } catch (JSONException ex) {
-            throw new DecodingException("JSON parse error: " + ex.getMessage(), ex);
-        } catch (IOException ex) {
-            throw new DecodingException("I/O error while reading input message", ex);
-        } finally {
-            DataBufferUtils.release(buffer);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     @NonNull
-    public Mono<Object> decodeToMono(@NonNull Publisher<DataBuffer> inputStream, @NonNull ResolvableType elementType,
-                                     @Nullable MimeType mimeType, @Nullable Map<String, Object> hints) {
-        return DataBufferUtils.join(inputStream)
-                .flatMap(dataBuffer -> Mono.justOrEmpty(decode(dataBuffer, elementType, mimeType, hints)));
+    public Mono<Object> decodeToMono(@NonNull Publisher<DataBuffer> inputStream, @NonNull ResolvableType elementType, @Nullable MimeType mimeType, @Nullable Map<String, Object> hints) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void logValue(@Nullable Object value, @Nullable Map<String, Object> hints) {

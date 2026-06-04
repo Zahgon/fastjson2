@@ -12,19 +12,21 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.InputStream;
 import java.lang.reflect.Type;
 import java.math.BigDecimal;
 import java.util.concurrent.TimeUnit;
 
 public class JSONPathMultiBenchmark {
+
     private static String str;
 
     static JSONPath jsonPath;
 
     static JSONPath path0;
+
     static JSONPath path1;
+
     static {
         try {
             InputStream is = BookStore.class.getClassLoader().getResourceAsStream("data/path_02.json");
@@ -32,48 +34,27 @@ public class JSONPathMultiBenchmark {
         } catch (Exception ex) {
             ex.printStackTrace();
         }
-
-        jsonPath = JSONPath.of(
-                new String[] {"$.store.bicycle.color", "$.store.bicycle.price"},
-                new Type[] {String.class, BigDecimal.class}
-        );
-
+        jsonPath = JSONPath.of(new String[] { "$.store.bicycle.color", "$.store.bicycle.price" }, new Type[] { String.class, BigDecimal.class });
         path0 = JSONPath.of("$.store.bicycle.color");
         path1 = JSONPath.of("$.store.bicycle.price");
     }
 
     @Benchmark
     public void extract(Blackhole bh) throws Exception {
-        bh.consume(
-                jsonPath.extract(str)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void eval(Blackhole bh) throws Exception {
-        JSONObject object = JSON.parseObject(str);
-        bh.consume(
-                jsonPath.eval(object)
-        );
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void evalMulti(Blackhole bh) throws Exception {
-        JSONObject object = JSON.parseObject(str);
-        Object[] values = new Object[2];
-        values[0] = TypeUtils.cast(path0.eval(object), String.class);
-        values[1] = TypeUtils.cast(path1.eval(object), BigDecimal.class);
-        bh.consume(values);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(JSONPathMultiBenchmark.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

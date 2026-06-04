@@ -14,7 +14,6 @@ import org.openjdk.jmh.runner.Runner;
 import org.openjdk.jmh.runner.RunnerException;
 import org.openjdk.jmh.runner.options.Options;
 import org.openjdk.jmh.runner.options.OptionsBuilder;
-
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,8 +21,11 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
 public class CSVPerson {
+
     static final String file = "csv/person.csv";
+
     static byte[] byteArray;
+
     static {
         try (InputStream is = EishayParseBinary.class.getClassLoader().getResourceAsStream(file)) {
             String str = IOUtils.toString(is, "UTF-8");
@@ -35,56 +37,47 @@ public class CSVPerson {
 
     @Benchmark
     public void fastjson2(Blackhole BH) {
-        CSVReader
-                .of(new ByteArrayInputStream(byteArray), StandardCharsets.UTF_8, Person.class)
-                .readLineObjectAll(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Benchmark
     public void univocity(Blackhole BH) {
-        CsvParserSettings settings = new CsvParserSettings();
-        CsvRoutines processor = new CsvRoutines(settings);
-        settings.getFormat().setLineSeparator("\n");
-        settings.setNumberOfRowsToSkip(1);
-        processor.iterate(Person.class, new ByteArrayInputStream(byteArray))
-                .forEach(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void cainiao(Blackhole BH) {
-//        com.cainiao.ai.seq.csv.CsvType.of(Person.class, false)
-//                .csvReader(',')
-//                .read(com.cainiao.ai.seq.InputSource.of(byteArray), 1)
-//                .supply(BH::consume);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Data
     public static class Person {
+
         @Parsed(index = 0)
         public String name;
+
         @Parsed(index = 1)
         public Double weight;
+
         @Parsed(index = 2)
         public Integer age;
+
         @Parsed(index = 3)
         public String gender;
+
         @Parsed(index = 4)
         public Integer height;
+
         @Parsed(index = 5)
         public String address;
+
         @Parsed(index = 6)
         public Integer id;
+
         @Parsed(index = 7)
         public Boolean single;
     }
 
     public static void main(String[] args) throws RunnerException {
-        Options options = new OptionsBuilder()
-                .include(CSVPerson.class.getName())
-                .mode(Mode.Throughput)
-                .timeUnit(TimeUnit.MILLISECONDS)
-                .warmupIterations(3)
-                .forks(1)
-                .build();
-        new Runner(options).run();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

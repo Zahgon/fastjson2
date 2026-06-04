@@ -5,33 +5,40 @@ import java.util.List;
 import java.util.Map;
 
 public interface ValueConsumer {
+
     default void accept(byte[] bytes, int off, int len) {
-        accept(new String(bytes, off, len, StandardCharsets.UTF_8));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void acceptNull() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void accept(boolean val) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void accept(int val) {
-        accept(Integer.valueOf(val));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void accept(long val) {
-        accept(Long.valueOf(val));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void accept(Number val) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void accept(String val) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void accept(Map object) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void accept(List array) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

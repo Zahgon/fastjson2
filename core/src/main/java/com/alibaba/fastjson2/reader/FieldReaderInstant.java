@@ -3,7 +3,6 @@ package com.alibaba.fastjson2.reader;
 import com.alibaba.fastjson2.JSONReader;
 import com.alibaba.fastjson2.schema.JSONSchema;
 import com.alibaba.fastjson2.util.DateUtils;
-
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Type;
@@ -15,110 +14,74 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.function.BiConsumer;
 
-public final class FieldReaderInstant<T>
-        extends FieldReaderDateTimeCodec<T> {
-    FieldReaderInstant(
-            String fieldName,
-            Type fieldType,
-            Class fieldClass,
-            int ordinal,
-            long features,
-            String format,
-            Locale locale,
-            Object defaultValue,
-            JSONSchema schema,
-            Field field,
-            Method method,
-            BiConsumer<T, Instant> function
-    ) {
-        super(
-                fieldName,
-                fieldType,
-                fieldClass,
-                ordinal,
-                features,
-                format,
-                locale,
-                defaultValue,
-                schema,
-                method,
-                field,
-                function,
-                ObjectReaderImplInstant.of(format, locale)
-        );
+public final class FieldReaderInstant<T> extends FieldReaderDateTimeCodec<T> {
+
+    FieldReaderInstant(String fieldName, Type fieldType, Class fieldClass, int ordinal, long features, String format, Locale locale, Object defaultValue, JSONSchema schema, Field field, Method method, BiConsumer<T, Instant> function) {
+        super(fieldName, fieldType, fieldClass, ordinal, features, format, locale, defaultValue, schema, method, field, function, ObjectReaderImplInstant.of(format, locale));
     }
 
     @Override
     public void readFieldValue(JSONReader jsonReader, T object) {
-        Instant date = (Instant) dateReader.readObject(jsonReader, fieldType, fieldName, features);
-        accept(object, date);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void readFieldValueJSONB(JSONReader jsonReader, T object) {
-        Instant instant = jsonReader.readInstant();
-        accept(object, instant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void accept(T object, LocalDateTime ldt) {
-        ZoneOffset offset = DateUtils.DEFAULT_ZONE_ID.getRules().getOffset(ldt);
-        Instant instant = ldt.toInstant(offset);
-        accept(object, instant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void accept(T object, Date value) {
-        accept(object, value.toInstant());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void accept(T object, ZonedDateTime zdt) {
-        accept(object, zdt.toInstant());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(Date value) {
-        return value.toInstant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(Instant value) {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(ZonedDateTime zdt) {
-        return zdt.toInstant();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(LocalDateTime ldt) {
-        ZoneOffset offset = DateUtils.DEFAULT_ZONE_ID.getRules().getOffset(ldt);
-        return ldt.toInstant(offset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object apply(long millis) {
-        return Instant.ofEpochMilli(millis);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void acceptNull(T object) {
-        accept(object, (Instant) null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void accept(T object, long milli) {
-        accept(object, Instant.ofEpochMilli(milli));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void accept(T object, Instant instant) {
-        if (instant == null && (features & JSONReader.Feature.IgnoreSetNullValue.mask) != 0) {
-            return;
-        }
-
-        propertyAccessor.setObject(object, instant);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

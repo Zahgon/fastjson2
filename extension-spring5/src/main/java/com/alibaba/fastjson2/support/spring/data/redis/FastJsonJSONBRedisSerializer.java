@@ -10,8 +10,8 @@ import com.alibaba.fastjson2.support.config.FastJsonConfig;
  * @since 2.0.3
  */
 @Deprecated
-public class FastJsonJSONBRedisSerializer<T>
-        extends FastJsonRedisSerializer<T> {
+public class FastJsonJSONBRedisSerializer<T> extends FastJsonRedisSerializer<T> {
+
     public FastJsonJSONBRedisSerializer(Class<T> type) {
         super(type);
         super.getFastJsonConfig().setJSONB(true);
@@ -19,7 +19,6 @@ public class FastJsonJSONBRedisSerializer<T>
 
     @Override
     public void setFastJsonConfig(FastJsonConfig config) {
-        config.setJSONB(true);
-        super.setFastJsonConfig(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

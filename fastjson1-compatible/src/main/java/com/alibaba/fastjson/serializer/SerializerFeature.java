@@ -19,13 +19,12 @@ package com.alibaba.fastjson.serializer;
  * @author wenshao[szujobs@hotmail.com]
  */
 public enum SerializerFeature {
+
     QuoteFieldNames,
     /**
-     *
      */
     UseSingleQuotes,
     /**
-     *
      */
     WriteMapNullValue,
     /**
@@ -37,7 +36,6 @@ public enum SerializerFeature {
      */
     WriteEnumUsingName,
     /**
-     *
      */
     UseISO8601DateFormat,
     /**
@@ -77,90 +75,73 @@ public enum SerializerFeature {
      * @since 1.1.2
      */
     WriteClassName,
-
     /**
      * @since 1.1.6
      */
-    DisableCircularReferenceDetect, // 32768
-
+    // 32768
+    DisableCircularReferenceDetect,
     /**
      * @since 1.1.9
      */
     WriteSlashAsSpecial,
-
     /**
      * @since 1.1.10
      */
     BrowserCompatible,
-
     /**
      * @since 1.1.14
      */
     WriteDateUseDateFormat,
-
     /**
      * @since 1.1.15
      */
     NotWriteRootClassName,
-
     /**
      * @since 1.1.19
      * @deprecated
      */
     DisableCheckSpecialChar,
-
     /**
      * @since 1.1.35
      */
     BeanToArray,
-
     /**
      * @since 1.1.37
      */
     WriteNonStringKeyAsString,
-
     /**
      * @since 1.1.42
      */
     NotWriteDefaultValue,
-
     /**
      * @since 1.2.6
      */
     BrowserSecure,
-
     /**
      * @since 1.2.7
      */
     IgnoreNonFieldGetter,
-
     /**
      * @since 1.2.9
      */
     WriteNonStringValueAsString,
-
     /**
      * @since 1.2.11
      */
     IgnoreErrorGetter,
-
     /**
      * @since 1.2.16
      */
     WriteBigDecimalAsPlain,
-
     /**
      * @since 1.2.27
      */
     MapSortField;
 
     public static final SerializerFeature[] EMPTY = new SerializerFeature[0];
-    public static final int WRITE_MAP_NULL_FEATURES
-            = WriteMapNullValue.getMask()
-            | WriteNullBooleanAsFalse.getMask()
-            | WriteNullListAsEmpty.getMask()
-            | WriteNullNumberAsZero.getMask()
-            | WriteNullStringAsEmpty.getMask();
+
+    public static final int WRITE_MAP_NULL_FEATURES = WriteMapNullValue.getMask() | WriteNullBooleanAsFalse.getMask() | WriteNullListAsEmpty.getMask() | WriteNullNumberAsZero.getMask() | WriteNullStringAsEmpty.getMask();
+
     public final int mask;
 
     SerializerFeature() {
@@ -168,38 +149,22 @@ public enum SerializerFeature {
     }
 
     public static boolean isEnabled(int features, SerializerFeature feature) {
-        return (features & feature.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static boolean isEnabled(int features, int features1, SerializerFeature feature) {
-        return ((features | features1) & feature.mask) != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int config(int features, SerializerFeature feature, boolean state) {
-        if (state) {
-            features |= feature.mask;
-        } else {
-            features &= ~feature.mask;
-        }
-
-        return features;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static int of(SerializerFeature[] features) {
-        if (features == null) {
-            return 0;
-        }
-
-        int value = 0;
-
-        for (SerializerFeature feature : features) {
-            value |= feature.mask;
-        }
-
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public final int getMask() {
-        return mask;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

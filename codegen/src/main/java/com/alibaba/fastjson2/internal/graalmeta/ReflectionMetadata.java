@@ -3,282 +3,297 @@ package com.alibaba.fastjson2.internal.graalmeta;
 import java.util.Objects;
 
 public class ReflectionMetadata {
+
     private TypeReachableMetadata[] condition;
+
     /**
      * Name of the class that should be registered for reflection
      */
     private String name;
+
     /**
      * List of methods that should be registered for the class declared in <name>
      */
     private MethodMetadata[] methods;
+
     /**
      * List of methods that are queried for the class declared in <name>
      */
     private MethodMetadata[] queriedMethods;
+
     /**
      * List of class fields that can be looked up, read, or modified for the class declared in <name>
      */
     private FieldMetadata[] fields;
+
     /**
      * Register classes which would be returned by the java.lang.Class#getDeclaredClasses call
      */
     private Boolean allDeclaredClasses;
+
     /**
      * Register methods which would be returned by the java.lang.Class#getDeclaredMethods call
      */
     private Boolean allDeclaredMethods;
+
     /**
      * Register fields which would be returned by the java.lang.Class#getDeclaredFields call
      */
     private Boolean allDeclaredFields;
+
     /**
      * Register constructors which would be returned by the java.lang.Class#getDeclaredConstructors call
      */
     private Boolean allDeclaredConstructors;
+
     /**
      * Register all public classes which would be returned by the java.lang.Class#getClasses call
      */
     private Boolean allPublicClasses;
+
     /**
      * Register all public methods which would be returned by the java.lang.Class#getMethods call
      */
     private Boolean allPublicMethods;
+
     /**
      * Register all public fields which would be returned by the java.lang.Class#getFields call
      */
     private Boolean allPublicFields;
+
     /**
      * Register all public constructors which would be returned by the java.lang.Class#getConstructors call
      */
     private Boolean allPublicConstructors;
+
     /**
      * Register record components which would be returned by the java.lang.Class#getRecordComponents call
      */
     private Boolean allRecordComponents;
+
     /**
      * Register permitted subclasses which would be returned by the java.lang.Class#getPermittedSubclasses call
      */
     private Boolean allPermittedSubclasses;
+
     /**
      * Register nest members which would be returned by the java.lang.Class#getNestMembers call
      */
     private Boolean allNestMembers;
+
     /**
      * Register signers which would be returned by the java.lang.Class#getSigners call
      */
     private Boolean allSigners;
+
     /**
      * Register methods which would be returned by the java.lang.Class#getDeclaredMethods call but only for lookup
      */
     private Boolean queryAllDeclaredMethods;
+
     /**
      * Register constructors which would be returned by the java.lang.Class#getDeclaredConstructors call but only for lookup
      */
     private Boolean queryAllDeclaredConstructors;
+
     /**
      * Register all public methods which would be returned by the java.lang.Class#getMethods call but only for lookup
      */
     private Boolean queryAllPublicMethods;
+
     /**
      * Register all public constructors which would be returned by the java.lang.Class#getConstructors call but only for lookup
      */
     private Boolean queryAllPublicConstructors;
+
     /**
      * Allow objects of this class to be instantiated with a call to jdk.internal.misc.Unsafe#allocateInstance
      */
     private Boolean unsafeAllocated;
 
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setName(String name) {
-        this.name = name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public TypeReachableMetadata[] getCondition() {
-        return condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCondition(TypeReachableMetadata[] condition) {
-        this.condition = condition;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodMetadata[] getMethods() {
-        return methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethods(MethodMetadata[] methods) {
-        this.methods = methods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public MethodMetadata[] getQueriedMethods() {
-        return queriedMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueriedMethods(MethodMetadata[] queriedMethods) {
-        this.queriedMethods = queriedMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FieldMetadata[] getFields() {
-        return fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFields(FieldMetadata[] fields) {
-        this.fields = fields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllDeclaredClasses() {
-        return allDeclaredClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllDeclaredClasses(Boolean allDeclaredClasses) {
-        this.allDeclaredClasses = allDeclaredClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllDeclaredMethods() {
-        return allDeclaredMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllDeclaredMethods(Boolean allDeclaredMethods) {
-        this.allDeclaredMethods = allDeclaredMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllDeclaredFields() {
-        return allDeclaredFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllDeclaredFields(Boolean allDeclaredFields) {
-        this.allDeclaredFields = allDeclaredFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllDeclaredConstructors() {
-        return allDeclaredConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllDeclaredConstructors(Boolean allDeclaredConstructors) {
-        this.allDeclaredConstructors = allDeclaredConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllPublicClasses() {
-        return allPublicClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllPublicClasses(Boolean allPublicClasses) {
-        this.allPublicClasses = allPublicClasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllPublicMethods() {
-        return allPublicMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllPublicMethods(Boolean allPublicMethods) {
-        this.allPublicMethods = allPublicMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllPublicFields() {
-        return allPublicFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllPublicFields(Boolean allPublicFields) {
-        this.allPublicFields = allPublicFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllPublicConstructors() {
-        return allPublicConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllPublicConstructors(Boolean allPublicConstructors) {
-        this.allPublicConstructors = allPublicConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllRecordComponents() {
-        return allRecordComponents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllRecordComponents(Boolean allRecordComponents) {
-        this.allRecordComponents = allRecordComponents;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllPermittedSubclasses() {
-        return allPermittedSubclasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllPermittedSubclasses(Boolean allPermittedSubclasses) {
-        this.allPermittedSubclasses = allPermittedSubclasses;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllNestMembers() {
-        return allNestMembers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllNestMembers(Boolean allNestMembers) {
-        this.allNestMembers = allNestMembers;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getAllSigners() {
-        return allSigners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAllSigners(Boolean allSigners) {
-        this.allSigners = allSigners;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getQueryAllDeclaredMethods() {
-        return queryAllDeclaredMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueryAllDeclaredMethods(Boolean queryAllDeclaredMethods) {
-        this.queryAllDeclaredMethods = queryAllDeclaredMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getQueryAllDeclaredConstructors() {
-        return queryAllDeclaredConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueryAllDeclaredConstructors(Boolean queryAllDeclaredConstructors) {
-        this.queryAllDeclaredConstructors = queryAllDeclaredConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getQueryAllPublicMethods() {
-        return queryAllPublicMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueryAllPublicMethods(Boolean queryAllPublicMethods) {
-        this.queryAllPublicMethods = queryAllPublicMethods;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getQueryAllPublicConstructors() {
-        return queryAllPublicConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setQueryAllPublicConstructors(Boolean queryAllPublicConstructors) {
-        this.queryAllPublicConstructors = queryAllPublicConstructors;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Boolean getUnsafeAllocated() {
-        return unsafeAllocated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUnsafeAllocated(Boolean unsafeAllocated) {
-        this.unsafeAllocated = unsafeAllocated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-        ReflectionMetadata that = (ReflectionMetadata) o;
-        return Objects.equals(name, that.name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -2,13 +2,12 @@ package com.alibaba.fastjson2.reader;
 
 import com.alibaba.fastjson2.JSONException;
 import com.alibaba.fastjson2.JSONReader;
-
 import java.lang.reflect.Type;
 import java.time.DateTimeException;
 import java.time.Year;
 
-final class ObjectReaderImplYear
-        extends ObjectReaderPrimitive<Year> {
+final class ObjectReaderImplYear extends ObjectReaderPrimitive<Year> {
+
     static final ObjectReaderImplYear INSTANCE = new ObjectReaderImplYear();
 
     ObjectReaderImplYear() {
@@ -17,32 +16,12 @@ final class ObjectReaderImplYear
 
     @Override
     public Year readJSONBObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.isInt()) {
-            return readYearFromNumber(jsonReader);
-        }
-
-        String str = jsonReader.readString();
-        if (str == null || str.isEmpty()) {
-            return null;
-        }
-        return parseYearString(jsonReader, str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Year readObject(JSONReader jsonReader, Type fieldType, Object fieldName, long features) {
-        if (jsonReader.readIfNull()) {
-            return null;
-        }
-
-        if (jsonReader.isInt()) {
-            return readYearFromNumber(jsonReader);
-        }
-
-        String str = jsonReader.readString();
-        if (str == null) {
-            return null;
-        }
-        return parseYearString(jsonReader, str);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static Year readYearFromNumber(JSONReader jsonReader) {
@@ -58,7 +37,6 @@ final class ObjectReaderImplYear
         if (len == 0) {
             throw new JSONException(jsonReader.info("read Year error"));
         }
-
         int sign = 1;
         int offset = 0;
         char first = str.charAt(0);
@@ -66,17 +44,14 @@ final class ObjectReaderImplYear
             sign = first == '-' ? -1 : 1;
             offset = 1;
         }
-
         if (len - offset != 4) {
             throw new JSONException(jsonReader.info("read Year error"));
         }
-
         int year = parse4(str, offset);
         if (year < 0) {
             throw new JSONException(jsonReader.info("read Year error"));
         }
         year *= sign;
-
         try {
             return Year.of(year);
         } catch (DateTimeException ex) {

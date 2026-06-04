@@ -20,11 +20,11 @@ package com.alibaba.fastjson2;
  * boolean isValidArray = JSONValidator.fromUtf8(jsonBytes).validate(); // returns true
  * </pre>
  *
- *
  * @author wenshao[szujobs@hotmail.com]
  * @since 2.0.59
  */
 public class JSONValidator {
+
     /**
      * An enumeration representing the type of JSON structure.
      *
@@ -34,19 +34,27 @@ public class JSONValidator {
      *   <li>{@link #Array} - A JSON array, enclosed in square brackets []</li>
      *   <li>{@link #Value} - A JSON value, which can be a string, number, boolean, or null</li>
      * </ul>
-     *
      */
     public enum Type {
-        /** Represents a JSON object structure (enclosed in curly braces {}) */
+
+        /**
+         * Represents a JSON object structure (enclosed in curly braces {})
+         */
         Object,
-        /** Represents a JSON array structure (enclosed in square brackets []) */
+        /**
+         * Represents a JSON array structure (enclosed in square brackets [])
+         */
         Array,
-        /** Represents a JSON value (string, number, boolean, or null) */
+        /**
+         * Represents a JSON value (string, number, boolean, or null)
+         */
         Value
     }
 
     private final JSONReader jsonReader;
+
     private Boolean validateResult;
+
     private Type type;
 
     /**
@@ -68,7 +76,7 @@ public class JSONValidator {
      * @return a new JSONValidator instance
      */
     public static JSONValidator fromUtf8(byte[] jsonBytes) {
-        return new JSONValidator(JSONReader.of(jsonBytes));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -78,7 +86,7 @@ public class JSONValidator {
      * @return a new JSONValidator instance
      */
     public static JSONValidator from(String jsonStr) {
-        return new JSONValidator(JSONReader.of(jsonStr));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -88,7 +96,7 @@ public class JSONValidator {
      * @return a new JSONValidator instance
      */
     public static JSONValidator from(JSONReader jsonReader) {
-        return new JSONValidator(jsonReader);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -100,29 +108,7 @@ public class JSONValidator {
      * @return true if the content is valid JSON, false otherwise
      */
     public boolean validate() {
-        if (validateResult != null) {
-            return validateResult;
-        }
-
-        char firstChar;
-        try {
-            firstChar = jsonReader.current();
-            jsonReader.skipValue();
-        } catch (JSONException | ArrayIndexOutOfBoundsException error) {
-            return validateResult = false;
-        } finally {
-            jsonReader.close();
-        }
-
-        if (firstChar == '{') {
-            type = Type.Object;
-        } else if (firstChar == '[') {
-            type = Type.Array;
-        } else {
-            type = Type.Value;
-        }
-
-        return validateResult = jsonReader.isEnd();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -134,10 +120,6 @@ public class JSONValidator {
      * @return the Type of the JSON content (Object, Array, or Value)
      */
     public Type getType() {
-        if (type == null) {
-            validate();
-        }
-
-        return type;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

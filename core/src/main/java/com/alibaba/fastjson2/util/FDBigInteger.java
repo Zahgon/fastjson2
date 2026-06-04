@@ -3,9 +3,8 @@ package com.alibaba.fastjson2.util;
 import java.util.Arrays;
 
 public final class FDBigInteger {
-    private static final int[] SMALL_5_POW = {
-            1, 5, 25, 125, 625, 3125, 15625, 78125, 390625, 1953125, 9765625, 48828125, 244140625, 1220703125
-    };
+
+    private static final int[] SMALL_5_POW = { 1, 5, 25, 125, 625, 3125, 15625, 78125, 390625, 1953125, 9765625, 48828125, 244140625, 1220703125 };
 
     private static final FDBigInteger[] POW_5_CACHE;
 
@@ -13,7 +12,7 @@ public final class FDBigInteger {
         POW_5_CACHE = new FDBigInteger[340];
         int i = 0;
         while (i < SMALL_5_POW.length) {
-            FDBigInteger pow5 = new FDBigInteger(new int[]{SMALL_5_POW[i]}, 0);
+            FDBigInteger pow5 = new FDBigInteger(new int[] { SMALL_5_POW[i] }, 0);
             pow5.makeImmutable();
             POW_5_CACHE[i] = pow5;
             i++;
@@ -26,9 +25,15 @@ public final class FDBigInteger {
         }
     }
 
-    private int[] data;  // value: data[0] is least significant
-    private int offset;  // number of least significant zero padding ints
-    private int nWords;  // data[nWords-1]!=0, all values above are zero
+    // value: data[0] is least significant
+    private int[] data;
+
+    // number of least significant zero padding ints
+    private int offset;
+
+    // data[nWords-1]!=0, all values above are zero
+    private int nWords;
+
     private boolean immutable;
 
     private FDBigInteger(int[] data, int offset) {
@@ -39,14 +44,18 @@ public final class FDBigInteger {
     }
 
     public FDBigInteger(long lValue, byte[] digits, int kDigits, int nDigits) {
-        int n = Math.max((nDigits + 8) / 9, 2);        // estimate size needed.
-        data = new int[n];      // allocate enough space
-        data[0] = (int) lValue;    // starting value
+        // estimate size needed.
+        int n = Math.max((nDigits + 8) / 9, 2);
+        // allocate enough space
+        data = new int[n];
+        // starting value
+        data[0] = (int) lValue;
         data[1] = (int) (lValue >>> 32);
         offset = 0;
         nWords = 2;
         int i = kDigits;
-        int limit = nDigits - 5;       // slurp digits 5 at a time.
+        // slurp digits 5 at a time.
+        int limit = nDigits - 5;
         int v;
         while (i < limit) {
             int ilim = i + 5;
@@ -54,7 +63,8 @@ public final class FDBigInteger {
             while (i < ilim) {
                 v = 10 * v + (int) digits[i++] - (int) '0';
             }
-            multAddMe(100000, v); // ... where 100000 is 10^5.
+            // ... where 100000 is 10^5.
+            multAddMe(100000, v);
         }
         int factor = 1;
         v = 0;
@@ -69,7 +79,7 @@ public final class FDBigInteger {
     }
 
     public void makeImmutable() {
-        this.immutable = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void multAddMe(int iv, int addend) {
@@ -84,7 +94,8 @@ public final class FDBigInteger {
             p >>>= 32;
         }
         if (p != 0L) {
-            data[nWords++] = (int) p; // will fail noisily if illegal!
+            // will fail noisily if illegal!
+            data[nWords++] = (int) p;
         }
     }
 
@@ -96,7 +107,8 @@ public final class FDBigInteger {
                 i--;
             }
             this.nWords = i;
-            if (i == 0) { // all words are zero
+            if (i == 0) {
+                // all words are zero
                 this.offset = 0;
             }
         }
@@ -107,29 +119,12 @@ public final class FDBigInteger {
     }
 
     public FDBigInteger multByPow52(int p5, int p2) {
-        if (this.nWords == 0) {
-            return this;
-        }
-        FDBigInteger res = this;
-        if (p5 != 0) {
-            int[] r;
-            int extraSize = (p2 != 0) ? 1 : 0;
-            if (p5 < SMALL_5_POW.length) {
-                r = new int[this.nWords + 1 + extraSize];
-                mult(this.data, this.nWords, SMALL_5_POW[p5], r);
-                res = new FDBigInteger(r, this.offset);
-            } else {
-                FDBigInteger pow5 = big5pow(p5);
-                r = new int[this.nWords + pow5.size() + extraSize];
-                mult(this.data, this.nWords, pow5.data, pow5.nWords, r);
-                res = new FDBigInteger(r, this.offset + pow5.offset);
-            }
-        }
-        return res.leftShift(p2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static FDBigInteger big5pow(int p) {
-        assert p >= 0 : p; // negative power of 5
+        // negative power of 5
+        assert p >= 0 : p;
         if (p < 340) {
             return POW_5_CACHE[p];
         }
@@ -211,68 +206,7 @@ public final class FDBigInteger {
     }
 
     public FDBigInteger leftShift(int shift) {
-        final int[] data = this.data;
-        int nWords = this.nWords;
-        int offset = this.offset;
-        if (shift == 0 || nWords == 0) {
-            return this;
-        }
-        int wordcount = shift >> 5;
-        int bitcount = shift & 0x1f;
-        if (this.immutable) {
-            if (bitcount == 0) {
-                return new FDBigInteger(Arrays.copyOf(data, nWords), offset + wordcount);
-            } else {
-                int anticount = 32 - bitcount;
-                int idx = nWords - 1;
-                int prev = data[idx];
-                int hi = prev >>> anticount;
-                int[] result;
-                if (hi != 0) {
-                    result = new int[nWords + 1];
-                    result[nWords] = hi;
-                } else {
-                    result = new int[nWords];
-                }
-                leftShift(data, idx, result, bitcount, anticount, prev);
-                return new FDBigInteger(result, offset + wordcount);
-            }
-        } else {
-            if (bitcount != 0) {
-                int anticount = 32 - bitcount;
-                if ((data[0] << bitcount) == 0) {
-                    int idx = 0;
-                    int prev = data[idx];
-                    for (; idx < nWords - 1; idx++) {
-                        int v = (prev >>> anticount);
-                        prev = data[idx + 1];
-                        v |= (prev << bitcount);
-                        data[idx] = v;
-                    }
-                    int v = prev >>> anticount;
-                    data[idx] = v;
-                    if (v == 0) {
-                        nWords--;
-                    }
-                    offset++;
-                } else {
-                    int idx = nWords - 1;
-                    int prev = data[idx];
-                    int hi = prev >>> anticount;
-                    int[] result = data;
-                    if (hi != 0) {
-                        if (nWords == data.length) {
-                            this.data = result = new int[nWords + 1];
-                        }
-                        result[nWords++] = hi;
-                    }
-                    leftShift(data, idx, result, bitcount, anticount, prev);
-                }
-            }
-            this.nWords = nWords;
-            this.offset = offset + wordcount;
-            return this;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static FDBigInteger big5powRec(int p) {
@@ -297,81 +231,11 @@ public final class FDBigInteger {
     }
 
     public static FDBigInteger valueOfMulPow52(long value, int p5, int p2) {
-        assert p5 >= 0 : p5;
-        assert p2 >= 0 : p2;
-        int v0 = (int) value;
-        int v1 = (int) (value >>> 32);
-        int wordcount = p2 >> 5;
-        int bitcount = p2 & 0x1f;
-        if (p5 != 0) {
-            if (p5 < SMALL_5_POW.length) {
-                long pow5 = SMALL_5_POW[p5] & 0XFFFFFFFFL;
-                long carry = (v0 & 0XFFFFFFFFL) * pow5;
-                v0 = (int) carry;
-                carry >>>= 32;
-                carry = (v1 & 0XFFFFFFFFL) * pow5 + carry;
-                v1 = (int) carry;
-                int v2 = (int) (carry >>> 32);
-                if (bitcount == 0) {
-                    return new FDBigInteger(new int[]{v0, v1, v2}, wordcount);
-                } else {
-                    return new FDBigInteger(new int[]{
-                            v0 << bitcount,
-                            (v1 << bitcount) | (v0 >>> (32 - bitcount)),
-                            (v2 << bitcount) | (v1 >>> (32 - bitcount)),
-                            v2 >>> (32 - bitcount)
-                    }, wordcount);
-                }
-            } else {
-                FDBigInteger pow5 = big5pow(p5);
-                int[] r;
-                if (v1 == 0) {
-                    r = new int[pow5.nWords + 1 + ((p2 != 0) ? 1 : 0)];
-                    mult(pow5.data, pow5.nWords, v0, r);
-                } else {
-                    r = new int[pow5.nWords + 2 + ((p2 != 0) ? 1 : 0)];
-                    mult(pow5.data, pow5.nWords, v0, v1, r);
-                }
-                return (new FDBigInteger(r, pow5.offset)).leftShift(p2);
-            }
-        } else if (p2 != 0) {
-            if (bitcount == 0) {
-                return new FDBigInteger(new int[]{v0, v1}, wordcount);
-            } else {
-                return new FDBigInteger(new int[]{
-                        v0 << bitcount,
-                        (v1 << bitcount) | (v0 >>> (32 - bitcount)),
-                        v1 >>> (32 - bitcount)
-                }, wordcount);
-            }
-        }
-        return new FDBigInteger(new int[]{v0, v1}, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int cmp(FDBigInteger other) {
-        int aSize = nWords + offset;
-        int bSize = other.nWords + other.offset;
-        if (aSize > bSize) {
-            return 1;
-        } else if (aSize < bSize) {
-            return -1;
-        }
-        int aLen = nWords;
-        int bLen = other.nWords;
-        while (aLen > 0 && bLen > 0) {
-            int a = data[--aLen];
-            int b = other.data[--bLen];
-            if (a != b) {
-                return ((a & 0XFFFFFFFFL) < (b & 0XFFFFFFFFL)) ? -1 : 1;
-            }
-        }
-        if (aLen > 0) {
-            return checkZeroTail(data, aLen);
-        }
-        if (bLen > 0) {
-            return -checkZeroTail(other.data, bLen);
-        }
-        return 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static int checkZeroTail(int[] a, int from) {
@@ -384,117 +248,14 @@ public final class FDBigInteger {
     }
 
     public FDBigInteger leftInplaceSub(FDBigInteger subtrahend) {
-        assert this.size() >= subtrahend.size() : "result should be positive";
-        FDBigInteger minuend;
-        if (this.immutable) {
-            minuend = new FDBigInteger(this.data.clone(), this.offset);
-        } else {
-            minuend = this;
-        }
-        int offsetDiff = subtrahend.offset - minuend.offset;
-        int[] sData = subtrahend.data;
-        int[] mData = minuend.data;
-        int subLen = subtrahend.nWords;
-        int minLen = minuend.nWords;
-        if (offsetDiff < 0) {
-            // need to expand minuend
-            int rLen = minLen - offsetDiff;
-            if (rLen < mData.length) {
-                System.arraycopy(mData, 0, mData, -offsetDiff, minLen);
-                Arrays.fill(mData, 0, -offsetDiff, 0);
-            } else {
-                int[] r = new int[rLen];
-                System.arraycopy(mData, 0, r, -offsetDiff, minLen);
-                minuend.data = mData = r;
-            }
-            minuend.offset = subtrahend.offset;
-            minuend.nWords = minLen = rLen;
-            offsetDiff = 0;
-        }
-        long borrow = 0L;
-        int mIndex = offsetDiff;
-        for (int sIndex = 0; sIndex < subLen && mIndex < minLen; sIndex++, mIndex++) {
-            long diff = (mData[mIndex] & 0XFFFFFFFFL) - (sData[sIndex] & 0XFFFFFFFFL) + borrow;
-            mData[mIndex] = (int) diff;
-            borrow = diff >> 32; // signed shift
-        }
-        for (; borrow != 0 && mIndex < minLen; mIndex++) {
-            long diff = (mData[mIndex] & 0XFFFFFFFFL) + borrow;
-            mData[mIndex] = (int) diff;
-            borrow = diff >> 32; // signed shift
-        }
-        assert borrow == 0L : borrow; // borrow out of subtract,
-        // result should be positive
-        minuend.trimLeadingZeros();
-        return minuend;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public FDBigInteger rightInplaceSub(FDBigInteger subtrahend) {
-        assert this.size() >= subtrahend.size() : "result should be positive";
-        FDBigInteger minuend = this;
-        if (subtrahend.immutable) {
-            subtrahend = new FDBigInteger(subtrahend.data.clone(), subtrahend.offset);
-        }
-        int offsetDiff = minuend.offset - subtrahend.offset;
-        int[] sData = subtrahend.data;
-        int[] mData = minuend.data;
-        int subLen = subtrahend.nWords;
-        int minLen = minuend.nWords;
-        if (offsetDiff < 0) {
-            if (minLen < sData.length) {
-                System.arraycopy(sData, 0, sData, -offsetDiff, subLen);
-                Arrays.fill(sData, 0, -offsetDiff, 0);
-            } else {
-                int[] r = new int[minLen];
-                System.arraycopy(sData, 0, r, -offsetDiff, subLen);
-                subtrahend.data = sData = r;
-            }
-            subtrahend.offset = minuend.offset;
-            offsetDiff = 0;
-        } else {
-            int rLen = minLen + offsetDiff;
-            if (rLen >= sData.length) {
-                subtrahend.data = sData = Arrays.copyOf(sData, rLen);
-            }
-        }
-
-        int sIndex = 0;
-        long borrow = 0L;
-        for (; sIndex < offsetDiff; sIndex++) {
-            long diff = -(sData[sIndex] & 0XFFFFFFFFL) + borrow;
-            sData[sIndex] = (int) diff;
-            borrow = diff >> 32; // signed shift
-        }
-
-        for (int mIndex = 0; mIndex < minLen; sIndex++, mIndex++) {
-            long diff = (mData[mIndex] & 0XFFFFFFFFL) - (sData[sIndex] & 0XFFFFFFFFL) + borrow;
-            sData[sIndex] = (int) diff;
-            borrow = diff >> 32; // signed shift
-        }
-        assert borrow == 0L : borrow; // borrow out of subtract,
-        // result should be positive
-        subtrahend.nWords = sIndex;
-        subtrahend.trimLeadingZeros();
-        return subtrahend;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int cmpPow52(int p5, int p2) {
-        if (p5 == 0) {
-            int wordcount = p2 >> 5;
-            int bitcount = p2 & 0x1f;
-            int size = this.nWords + this.offset;
-            if (size > wordcount + 1) {
-                return 1;
-            } else if (size < wordcount + 1) {
-                return -1;
-            }
-            int a = this.data[this.nWords - 1];
-            int b = 1 << bitcount;
-            if (a != b) {
-                return ((a & 0XFFFFFFFFL) < (b & 0XFFFFFFFFL)) ? -1 : 1;
-            }
-            return checkZeroTail(this.data, this.nWords - 1);
-        }
-        return this.cmp(big5pow(p5).leftShift(p2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
